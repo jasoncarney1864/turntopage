@@ -42,6 +42,16 @@ function draw(){
   s.innerHTML=out;
 }
 new ResizeObserver(draw).observe($('map'));
+/* Narration: pre-made MP3s, one per section. While Listen is on, each new section plays by itself. */
+const AUD=new Set(B.audio||[]),player=new Audio();let listen=false,playing=null;
+function narrate(){
+  const b=$('listenBtn');b.setAttribute('aria-pressed',listen);b.textContent=listen?'Stop listening':'Listen';
+  const pe=document.body.classList.contains('pe');
+  if(!listen||pe||!AUD.has(st.at)){player.pause();playing=null;return}
+  if(playing===st.at)return;
+  playing=st.at;player.src='audio/'+st.at+'.mp3';player.play().catch(()=>{listen=false;playing=null;narrate()});
+}
+if(AUD.size){$('listenBtn').hidden=false;$('listenBtn').onclick=()=>{listen=!listen;playing=null;narrate()}}
 function coachBox(){const last=st.path[st.path.length-1];if(!st.coach||!last||!last.k)return'';const k=K[last.k];return`<div class="coach g-${k.grade}"><strong>${GL[k.grade]} (${sign(pts(last.k))})</strong> · ${esc(k.concept)}<br>${esc(k.why)}</div>`}
 function render(){
   const s=sec(st.at),n=IDX[st.at];
@@ -57,6 +67,7 @@ function render(){
   $('trailHint').style.display=st.path.length?'none':'';
   $('backBtn').disabled=!st.path.length;
   $('coachBtn').setAttribute('aria-pressed',st.coach);
+  narrate();
   draw();
 }
 function debrief(){
@@ -86,7 +97,7 @@ function buildPrint(){
   $('print').innerHTML=h;
 }
 buildPrint();
-function route(){const pe=location.hash==='#print-edition';document.body.classList.toggle('pe',pe);$('printBtn').textContent=pe?'Back to the story':'Print edition'}
+function route(){const pe=location.hash==='#print-edition';document.body.classList.toggle('pe',pe);$('printBtn').textContent=pe?'Back to the story':'Print edition';narrate()}
 $('printBtn').onclick=()=>{location.hash=location.hash==='#print-edition'?'':'print-edition';route();window.scrollTo({top:0})};
 window.addEventListener('hashchange',route);
 /* Resume saved progress, but only if it still fits this version of the book. */
