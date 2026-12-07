@@ -6,6 +6,7 @@
     "check": "node scripts/check.mjs",
     "build": "node scripts/build.mjs",
     "pdf": "node scripts/pdf.mjs",
+    "audio": "node scripts/audio.mjs",
     "all": "node scripts/check.mjs && node scripts/build.mjs && node scripts/pdf.mjs",
     "serve": "npx --yes serve dist"
   },

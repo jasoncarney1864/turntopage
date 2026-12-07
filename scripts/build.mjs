@@ -86,6 +86,10 @@ ${foot('../')}
 for (const b of books) {
   const { stats, ...data } = b;
   data.disclaimer = site.disclaimer;
+  // Narration is optional: only sections whose MP3 exists in audio/<id>/ get a Listen button.
+  const audioDir = path.join(root, 'audio', b.id);
+  data.audio = fs.existsSync(audioDir) ? b.sections.map(s => s.id).filter(id => fs.existsSync(path.join(audioDir, id + '.mp3'))) : [];
+  for (const id of data.audio) { fs.mkdirSync(path.join(dist, b.id, 'audio'), { recursive: true }); fs.copyFileSync(path.join(audioDir, id + '.mp3'), path.join(dist, b.id, 'audio', id + '.mp3')); }
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   write(`${b.id}/index.html`, `${head(`${b.title} · ${b.exam} · ${site.name}`, b.tagline, '../').replace('<html lang="en">', `<html lang="en" class="b-${b.id}">`)}
 <body>
@@ -97,6 +101,7 @@ for (const b of books) {
       <p>${esc(b.tagline)}</p>
     </div>
     <div class="ctl">
+      <button class="btn" id="listenBtn" aria-pressed="false" hidden title="Have each section read aloud">Listen</button>
       <button class="btn" id="coachBtn" aria-pressed="false" title="Show the grade and reason right after each choice">Coach mode</button>
       <button class="btn" id="backBtn">Back</button>
       <button class="btn" id="restartBtn">Start over</button>
