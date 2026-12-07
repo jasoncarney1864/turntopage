@@ -1,0 +1,1316 @@
+{
+ "id": "az-104",
+ "exam": "AZ-104",
+ "vendor": "Microsoft",
+ "certification": "Azure Administrator Associate",
+ "title": "The Landing Zone",
+ "tagline": "A branching AZ-104 story. Build Azure for a coastal outfitter and live with every choice.",
+ "blurb": "You are the new cloud engineer at a coastal outfitter with ten weeks to build an Azure landing zone. Every decision, from subscriptions to backup, changes how launch day goes.",
+ "mapLabel": "Route map of your landing zone decisions",
+ "factCheck": "An original study story for the Microsoft AZ-104 exam. Facts checked against Microsoft Learn and the Cloud Adoption Framework in December 2026; Azure changes, so confirm anything critical in the current docs.",
+ "printSeed": 20261207,
+ "theme": {
+  "line": [
+   "#0b5c73",
+   "#3fb1c9"
+  ],
+  "band": [
+   "#0b5c73",
+   "#0a3442"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "subs",
+   "label": "Subscriptions",
+   "short": "Subs",
+   "act": "Governance"
+  },
+  {
+   "id": "mg",
+   "label": "Mgmt groups",
+   "short": "MGs",
+   "act": "Governance"
+  },
+  {
+   "id": "policy",
+   "label": "Policy",
+   "act": "Governance"
+  },
+  {
+   "id": "rbac",
+   "label": "RBAC",
+   "act": "Governance"
+  },
+  {
+   "id": "topo",
+   "label": "Topology",
+   "act": "Network"
+  },
+  {
+   "id": "ip",
+   "label": "IP plan",
+   "act": "Network"
+  },
+  {
+   "id": "vpn",
+   "label": "VPN",
+   "act": "Network"
+  },
+  {
+   "id": "egress",
+   "label": "Egress",
+   "act": "Network"
+  },
+  {
+   "id": "bastion",
+   "label": "Bastion",
+   "act": "Network"
+  },
+  {
+   "id": "nsg",
+   "label": "NSGs",
+   "act": "Network"
+  },
+  {
+   "id": "debug",
+   "label": "Debug",
+   "act": "Network"
+  },
+  {
+   "id": "private",
+   "label": "Private access",
+   "short": "Private",
+   "act": "Data and compute"
+  },
+  {
+   "id": "dns",
+   "label": "DNS",
+   "act": "Data and compute"
+  },
+  {
+   "id": "storage",
+   "label": "Storage",
+   "act": "Data and compute"
+  },
+  {
+   "id": "compute",
+   "label": "Compute",
+   "act": "Data and compute"
+  },
+  {
+   "id": "monitor",
+   "label": "Monitor",
+   "act": "Operations"
+  },
+  {
+   "id": "backup",
+   "label": "Backup",
+   "act": "Operations"
+  },
+  {
+   "id": "locks",
+   "label": "Locks",
+   "act": "Operations"
+  }
+ ],
+ "outcomes": {
+  "sub-a": {
+   "station": "subs",
+   "grade": "good",
+   "concept": "Subscriptions and management groups as the base of a landing zone",
+   "why": "A landing zone starts with resource organization: management groups plus separate subscriptions for the platform and for workloads. Policy and role assignments made high in the tree flow down to everything below, so every later decision gets cheaper."
+  },
+  "sub-b": {
+   "station": "subs",
+   "grade": "bad",
+   "concept": "Subscriptions as units of scale, billing and access",
+   "why": "One subscription puts dev and prod under the same quotas, the same invoice and the same subscription-scope role assignments, so anyone with Contributor on it can change prod. Many resource types can be moved between subscriptions later, but not all, and moves need downtime planning. Better: separate subscriptions under management groups from day one."
+  },
+  "sub-fix": {
+   "station": "subs",
+   "grade": "okay",
+   "concept": "Moving resources between subscriptions",
+   "why": "Fixing structure early is far cheaper than fixing it late, and most resources can still be moved while the estate is small. The cost is a week of rework and a week when everyone had Contributor on everything."
+  },
+  "sub-tag": {
+   "station": "subs",
+   "grade": "bad",
+   "concept": "Tags versus subscriptions",
+   "why": "Tags help cost reporting, but they do not separate quotas, access or blast radius, and nothing stops a VM landing in an unapproved region. Tags complement subscriptions; they do not replace them."
+  },
+  "mg-a": {
+   "station": "mg",
+   "grade": "good",
+   "concept": "Management group hierarchy (Cloud Adoption Framework)",
+   "why": "This matches the Cloud Adoption Framework reference: an intermediate root under the tenant root, Platform and Landing zones branches, plus Sandbox and Decommissioned. Groups follow what guardrails a subscription needs (Corp versus Online), not the org chart. Also set a default management group so new subscriptions never land in the tenant root."
+  },
+  "mg-b": {
+   "station": "mg",
+   "grade": "okay",
+   "concept": "Management groups by environment",
+   "why": "Easy to explain, and it works, but Microsoft’s guidance is not to create management groups for dev, test and prod. Environments of the same workload usually need the same guardrails, so you assign every policy three times. Better: dev, test and prod subscriptions side by side under Corp or Online."
+  },
+  "mg-c": {
+   "station": "mg",
+   "grade": "bad",
+   "concept": "Management group depth and design",
+   "why": "A tree can be six levels deep below the tenant root, but guidance is to stay reasonably flat, ideally three or four levels, and not to copy the org chart. Reorgs then force subscription moves, and each move silently changes which policies apply."
+  },
+  "pol-a": {
+   "station": "policy",
+   "grade": "good",
+   "concept": "Azure Policy effects and assignment scope",
+   "why": "Deny stops non-compliant resource groups at creation, and Modify copies the tag from the resource group down to resources. Modify and DeployIfNotExists assignments need a managed identity, and existing resources are fixed with a remediation task. Assigning at a management group means current and future subscriptions inherit it."
+  },
+  "pol-b": {
+   "station": "policy",
+   "grade": "okay",
+   "concept": "Audit effect and compliance reporting",
+   "why": "Audit gives a compliance report without breaking deployments, which is a fine first step. But nothing is enforced, and assignments made per subscription must be repeated for every new subscription. Better: start in Audit if you must, then move to Deny and Modify at the management group."
+  },
+  "pol-c": {
+   "station": "policy",
+   "grade": "bad",
+   "concept": "Governance with Azure Policy",
+   "why": "A wiki cannot block a deployment. Without Policy you find problems on the invoice or in an audit. Policy exists so the platform enforces the rules."
+  },
+  "rbac-a": {
+   "station": "rbac",
+   "grade": "good",
+   "concept": "Azure RBAC: groups, scope, least privilege and PIM",
+   "why": "Assigning roles to Entra ID groups keeps access manageable as people come and go. Least privilege at the narrowest workable scope limits blast radius, and Privileged Identity Management makes Owner just-in-time, approved and audited. PIM needs Microsoft Entra ID P2 or Entra ID Governance licences."
+  },
+  "rbac-b": {
+   "station": "rbac",
+   "grade": "okay",
+   "concept": "Role assignments to users versus groups",
+   "why": "Contributor is a sensible role because it cannot assign roles. But one assignment per person is hard to audit, easy to forget when someone leaves, and counts against the role assignment limit per subscription. Better: assign to a group."
+  },
+  "rbac-c": {
+   "station": "rbac",
+   "grade": "bad",
+   "concept": "Owner role and management group scope",
+   "why": "Owner includes Microsoft.Authorization/*: the team can assign roles, delete locks and write policy exemptions for every subscription below that group. Guidance is not to give workload teams roles at management group scope at all."
+  },
+  "topo-a": {
+   "station": "topo",
+   "grade": "good",
+   "concept": "Hub-spoke network topology and VNet peering",
+   "why": "Shared services (firewall, VPN gateway, Bastion, DNS) are deployed once in the hub. Spokes isolate workloads and can live in their own subscriptions. Peering is not transitive, so spoke-to-spoke traffic goes through the hub firewall by design. Azure Virtual WAN is the managed alternative for larger, multi-region estates."
+  },
+  "topo-b": {
+   "station": "topo",
+   "grade": "okay",
+   "concept": "Single VNet design",
+   "why": "One VNet is simple and fine for a tiny estate. But a VNet lives in one subscription, every team shares one address space and set of route tables, and blast radius grows with each workload. Better: hub-spoke once there is more than one team."
+  },
+  "topo-c": {
+   "station": "topo",
+   "grade": "bad",
+   "concept": "Full-mesh peering",
+   "why": "A full mesh needs n(n−1)/2 peerings: three VNets need three, ten need forty-five. There is no single place for shared services or inspection. Azure Virtual Network Manager can automate a mesh, but the design still lacks a hub."
+  },
+  "mesh-a": {
+   "station": "topo",
+   "grade": "okay",
+   "concept": "Peering is not transitive",
+   "why": "Recovering to hub-spoke early was right. You lost some time, but the final shape is sound."
+  },
+  "mesh-b": {
+   "station": "topo",
+   "grade": "bad",
+   "concept": "Gateway transit and non-transitive peering",
+   "why": "More gateways cost more, each needs its own tunnels from every store, and the mesh problem grows. Non-transitivity is solved with a hub, gateway transit and user-defined routes, not more gateways."
+  },
+  "ip-a": {
+   "station": "ip",
+   "grade": "good",
+   "concept": "VNet address space planning",
+   "why": "Peering and VPN both need non-overlapping address spaces. A written plan with right-sized blocks keeps every future spoke and site routable. Remember Azure reserves five addresses in every subnet."
+  },
+  "ip-b": {
+   "station": "ip",
+   "grade": "bad",
+   "concept": "Overlapping address spaces",
+   "why": "VNets with overlapping ranges cannot be peered, and 10.0.0.0/16 also collides with the stores, so VPN routing breaks too. Fixing it means rebuilding VNets that already hold resources."
+  },
+  "ip-c": {
+   "station": "ip",
+   "grade": "okay",
+   "concept": "Right-sizing address space",
+   "why": "Nothing overlaps, so everything connects. But a /16 per VNet spends 65,536 addresses each, and private ranges you will want for another region, a partner or an acquisition run out sooner than expected."
+  },
+  "vpn-a": {
+   "station": "vpn",
+   "grade": "good",
+   "concept": "Gateway transit over VNet peering",
+   "why": "One gateway in the hub serves every peered spoke, and spokes learn on-premises routes automatically. The AZ gateway SKUs are zone-redundant. GatewaySubnet must be named exactly that, and /27 or larger is recommended."
+  },
+  "vpn-b": {
+   "station": "vpn",
+   "grade": "okay",
+   "concept": "VPN gateway placement",
+   "why": "It works and isolates failures, but each gateway costs money, takes a long time to deploy and needs its own tunnels on every store firewall. A spoke with its own gateway also cannot use the hub’s remote gateway."
+  },
+  "egress-a": {
+   "station": "egress",
+   "grade": "good",
+   "concept": "User-defined routes and Azure Firewall",
+   "why": "One controlled, logged way out to the internet, with FQDN filtering, and spoke-to-spoke traffic routed through the same firewall. The firewall needs a subnet named AzureFirewallSubnet (/26). Turn on allow forwarded traffic on the peerings so packets the firewall forwards are accepted."
+  },
+  "egress-b": {
+   "station": "egress",
+   "grade": "okay",
+   "concept": "NAT gateway for outbound access",
+   "why": "NAT gateway is Microsoft’s recommended explicit outbound method for most single workloads and scales SNAT well. But it gives no inspection or FQDN filtering and you manage one per spoke. A firewall in the hub suits a landing zone better."
+  },
+  "egress-c": {
+   "station": "egress",
+   "grade": "bad",
+   "concept": "Public IPs and explicit outbound",
+   "why": "Every public IP is something to scan and attack, and outbound traffic leaves from dozens of addresses nobody can allow-list. Public IPs on VMs should be the rare exception."
+  },
+  "admin-a": {
+   "station": "bastion",
+   "grade": "good",
+   "concept": "Azure Bastion SKUs and placement",
+   "why": "One Bastion in the hub reaches VMs in peered spokes, over TLS from the portal or the native client, and VMs need no public IPs. Standard adds native client, IP-based connection and shareable links; Premium adds session recording and private-only deployment. AzureBastionSubnet must be /26 or larger."
+  },
+  "admin-b": {
+   "station": "bastion",
+   "grade": "okay",
+   "concept": "Bastion Developer SKU limits",
+   "why": "Developer is free and needs no dedicated subnet, which is great for dev and test. But it only reaches VMs in its own VNet, has no peering support and no native client. Moving up later needs an AzureBastionSubnet of /26."
+  },
+  "admin-c": {
+   "station": "bastion",
+   "grade": "bad",
+   "concept": "Securing management ports",
+   "why": "Opening RDP and SSH to the internet invites brute-force attempts within minutes. Use Bastion, or Defender for Cloud just-in-time VM access, instead."
+  },
+  "nsg-a": {
+   "station": "nsg",
+   "grade": "good",
+   "concept": "NSG rule processing, default rules and ASGs",
+   "why": "Rules run by priority, lowest number first. The default AllowVnetInBound rule (65000) uses the VirtualNetwork service tag, which includes peered VNets and VPN-connected ranges, so you need your own deny above it. Application security groups let a rule follow a VM’s role instead of its IP."
+  },
+  "nsg-b": {
+   "station": "nsg",
+   "grade": "okay",
+   "concept": "NSGs on subnets and NICs",
+   "why": "Both NSGs are evaluated (inbound: subnet then NIC; outbound: NIC then subnet), and traffic must be allowed by both. It works, but two copies of every rule means two places to make a mistake. Usually pick one level, normally the subnet."
+  },
+  "nsg-c": {
+   "station": "nsg",
+   "grade": "bad",
+   "concept": "NSG priorities",
+   "why": "Priority 100 beats every other rule, so the network is now flat. The real cause of the timeouts was never found."
+  },
+  "trb-a": {
+   "station": "debug",
+   "grade": "good",
+   "concept": "Network Watcher: IP flow verify and effective security rules",
+   "why": "IP flow verify tells you whether a packet is allowed and names the rule that decides it. Effective security rules show the combined rules on a NIC, and next hop and effective routes do the same for routing. Diagnose before changing anything."
+  },
+  "trb-b": {
+   "station": "debug",
+   "grade": "bad",
+   "concept": "Troubleshooting without removing controls",
+   "why": "Dissociating the NSG removes all segmentation for that subnet, and temporary changes tend to become permanent. IP flow verify would have named the blocking rule in a minute."
+  },
+  "trb-c": {
+   "station": "debug",
+   "grade": "okay",
+   "concept": "Network troubleshooting",
+   "why": "Harmless, but a restart never fixes an NSG or routing problem. It costs time and points you nowhere.",
+   "points": -1
+  },
+  "pe-a": {
+   "station": "private",
+   "grade": "good",
+   "concept": "Private endpoints",
+   "why": "A private endpoint gives the service a private IP in your VNet. With public network access disabled, the data is reachable only over your network, including from the stores over VPN. Each private endpoint needs matching private DNS."
+  },
+  "pe-b": {
+   "station": "private",
+   "grade": "okay",
+   "concept": "Service endpoints versus private endpoints",
+   "why": "Service endpoints keep traffic on the Microsoft backbone and let the service firewall allow only your subnets, at no extra cost. But the service keeps its public endpoint, and on-premises clients such as the stores cannot use service endpoints. Private endpoints are the stronger default."
+  },
+  "pe-c": {
+   "station": "private",
+   "grade": "bad",
+   "concept": "Shared access signatures and storage security",
+   "why": "A long-lived SAS in a config file is a bearer credential: whoever finds it has access until it expires or the signing key is rotated. Prefer Entra ID with managed identities, short-lived user delegation SAS, and private access."
+  },
+  "dns-a": {
+   "station": "dns",
+   "grade": "good",
+   "concept": "Private endpoint DNS and Azure DNS Private Resolver",
+   "why": "Clients must resolve the normal name to the private IP through the privatelink zone. Central zones and a resolver in the hub serve every spoke and the stores, which cannot query Azure-provided DNS (168.63.129.16) directly."
+  },
+  "dns-b": {
+   "station": "dns",
+   "grade": "okay",
+   "concept": "Private DNS zone virtual network links",
+   "why": "Linking zones to each spoke works inside Azure, but every new spoke needs new links (Policy can automate them), and the stores still cannot resolve private names without a resolver or forwarder."
+  },
+  "dns-c": {
+   "station": "dns",
+   "grade": "bad",
+   "concept": "Name resolution in Azure",
+   "why": "Hosts files live on one VM, are invisible to everyone else, and break silently when an endpoint IP changes or a VM is rebuilt from an image."
+  },
+  "st-a": {
+   "station": "storage",
+   "grade": "good",
+   "concept": "Storage redundancy and blob data protection",
+   "why": "ZRS keeps three copies across availability zones in the region, so a zone outage does not take the photos offline. Soft delete and versioning cover the more common failure: people and scripts deleting or overwriting data. GZRS adds a second region if the business needs regional recovery."
+  },
+  "st-b": {
+   "station": "storage",
+   "grade": "okay",
+   "concept": "Geo-redundancy is not backup",
+   "why": "GRS protects against a regional disaster, but replication copies deletes and overwrites too. Pair any redundancy option with soft delete and versioning."
+  },
+  "st-c": {
+   "station": "storage",
+   "grade": "bad",
+   "concept": "LRS and data protection",
+   "why": "LRS keeps three copies in one datacenter: no zone resilience, and with no soft delete one bad command loses data for good."
+  },
+  "vm-a": {
+   "station": "compute",
+   "grade": "good",
+   "concept": "VM Scale Sets, availability zones and load balancing",
+   "why": "Instances across two or more zones carry a 99.99% VM SLA, autoscale matches cost to load, and Application Gateway adds layer-7 routing and a web application firewall. Flexible orchestration is the default for new scale sets."
+  },
+  "vm-b": {
+   "station": "compute",
+   "grade": "okay",
+   "concept": "Availability sets",
+   "why": "An availability set spreads VMs across fault and update domains in one datacenter for a 99.95% SLA. It survives host maintenance but not a zone outage, and it does not scale by itself."
+  },
+  "vm-c": {
+   "station": "compute",
+   "grade": "bad",
+   "concept": "Single VM SLA and scaling",
+   "why": "A single VM with Premium SSD has a 99.9% SLA, about 8.8 hours of allowed downtime a year, and resizing it needs a restart. It cannot absorb a spike."
+  },
+  "mon-a": {
+   "station": "monitor",
+   "grade": "good",
+   "concept": "Azure Monitor Agent, data collection rules, alerts and action groups",
+   "why": "A central workspace lets you query across workloads. Data collection rules define what each VM sends, and Policy installs the agent on new VMs automatically. VNet flow logs replace NSG flow logs. Action groups send an alert to email, SMS, voice, webhooks or an ITSM tool."
+  },
+  "mon-b": {
+   "station": "monitor",
+   "grade": "okay",
+   "concept": "Platform metrics versus guest monitoring",
+   "why": "Host metrics are free and need no agent, and one alert beats none. But you see nothing inside the guest OS (memory, disk, event logs, app logs), and an email to one person is not on-call."
+  },
+  "mon-c": {
+   "station": "monitor",
+   "grade": "bad",
+   "concept": "Retired agents and flow logs",
+   "why": "The legacy Log Analytics agent (MMA) was retired on August 31, 2024; the Azure Monitor Agent replaces it. NSG flow logs no longer accept new configurations and retire on September 30, 2027; use VNet flow logs. Scattered workspaces also make cross-workload queries harder."
+  },
+  "bk-a": {
+   "station": "backup",
+   "grade": "good",
+   "concept": "Azure Backup: Recovery Services vaults, soft delete, immutability",
+   "why": "GRS with Cross Region Restore lets you restore in the paired region. Soft delete and immutability protect backups even from someone with admin rights. Trusted Launch VMs need the Enhanced policy. Azure SQL Database already keeps automated backups for point-in-time restore, and long-term retention keeps them for years. Choose the vault’s redundancy before protecting the first item."
+  },
+  "bk-b": {
+   "station": "backup",
+   "grade": "okay",
+   "concept": "Vault storage redundancy",
+   "why": "LRS is cheaper and fine for non-critical data, but the backups live in one datacenter, and you cannot simply switch the vault to GRS once items are protected. For the system that runs every store, geo-redundancy is worth paying for."
+  },
+  "bk-c": {
+   "station": "backup",
+   "grade": "bad",
+   "concept": "Snapshots are not a backup strategy",
+   "why": "Snapshots in the same resource group die with it, are not application-consistent across disks, and come with no retention policy, alerts or soft delete."
+  },
+  "lock-a": {
+   "station": "locks",
+   "grade": "good",
+   "concept": "Resource locks",
+   "why": "CanNotDelete still allows changes but blocks deletion, even by an Owner, until someone with lock permissions removes it. Locks are inherited by everything in their scope."
+  },
+  "lock-b": {
+   "station": "locks",
+   "grade": "bad",
+   "concept": "ReadOnly lock side effects",
+   "why": "ReadOnly blocks every write, including some operations that look like reads. The scale set cannot scale out, and listing storage account keys (a POST) is denied, so anything that fetches keys fails."
+  },
+  "lock-c": {
+   "station": "locks",
+   "grade": "okay",
+   "concept": "Locks versus RBAC",
+   "why": "RBAC limits who can delete, but it does not stop someone with the right role from making a mistake. A lock is a cheap second check on what you cannot afford to lose."
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "station": "subs",
+   "title": "Monday, 8:02 a.m.",
+   "text": [
+    "Harbor & Pine Outfitters sells tents, kayaks and rain gear from twelve coastal stores and a busy website. The server closet behind the stockroom is full, and the lease on the old datacenter cage ends in ten weeks.",
+    "Priya, the CTO, sets a coffee on your desk. “You’re our cloud engineer now. Build us an Azure landing zone. The spring catalog launches in ten weeks, and Marcus’s developers want somewhere to deploy by Friday.”",
+    "There is already one Azure subscription: pay-as-you-go, opened by someone who has since left, holding a single forgotten test VM."
+   ],
+   "choices": [
+    {
+     "text": "Keep it simple. Build everything in the existing subscription and separate dev from prod with resource groups.",
+     "to": "speed",
+     "outcome": "sub-b"
+    },
+    {
+     "text": "Sketch the management group and subscription structure before anyone deploys anything.",
+     "to": "mg",
+     "outcome": "sub-a"
+    }
+   ]
+  },
+  {
+   "id": "mg",
+   "station": "mg",
+   "title": "The family tree",
+   "text": [
+    "You open a whiteboard. Management groups let you assign Azure Policy and roles once and have them flow down to every subscription beneath. A tree can go six levels deep under the tenant root group, but nobody wants to manage six.",
+    "You sketch three shapes."
+   ],
+   "choices": [
+    {
+     "text": "Split the top level into Dev, Test and Prod management groups, each holding every workload.",
+     "to": "envmg",
+     "outcome": "mg-b"
+    },
+    {
+     "text": "An intermediate root, “Harbor & Pine”, with Platform (Management, Connectivity and Identity subscriptions) and Landing zones (Corp and Online), plus Sandbox and Decommissioned groups.",
+     "to": "policy",
+     "outcome": "mg-a"
+    },
+    {
+     "text": "Mirror the org chart: Company, Division, Department, Team, with one subscription per team.",
+     "to": "reorg",
+     "outcome": "mg-c"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "station": "subs",
+   "title": "Speed run",
+   "text": [
+    "By Wednesday Marcus’s team has deployed into rg-web-dev and rg-web-prod. Everyone has Contributor on the subscription, so nothing blocks anybody.",
+    "Then Lena from finance calls. “The Azure invoice is one big number. How do I charge the web team separately from the warehouse team? And why is there a VM in Brazil?”"
+   ],
+   "choices": [
+    {
+     "text": "Keep the one subscription and tag every resource with a costCenter so finance can filter the bill.",
+     "to": "policy",
+     "outcome": "sub-tag"
+    },
+    {
+     "text": "Stop and retrofit. Create the management group tree and new subscriptions now, and move the workloads while they are still small.",
+     "to": "mg",
+     "outcome": "sub-fix"
+    }
+   ]
+  },
+  {
+   "id": "envmg",
+   "station": "mg",
+   "title": "Three copies of everything",
+   "text": [
+    "Your Dev, Test and Prod groups look tidy on the whiteboard. Then the security review starts.",
+    "Every guardrail, from allowed regions to required tags, has to be assigned three times. And the shared hub network doesn’t belong to any one environment, so you park the Connectivity subscription directly under the tenant root for now. “We’ll clean it up later,” you tell yourself."
+   ],
+   "choices": [
+    {
+     "text": "Move on to guardrails.",
+     "to": "policy"
+    }
+   ]
+  },
+  {
+   "id": "reorg",
+   "station": "mg",
+   "title": "Reorg Thursday",
+   "text": [
+    "Your tree is a thing of beauty: twenty-two management groups, five levels deep.",
+    "Two weeks later, Retail and E-commerce merge into a single Digital division. Three teams change departments, so their subscriptions move between management groups. Each move changes which policies apply, and a policy that blocked public IPs quietly stops covering two subscriptions."
+   ],
+   "choices": [
+    {
+     "text": "Move on to guardrails.",
+     "to": "policy"
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "station": "policy",
+   "title": "Rules of the road",
+   "text": [
+    "Next, guardrails. Finance wants every resource to carry a costCenter tag. Security wants resources only in the two regions you have approved.",
+    "You open Azure Policy."
+   ],
+   "choices": [
+    {
+     "text": "Assign the tag and location policies with the Audit effect on each subscription, so nothing is ever blocked.",
+     "to": "rbac",
+     "outcome": "pol-b"
+    },
+    {
+     "text": "Write a tagging and region standard on the wiki and ask the teams to follow it.",
+     "to": "untagged",
+     "outcome": "pol-c"
+    },
+    {
+     "text": "At the Landing zones management group, assign “Require a tag on resource groups” (Deny), “Inherit a tag from the resource group if missing” (Modify, with a remediation task) and “Allowed locations” (Deny).",
+     "to": "rbac",
+     "outcome": "pol-a"
+    }
+   ]
+  },
+  {
+   "id": "untagged",
+   "station": "policy",
+   "title": "The untagged quarter",
+   "text": [
+    "Three months in, Lena runs a cost report. Forty percent of spend has no costCenter tag, and someone has deployed a GPU VM in a region nobody approved.",
+    "You spend two days tagging resources by hand and writing apologetic emails."
+   ],
+   "choices": [
+    {
+     "text": "Move on to access.",
+     "to": "rbac"
+    }
+   ]
+  },
+  {
+   "id": "rbac",
+   "station": "rbac",
+   "title": "Who gets the keys?",
+   "text": [
+    "Marcus’s team needs to deploy apps. The platform team, which is you and one other engineer, needs to run the hub network. Everyone, naturally, would like Owner."
+   ],
+   "choices": [
+    {
+     "text": "Create Entra ID security groups and assign built-in roles to the groups at the narrowest workable scope, such as Contributor on the app’s subscription. Make Owner an eligible role through Privileged Identity Management.",
+     "to": "topo",
+     "outcome": "rbac-a"
+    },
+    {
+     "text": "Give the dev team Owner on the Landing zones management group so they stop filing tickets.",
+     "to": "exempt",
+     "outcome": "rbac-c"
+    },
+    {
+     "text": "Assign Contributor to each developer individually on the workload subscription.",
+     "to": "topo",
+     "outcome": "rbac-b"
+    }
+   ]
+  },
+  {
+   "id": "exempt",
+   "station": "rbac",
+   "title": "The helpful exemption",
+   "text": [
+    "A Friday deploy fails because of your Allowed locations policy. A developer with Owner creates a policy exemption for the entire subscription, deploys, and goes home. Nobody removes it.",
+    "You find it six weeks later during an access review, along with two new Owners nobody approved."
+   ],
+   "choices": [
+    {
+     "text": "Move on to the network.",
+     "to": "topo"
+    }
+   ]
+  },
+  {
+   "id": "topo",
+   "station": "topo",
+   "title": "Drawing the water",
+   "text": [
+    "Now the network. Today there are three workloads: the public website, an internal inventory app and a reporting database. More are coming. The twelve stores will connect over site-to-site VPN."
+   ],
+   "choices": [
+    {
+     "text": "One large VNet for everything, with a subnet per workload.",
+     "to": "pond",
+     "outcome": "topo-b"
+    },
+    {
+     "text": "A separate VNet per workload, each peered directly to every other one.",
+     "to": "mesh",
+     "outcome": "topo-c"
+    },
+    {
+     "text": "Hub and spoke: a hub VNet in the Connectivity subscription holds shared services, and each workload gets its own spoke VNet peered to the hub.",
+     "to": "ip",
+     "outcome": "topo-a"
+    }
+   ]
+  },
+  {
+   "id": "pond",
+   "station": "topo",
+   "title": "One big pond",
+   "text": [
+    "Everything lands in one shared VNet with subnets for web, inventory and data. It works on day one.",
+    "By week six there are fourteen subnets and nine NSGs, and every team has asked for Network Contributor on the whole VNet just to add a subnet."
+   ],
+   "choices": [
+    {
+     "text": "Move on to addressing.",
+     "to": "ip"
+    }
+   ]
+  },
+  {
+   "id": "mesh",
+   "station": "topo",
+   "title": "The tangled web",
+   "text": [
+    "Three VNets, three peerings. Then the stores’ VPN. A gateway in one VNet can be shared over peering with “use remote gateways”, but only with VNets peered directly to it, because peering is not transitive.",
+    "Marcus asks whether the inventory VNet can reach the stores through the web VNet. It can’t."
+   ],
+   "choices": [
+    {
+     "text": "Keep the mesh and add a VPN gateway to every VNet that needs the stores.",
+     "to": "ip",
+     "outcome": "mesh-b"
+    },
+    {
+     "text": "Rework it now into hub and spoke: build a hub for the gateway and firewall, and re-peer each VNet to it.",
+     "to": "ip",
+     "outcome": "mesh-a"
+    }
+   ]
+  },
+  {
+   "id": "ip",
+   "station": "ip",
+   "title": "Numbers on the map",
+   "text": [
+    "Before creating any VNet you need address ranges. The stores and the old datacenter use 10.0.0.0/16 and 192.168.0.0/16."
+   ],
+   "choices": [
+    {
+     "text": "Write an IP plan: hub 10.100.0.0/22, spokes carved in /20 blocks from 10.101.0.0/16, nothing overlapping on-premises, room kept for growth.",
+     "to": "vpn",
+     "outcome": "ip-a"
+    },
+    {
+     "text": "Give every VNet its own /16 counting up from 10.100.0.0: no overlaps, plenty of room.",
+     "to": "vpn",
+     "outcome": "ip-c"
+    },
+    {
+     "text": "Let each team choose at creation time. The portal suggests 10.0.0.0/16, so most accept it.",
+     "to": "overlap",
+     "outcome": "ip-b"
+    }
+   ]
+  },
+  {
+   "id": "overlap",
+   "station": "ip",
+   "title": "Address already in use",
+   "text": [
+    "You try to peer the web spoke to the hub. The portal refuses: the address spaces overlap. The VPN to the stores fails too, because 10.0.0.0/16 is already a store network.",
+    "Peered VNets can’t overlap, and you can’t change a subnet’s range while resources sit in it. You spend the weekend rebuilding two VNets from a proper plan."
+   ],
+   "choices": [
+    {
+     "text": "Move on to the stores.",
+     "to": "vpn"
+    }
+   ]
+  },
+  {
+   "id": "vpn",
+   "station": "vpn",
+   "title": "The road to the stores",
+   "text": [
+    "The twelve stores need to reach the inventory app. You will deploy an Azure VPN gateway, which lives in a subnet that must be named GatewaySubnet."
+   ],
+   "choices": [
+    {
+     "text": "Put a VPN gateway in each spoke that needs the stores.",
+     "to": "tunnels",
+     "outcome": "vpn-b"
+    },
+    {
+     "text": "Put one zone-redundant VPN gateway in the hub. On each peering, allow gateway transit on the hub side and turn on “use remote gateways” on the spoke side.",
+     "to": "egress",
+     "outcome": "vpn-a"
+    }
+   ]
+  },
+  {
+   "id": "tunnels",
+   "station": "vpn",
+   "title": "Twelve stores, three tunnels each",
+   "text": [
+    "Every store firewall now needs a tunnel to each spoke gateway. The store network vendor bills per change.",
+    "Two stores get a setting wrong and spend a morning unable to look up stock."
+   ],
+   "choices": [
+    {
+     "text": "Move on to outbound traffic.",
+     "to": "egress"
+    }
+   ]
+  },
+  {
+   "id": "egress",
+   "station": "egress",
+   "title": "No way out",
+   "text": [
+    "The first web VM boots and can’t download its updates. You remember why: new subnets are now private by default. The portal has done this for a while, and API versions released after March 31, 2026 do too. There is no default outbound internet access, so you must pick an explicit method."
+   ],
+   "choices": [
+    {
+     "text": "Attach a NAT gateway to each spoke subnet that needs outbound access.",
+     "to": "admin",
+     "outcome": "egress-b"
+    },
+    {
+     "text": "Deploy Azure Firewall in the hub. Give each spoke subnet a route table with 0.0.0.0/0, next hop type Virtual appliance, pointing at the firewall’s private IP. Allow only the sites you need.",
+     "to": "admin",
+     "outcome": "egress-a"
+    },
+    {
+     "text": "Give each VM a Standard public IP.",
+     "to": "windows",
+     "outcome": "egress-c"
+    }
+   ]
+  },
+  {
+   "id": "windows",
+   "station": "egress",
+   "title": "Open windows",
+   "text": [
+    "Outbound works. So does inbound. An hour later Microsoft Defender for Cloud lists your VMs under a recommendation to close management ports, because someone scanning the internet has already found them."
+   ],
+   "choices": [
+    {
+     "text": "Move on to admin access.",
+     "to": "admin"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "station": "bastion",
+   "title": "The side door",
+   "text": [
+    "The ops team needs RDP and SSH to VMs in every spoke."
+   ],
+   "choices": [
+    {
+     "text": "Use the free Bastion Developer SKU. It needs no dedicated subnet.",
+     "to": "devsku",
+     "outcome": "admin-b"
+    },
+    {
+     "text": "Add an NSG rule allowing 3389 and 22 from Any at priority 100, and connect to the VMs’ public IPs.",
+     "to": "signins",
+     "outcome": "admin-c"
+    },
+    {
+     "text": "Deploy Azure Bastion Standard in the hub, in AzureBastionSubnet (/26 or larger). It reaches VMs in peered spokes, admins can use the native client, and VMs keep no public IPs.",
+     "to": "nsg",
+     "outcome": "admin-a"
+    }
+   ]
+  },
+  {
+   "id": "devsku",
+   "station": "bastion",
+   "title": "Wrong side of the bridge",
+   "text": [
+    "Developer works nicely for VMs in its own VNet. Then the ops team tries to reach a database VM in another spoke, and learns that the Developer SKU doesn’t support peered VNets.",
+    "You add a /26 AzureBastionSubnet to the hub and move up to Standard."
+   ],
+   "choices": [
+    {
+     "text": "Move on to segmentation.",
+     "to": "nsg"
+    }
+   ]
+  },
+  {
+   "id": "signins",
+   "station": "bastion",
+   "title": "Four thousand failed sign-ins",
+   "text": [
+    "By morning the security log shows thousands of failed RDP sign-ins from all over the world. One test VM had a weak local admin password, and it is now mining cryptocurrency.",
+    "You isolate and rebuild it, delete the rule and the public IPs, and deploy Bastion Standard in the hub after all."
+   ],
+   "choices": [
+    {
+     "text": "Move on to segmentation.",
+     "to": "nsg"
+    }
+   ]
+  },
+  {
+   "id": "nsg",
+   "station": "nsg",
+   "title": "Doors inside the house",
+   "text": [
+    "Now the traffic between tiers. The web tier should reach the API tier on 443, and only the API tier should reach the database on 1433."
+   ],
+   "choices": [
+    {
+     "text": "Things keep timing out. Add Allow Any Any at priority 100 to the shared NSG to stop the tickets.",
+     "to": "flat",
+     "outcome": "nsg-c"
+    },
+    {
+     "text": "Put NSGs on both the subnets and every NIC, each with its own copy of the rules.",
+     "to": "debug",
+     "outcome": "nsg-b"
+    },
+    {
+     "text": "Put an NSG on each subnet, group VMs with application security groups (asg-web, asg-api, asg-db), allow only the needed flows, and add a deny-all at priority 4000 so the default AllowVnetInBound rule never gets a say.",
+     "to": "debug",
+     "outcome": "nsg-a"
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "station": "nsg",
+   "title": "Flat earth",
+   "text": [
+    "The tickets stop. So does all segmentation. A penetration tester Lena hires later goes from a web VM straight to the database port in one hop.",
+    "You rebuild the NSG rules properly, and the old timeouts come straight back. Nobody ever found out why."
+   ],
+   "choices": [
+    {
+     "text": "Move on.",
+     "to": "debug"
+    }
+   ]
+  },
+  {
+   "id": "debug",
+   "station": "debug",
+   "title": "The mystery timeout",
+   "text": [
+    "Monday morning. A newly built API VM can’t reach the database on 1433. The other API VMs can. Marcus is standing behind your chair."
+   ],
+   "choices": [
+    {
+     "text": "Restart the new VM. It’s probably something transient.",
+     "to": "restart",
+     "outcome": "trb-c"
+    },
+    {
+     "text": "Dissociate the NSG from the database subnet for a minute to see if it is the cause.",
+     "to": "itworks",
+     "outcome": "trb-b"
+    },
+    {
+     "text": "Open Network Watcher, run IP flow verify from the new VM to the database, then check the NIC’s effective security rules.",
+     "to": "found",
+     "outcome": "trb-a"
+    }
+   ]
+  },
+  {
+   "id": "restart",
+   "station": "debug",
+   "title": "Have you tried turning it off?",
+   "text": [
+    "The VM restarts. Four minutes later it still can’t reach the database. Marcus is still behind your chair, and now he has a second coffee."
+   ],
+   "choices": [
+    {
+     "text": "Try something else.",
+     "to": "debug"
+    }
+   ]
+  },
+  {
+   "id": "itworks",
+   "station": "debug",
+   "title": "It works!",
+   "text": [
+    "With no NSG on the database subnet, the new VM connects instantly. Marcus cheers and closes the ticket.",
+    "The NSG stays dissociated for the next four months, until an audit notices that anything in any peered VNet, and every store, can reach the database."
+   ],
+   "choices": [
+    {
+     "text": "Move on to the data.",
+     "to": "private"
+    }
+   ]
+  },
+  {
+   "id": "found",
+   "station": "debug",
+   "title": "The rule with a name",
+   "text": [
+    "IP flow verify answers in seconds: access denied, and it names your deny-all rule. The effective security rules show why. Whoever built the new VM never added its network interface to asg-api, so the allow rule doesn’t match it.",
+    "One change later, the VM connects. Nothing else was touched."
+   ],
+   "choices": [
+    {
+     "text": "Move on to the data.",
+     "to": "private"
+    }
+   ]
+  },
+  {
+   "id": "private",
+   "station": "private",
+   "title": "The vault and the warehouse",
+   "text": [
+    "The website keeps product photos in a storage account, and the inventory app uses Azure SQL Database. Both have public endpoints by default."
+   ],
+   "choices": [
+    {
+     "text": "Enable service endpoints for Storage and SQL on the app subnets and limit each service’s firewall to those subnets.",
+     "to": "storage",
+     "outcome": "pe-b"
+    },
+    {
+     "text": "Leave public access on. The app uses a SAS token with a two-year expiry, kept in its config file.",
+     "to": "leak",
+     "outcome": "pe-c"
+    },
+    {
+     "text": "Create private endpoints for the storage account (blob) and the SQL server, and disable public network access on both.",
+     "to": "dns",
+     "outcome": "pe-a"
+    }
+   ]
+  },
+  {
+   "id": "leak",
+   "station": "private",
+   "title": "Two years is a long time",
+   "text": [
+    "A contractor’s copy of the config file ends up in a public code repository. Within a day, someone has listed the container and downloaded every product photo.",
+    "The SAS was signed with the account key and no stored access policy, so the only way to revoke it is to rotate the key, which breaks every app using it. You rotate it at midnight."
+   ],
+   "choices": [
+    {
+     "text": "Move on to storage.",
+     "to": "storage"
+    }
+   ]
+  },
+  {
+   "id": "dns",
+   "station": "dns",
+   "title": "What’s in a name?",
+   "text": [
+    "The private endpoints are up, but the web VMs still resolve the storage account’s blob.core.windows.net name to a public IP, and the connection is refused because public access is off."
+   ],
+   "choices": [
+    {
+     "text": "Add the private IPs to the hosts file on each VM.",
+     "to": "hosts",
+     "outcome": "dns-c"
+    },
+    {
+     "text": "Create private DNS zones privatelink.blob.core.windows.net and privatelink.database.windows.net in the Connectivity subscription and link them to the hub. Deploy Azure DNS Private Resolver in the hub, point every spoke’s DNS at its inbound endpoint, and give the stores’ DNS servers conditional forwarders to it.",
+     "to": "storage",
+     "outcome": "dns-a"
+    },
+    {
+     "text": "Create the private DNS zones and link them to each spoke VNet individually.",
+     "to": "storage",
+     "outcome": "dns-b"
+    }
+   ]
+  },
+  {
+   "id": "hosts",
+   "station": "dns",
+   "title": "The forgotten line",
+   "text": [
+    "It works until autoscale adds a new web VM from the image. The new VM has no hosts entry, and a third of requests fail. The stores can’t resolve the names either.",
+    "You set up private DNS zones properly the next morning."
+   ],
+   "choices": [
+    {
+     "text": "Move on to storage.",
+     "to": "storage"
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "station": "storage",
+   "title": "Copies of copies",
+   "text": [
+    "The product photos are the website. Lose them and the catalog goes dark."
+   ],
+   "choices": [
+    {
+     "text": "GRS for geo-replication, with no soft delete or versioning.",
+     "to": "compute",
+     "outcome": "st-b"
+    },
+    {
+     "text": "ZRS for the account, plus blob soft delete, container soft delete and versioning, with a lifecycle rule that moves old versions to the Cool tier.",
+     "to": "compute",
+     "outcome": "st-a"
+    },
+    {
+     "text": "LRS, the cheapest option, with no data protection.",
+     "to": "deleted",
+     "outcome": "st-c"
+    }
+   ]
+  },
+  {
+   "id": "deleted",
+   "station": "storage",
+   "title": "Cleanup, cloud edition",
+   "text": [
+    "A cleanup script with the wrong prefix deletes the product-images container. There is no soft delete to undo it.",
+    "The photographers spend two weeks reshooting the catalog."
+   ],
+   "choices": [
+    {
+     "text": "Move on to compute.",
+     "to": "compute"
+    }
+   ]
+  },
+  {
+   "id": "compute",
+   "station": "compute",
+   "title": "Doors open at nine",
+   "text": [
+    "Now the web tier for launch day. Traffic is quiet at night and spikes hard when the catalog email goes out."
+   ],
+   "choices": [
+    {
+     "text": "One large VM with Premium SSD. It’s fast and easy to manage.",
+     "to": "wall",
+     "outcome": "vm-c"
+    },
+    {
+     "text": "A Virtual Machine Scale Set (Flexible orchestration) spread across three availability zones, autoscaling on CPU, behind a zone-redundant Application Gateway with WAF v2.",
+     "to": "monitor",
+     "outcome": "vm-a"
+    },
+    {
+     "text": "Two VMs in an availability set behind a Standard Load Balancer.",
+     "to": "monitor",
+     "outcome": "vm-b"
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "station": "compute",
+   "title": "The 9:00 wall",
+   "text": [
+    "In the launch rehearsal the test email goes out at 9:00. By 9:04 the VM’s CPU is pinned at 100%.",
+    "You resize to a bigger VM size, which needs a restart, so the site is down for the busiest ten minutes of the morning. You rebuild the tier as a zone-spread scale set before the real launch."
+   ],
+   "choices": [
+    {
+     "text": "Move on to monitoring.",
+     "to": "monitor"
+    }
+   ]
+  },
+  {
+   "id": "monitor",
+   "station": "monitor",
+   "title": "Who’s watching?",
+   "text": [
+    "Priya asks, “If the website slows down at 2 a.m., who finds out, and how?”"
+   ],
+   "choices": [
+    {
+     "text": "Each team creates its own workspace and installs the Log Analytics agent from an old blog post, with NSG flow logs for network data.",
+     "to": "silent",
+     "outcome": "mon-c"
+    },
+    {
+     "text": "Rely on the platform metrics every VM already has, with a CPU alert that emails you.",
+     "to": "backup",
+     "outcome": "mon-b"
+    },
+    {
+     "text": "One central Log Analytics workspace in the Management subscription. Azure Policy deploys the Azure Monitor Agent with data collection rules to every VM. Turn on VM insights and VNet flow logs with traffic analytics, and send alert rules to an action group that pages on-call.",
+     "to": "backup",
+     "outcome": "mon-a"
+    }
+   ]
+  },
+  {
+   "id": "silent",
+   "station": "monitor",
+   "title": "Silent agents",
+   "text": [
+    "The old agent is retired and unsupported, and half the VMs never report in. The portal won’t let you create new NSG flow logs at all.",
+    "You start again with the Azure Monitor Agent and VNet flow logs, two weeks closer to launch."
+   ],
+   "choices": [
+    {
+     "text": "Move on to backup.",
+     "to": "backup"
+    }
+   ]
+  },
+  {
+   "id": "backup",
+   "station": "backup",
+   "title": "When, not if",
+   "text": [
+    "The inventory data lives in Azure SQL Database. The web and API tiers run on VMs created with Trusted Launch, the default security type for new VMs."
+   ],
+   "choices": [
+    {
+     "text": "Create a Recovery Services vault with geo-redundant storage and Cross Region Restore, keep soft delete on, enable immutability, and use the Enhanced policy for the VMs. Add long-term retention to the database’s built-in backups.",
+     "to": "locks",
+     "outcome": "bk-a"
+    },
+    {
+     "text": "Have a script take nightly managed disk snapshots and keep them in the same resource group as the VMs.",
+     "to": "tidy",
+     "outcome": "bk-c"
+    },
+    {
+     "text": "Create a vault with locally redundant storage to save money, with a daily Enhanced policy.",
+     "to": "locks",
+     "outcome": "bk-b"
+    }
+   ]
+  },
+  {
+   "id": "tidy",
+   "station": "backup",
+   "title": "The tidy-up",
+   "text": [
+    "A teammate deletes an old resource group to tidy up. It held the snapshots.",
+    "Two days later a bad update corrupts the inventory VM’s disk. There is nothing to restore it from."
+   ],
+   "choices": [
+    {
+     "text": "Move on.",
+     "to": "locks"
+    }
+   ]
+  },
+  {
+   "id": "locks",
+   "station": "locks",
+   "title": "The last guardrail",
+   "text": [
+    "Launch is a week away. Priya asks one more question. “What stops someone deleting the hub by accident?”"
+   ],
+   "choices": [
+    {
+     "text": "Put a ReadOnly lock on the resource group that holds the web scale set and the storage account.",
+     "to": "frozen",
+     "outcome": "lock-b"
+    },
+    {
+     "text": "No locks. RBAC is enough.",
+     "to": "launch",
+     "outcome": "lock-c"
+    },
+    {
+     "text": "Put a CanNotDelete lock on the hub network resource group.",
+     "to": "launch",
+     "outcome": "lock-a"
+    }
+   ]
+  },
+  {
+   "id": "frozen",
+   "station": "locks",
+   "title": "Frozen",
+   "text": [
+    "Launch rehearsal: the scale set tries to add instances and fails, because the lock blocks the write. The deploy pipeline can’t list the storage keys either.",
+    "You remove the ReadOnly lock and put CanNotDelete on the hub instead."
+   ],
+   "choices": [
+    {
+     "text": "Go to launch day.",
+     "to": "launch"
+    }
+   ]
+  },
+  {
+   "id": "launch",
+   "title": "Launch day",
+   "text": [
+    "At 9:00 a.m. the spring catalog email goes out to two hundred thousand customers. Priya pulls up a chair. Marcus pretends not to be nervous. Lena has the cost dashboard open.",
+    "Whatever you built is about to find out what it’s made of."
+   ],
+   "final": true
+  },
+  {
+   "id": "end-a",
+   "title": "The lighthouse",
+   "text": [
+    "Traffic climbs to six times normal, and the scale set grows across three zones to meet it. Every byte leaving the network goes through one firewall, every admin session goes through Bastion, and the photos and database are reachable only over private addresses.",
+    "At 2 a.m. a disk fills up on an API VM. The alert reaches on-call before any customer notices. Lena’s report splits the bill by team to the cent.",
+    "Priya forwards your design to the board with one line: “This is how we do cloud now.”"
+   ],
+   "ending": {
+    "min": 44
+   }
+  },
+  {
+   "id": "end-b",
+   "title": "Good bones",
+   "text": [
+    "Launch goes well. The site holds, the stores can reach inventory, and nothing ends up on the news.",
+    "A few rough edges show over the following month: a rule here that took too long to find, a bill there that could have been smaller. Nothing is on fire, but you keep a list titled “next quarter”, and it is not short."
+   ],
+   "ending": {
+    "min": 24
+   }
+  },
+  {
+   "id": "end-c",
+   "title": "Held together with tape",
+   "text": [
+    "The site stays up, mostly. The store VPN drops twice in launch week, and the bill is a third higher than the estimate.",
+    "Every change needs three people and a prayer, because nobody is quite sure which rule or route does what. You spend more time fixing than building, and the backlog of “we should really” grows every week."
+   ],
+   "ending": {
+    "min": 8
+   }
+  },
+  {
+   "id": "end-d",
+   "title": "The 2 a.m. pager",
+   "text": [
+    "At 9:06 the site falls over. By noon the security team has questions about a VM in a region nobody approved, a SAS token on the internet and a database any store laptop can reach.",
+    "The next three months go to an incident review, a re-architecture and a lot of meetings with words like “remediation” in the title. The good news: you will never forget why any of this matters."
+   ],
+   "ending": {
+    "min": -999
+   }
+  }
+ ]
+}
