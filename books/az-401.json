@@ -7,6 +7,7 @@
  "tagline": "A branching AZ-401 story. Rebuild how a freight company ships software, one decision at a time.",
  "blurb": "You are the new DevOps engineer at a freight company that releases from one laptop on Fridays. You have eight weeks before peak season to change how the team plans, builds, secures, ships and watches its software, with AI agents in the mix.",
  "mapLabel": "Route map of your delivery pipeline decisions",
+ "icon": "pipeline",
  "factCheck": "An original study story for the Microsoft AZ-401 exam, which was in beta when this was written. Facts checked against Microsoft Learn and GitHub documentation in December 2026; these products change quickly, so confirm anything critical in the current docs.",
  "printSeed": 20261208,
  "theme": {
