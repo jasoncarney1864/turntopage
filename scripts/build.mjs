@@ -40,20 +40,37 @@ const head = (title, desc, up) => `<!DOCTYPE html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
+<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
 <link rel="preload" href="${up}assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/style.css">
 <link rel="stylesheet" href="${up}assets/books.css">
 </head>`;
+// The mark: a page with a turned corner and a path that forks.
+const mark = fs.readFileSync(path.join(root, 'src', 'logo.svg'), 'utf8').replace('<svg ', '<svg class="mark" ').replace(' role="img" aria-label="Turn to Page"', ' aria-hidden="true"').replace('<rect width="64" height="64" rx="14" fill="#0b5c73"/>', '<rect width="64" height="64" rx="14" fill="rgb(255 255 255 / .14)"/>').replaceAll('#0b5c73', 'var(--band)').trim();
+// Shelf header art: one line of stations with a fork, echoing the route map inside each book.
+const hero = `<svg class="hero" viewBox="0 0 360 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 62h112c26 0 30-36 56-36h164" opacity=".9"/><path d="M126 62h88c22 0 26 20 48 20h84" opacity=".45"/></g><g fill="var(--band)" stroke="#fff" stroke-width="4"><circle cx="14" cy="62" r="7"/><circle cx="70" cy="62" r="7"/><circle cx="238" cy="26" r="7"/><circle cx="294" cy="26" r="7"/><circle cx="346" cy="26" r="7"/></g><g fill="var(--band)" stroke="#fff" stroke-width="4" opacity=".55"><circle cx="262" cy="82" r="6"/><circle cx="346" cy="82" r="6"/></g><circle cx="126" cy="62" r="13" fill="none" stroke="#ff5a3c" stroke-width="4"/><circle cx="126" cy="62" r="8" fill="#ff5a3c"/></svg>`;
+// Shelf icons a book can name with "icon". Unknown or missing names fall back to "book".
+const ICONS = {
+  book: '<path d="M4 6.500c3-1.5 6-1.5 8 0v12c-2-1.5-5-1.5-8 0zM20 6.500c-3-1.5-6-1.5-8 0v12c2-1.5 5-1.5 8 0z"/>',
+  landing: '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.500v8M8.5 11.500l3.5 3.5 3.5-3.500M8 18h8"/>',
+  pipeline: '<path d="M12 12c-1.8-2.7-3.3-4-5.2-4a4 4 0 1 0 0 8c1.9 0 3.4-1.3 5.2-4zm0 0c1.8 2.7 3.3 4 5.2 4a4 4 0 1 0 0-8c-1.9 0-3.4 1.3-5.2 4z"/>',
+  network: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.500V12M12 12l-5.5 4M12 12l5.5 4"/>',
+  shield: '<path d="M12 3.500l7 2.500v5.500c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.200L15 10.5"/>',
+  cluster: '<path d="M12 3l7.8 4.500v9L12 21l-7.8-4.500v-9z"/><path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9" opacity=".6"/>',
+};
+const icon = name => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICONS[name] || ICONS.book).replace(/(\d)00\b/g, '$1').replace(/\.(\d)0\b/g, '.$1')}</svg>`;
 const foot = up => `<footer class="foot"><div>${esc(site.disclaimer)} <a href="${up}about/">About this site</a></div></footer>`;
 
 // Shelf
 write('index.html', `${head(site.name, site.tagline, '')}
 <body>
-<header class="band"><div class="top"><div><h1>${esc(site.name)}</h1><p>${esc(site.tagline)}</p></div></div></header>
+<header class="band"><div class="top"><div class="brand">${mark}<div><h1>${esc(site.name)}</h1><p>${esc(site.tagline)}</p></div></div>${hero}</div></header>
 <div class="wrap">
 <p class="prose">${esc(site.intro)}</p>
 <ul class="shelf">
-${books.map(b => `<li><a class="book b-${b.id}" href="${b.id}/"><div class="spine"><div class="exam">${esc(b.vendor)} ${esc(b.exam)}</div><h2>${esc(b.title)}</h2></div><div class="body"><p>${esc(b.blurb)}</p><div class="facts">${b.stats.sections} sections · ${b.stats.decisions} decisions · ${b.stats.endings} endings</div></div></a></li>`).join('\n')}
+${books.map(b => `<li><a class="book b-${b.id}" href="${b.id}/"><div class="spine"><div><div class="exam">${esc(b.vendor)} ${esc(b.exam)}</div><h2>${esc(b.title)}</h2></div>${icon(b.icon)}</div><div class="body"><p>${esc(b.blurb)}</p><div class="facts">${b.stats.sections} sections · ${b.stats.decisions} decisions · ${b.stats.endings} endings</div></div></a></li>`).join('\n')}
 </ul>
 </div>
 ${foot('')}
@@ -64,7 +81,7 @@ ${foot('')}
 // About
 write('about/index.html', `${head('About · ' + site.name, site.tagline, '../')}
 <body>
-<header class="band"><div class="top"><div><a class="home" href="../">← All books</a><h1>About</h1><p>${esc(site.tagline)}</p></div></div></header>
+<header class="band"><div class="top"><div><a class="home" href="../">${mark}All books</a><h1>About</h1><p>${esc(site.tagline)}</p></div></div></header>
 <div class="wrap"><div class="prose">
 <p>${esc(site.intro)}</p>
 <h2>How a book works</h2>
@@ -96,7 +113,7 @@ for (const b of books) {
 <header class="band">
   <div class="top">
     <div>
-      <a class="home" href="../">← All books</a>
+      <a class="home" href="../">${mark}All books</a>
       <h1>${esc(b.title)}</h1>
       <p>${esc(b.tagline)}</p>
     </div>
