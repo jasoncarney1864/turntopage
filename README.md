@@ -13,6 +13,7 @@ the reader's own browser.
 | `books/<id>.json` | One file per book. The file name is the web address, so `az-104.json` is served at `/az-104/`. |
 | `src/engine.js` | The reader. Plays any book file; nothing in it is specific to one exam. |
 | `src/style.css` | Shared styles and self-hosted fonts. |
+| `src/logo.svg` | The mark. `favicon.svg` is a copy; the two PNG icons are rendered from it. |
 | `site.json` | Site name, tagline and the disclaimer shown on every page. |
 | `scripts/check.mjs` | Finds mistakes that would strand a reader. |
 | `scripts/build.mjs` | Builds `dist/`: the shelf, the about page and one page per book. |
@@ -43,6 +44,7 @@ No code changes are needed.
   "tagline": "One line under the title.",
   "blurb": "Two sentences for the shelf card.",
   "factCheck": "When and against what the facts were checked.",
+  "icon": "landing",              // optional shelf icon: book, landing, pipeline, network, shield, cluster
   "theme": { "line": ["#0b5c73", "#3fb1c9"], "band": ["#0b5c73", "#0a3442"] },  // optional [light, dark]
   "printSeed": 20261207,          // any number; fixes the scorecard numbering in print
   "points": { "good": 3, "okay": 1, "bad": -2 },

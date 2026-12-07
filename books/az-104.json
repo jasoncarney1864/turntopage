@@ -7,6 +7,7 @@
  "tagline": "A branching AZ-104 story. Build Azure for a coastal outfitter and live with every choice.",
  "blurb": "You are the new cloud engineer at a coastal outfitter with ten weeks to build an Azure landing zone. Every decision, from subscriptions to backup, changes how launch day goes.",
  "mapLabel": "Route map of your landing zone decisions",
+ "icon": "landing",
  "factCheck": "An original study story for the Microsoft AZ-104 exam. Facts checked against Microsoft Learn and the Cloud Adoption Framework in December 2026; Azure changes, so confirm anything critical in the current docs.",
  "printSeed": 20261207,
  "theme": {
