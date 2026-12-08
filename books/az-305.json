@@ -1,0 +1,1601 @@
+{
+ "id": "az-305",
+ "exam": "AZ-305",
+ "vendor": "Microsoft",
+ "certification": "Azure Solutions Architect Expert",
+ "title": "The Blueprint",
+ "tagline": "A branching AZ-305 story. Design Azure for a clinic group leaving its data center, and defend every choice.",
+ "blurb": "You are the solutions architect for a group of 38 veterinary clinics whose data center lease ends in ninety days. Design the identity, governance, data, continuity and infrastructure they will run on in Azure, then face the design review board.",
+ "mapLabel": "Route map of your architecture decisions",
+ "icon": "blueprint",
+ "factCheck": "An original study story for the Microsoft AZ-305 exam, following the skills outline dated April 17, 2026. Facts checked against Microsoft Learn documentation in December 2026; service names and limits change, so confirm anything critical in the current docs.",
+ "printSeed": 20261209,
+ "theme": {
+  "line": [
+   "#1d4fa3",
+   "#8db4f5"
+  ],
+  "band": [
+   "#1a4288",
+   "#12254a"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "assess",
+   "label": "Assess",
+   "act": "Foundations"
+  },
+  {
+   "id": "structure",
+   "label": "Structure",
+   "act": "Foundations"
+  },
+  {
+   "id": "compliance",
+   "label": "Compliance",
+   "short": "Policy",
+   "act": "Foundations"
+  },
+  {
+   "id": "identity",
+   "label": "Identity",
+   "act": "Foundations"
+  },
+  {
+   "id": "secrets",
+   "label": "Secrets",
+   "act": "Foundations"
+  },
+  {
+   "id": "logging",
+   "label": "Logging",
+   "short": "Logs",
+   "act": "Foundations"
+  },
+  {
+   "id": "network",
+   "label": "Connectivity",
+   "short": "Network",
+   "act": "Infrastructure"
+  },
+  {
+   "id": "edge",
+   "label": "Front door",
+   "short": "Edge",
+   "act": "Infrastructure"
+  },
+  {
+   "id": "compute",
+   "label": "Compute",
+   "act": "Infrastructure"
+  },
+  {
+   "id": "messaging",
+   "label": "Messaging",
+   "short": "Queues",
+   "act": "Infrastructure"
+  },
+  {
+   "id": "apis",
+   "label": "APIs and cache",
+   "short": "APIs",
+   "act": "Infrastructure"
+  },
+  {
+   "id": "sql",
+   "label": "SQL",
+   "act": "Data"
+  },
+  {
+   "id": "storage",
+   "label": "Blobs",
+   "act": "Data"
+  },
+  {
+   "id": "nosql",
+   "label": "NoSQL",
+   "act": "Data"
+  },
+  {
+   "id": "dataflow",
+   "label": "Analytics",
+   "act": "Data"
+  },
+  {
+   "id": "avail",
+   "label": "Availability",
+   "short": "Zones",
+   "act": "Continuity"
+  },
+  {
+   "id": "backup",
+   "label": "Backup",
+   "act": "Continuity"
+  },
+  {
+   "id": "dr",
+   "label": "Recovery",
+   "short": "DR",
+   "act": "Continuity"
+  }
+ ],
+ "outcomes": {
+  "as-a": {
+   "station": "assess",
+   "grade": "good",
+   "concept": "Assessing workloads before a migration",
+   "why": "The Cloud Adoption Framework starts a migration with an inventory you can trust. The Azure Migrate appliance discovers servers, databases and web apps, maps which machines talk to each other, and sizes Azure targets from measured use instead of from hardware bought years ago. With that you can decide per workload: rehost on a virtual machine, replatform to a managed service, refactor, or retire."
+  },
+  "as-b": {
+   "station": "assess",
+   "grade": "okay",
+   "concept": "Rehosting and how to size it",
+   "why": "Rehosting everything is a legitimate fast path, and some workloads will go that way. But a stale list misses servers and dependencies, and sizing to match on-premises hardware, instead of measured use, usually pays for capacity nobody needs. It also skips the question of which workloads belong on a managed service."
+  },
+  "as-c": {
+   "station": "assess",
+   "grade": "bad",
+   "concept": "Choosing a migration strategy per workload",
+   "why": "Refactoring can be the right long-term goal for an application that needs it. Making it a precondition for every server, against a fixed 90-day deadline, puts the largest and riskiest change first. The framework's approach is to assess, pick the least change that meets the goal for each workload, and modernize after the move where it pays off."
+  },
+  "st-a": {
+   "station": "structure",
+   "grade": "good",
+   "concept": "Management groups, subscriptions, resource groups and tags",
+   "why": "Subscriptions are a boundary for billing, quotas, policy and access, so separating production from non-production and from platform services gives each its own limits and blast radius. Management groups let you assign policy and roles once and have every subscription beneath inherit them. Resource groups hold things that share a lifecycle. Tags add the cost dimensions the hierarchy cannot express; they are not inherited by default, so a policy should require or copy them."
+  },
+  "st-b": {
+   "station": "structure",
+   "grade": "okay",
+   "concept": "When one subscription stops being enough",
+   "why": "For a small estate this works, and resource groups plus tags do answer the cost question. But production and test then share one set of subscription limits and one policy and access boundary, so every exception has to be carved out resource group by resource group. Separating them later means moving resources."
+  },
+  "st-c": {
+   "station": "structure",
+   "grade": "bad",
+   "concept": "What a resource group is for",
+   "why": "A resource group should hold resources that are deployed, updated and deleted together. With everything in one group, access can only be granted to all of it or resource by resource, a mistaken delete reaches everything, and a name is not something that cost reports, policy or role assignments can act on."
+  },
+  "cp-a": {
+   "station": "compliance",
+   "grade": "good",
+   "concept": "Azure Policy for managing compliance",
+   "why": "Azure Policy evaluates resources against rules, both continuously and at creation. Deny stops a non-compliant deployment, audit reports it, and deployIfNotExists and modify fix it. Grouping policies into an initiative and assigning it high in the management group hierarchy covers every current and future subscription. The compliance view, and the regulatory compliance dashboard in Microsoft Defender for Cloud, is the standing evidence an auditor asks for. Exemptions record approved exceptions."
+  },
+  "cp-b": {
+   "station": "compliance",
+   "grade": "okay",
+   "concept": "Audit versus deny effects",
+   "why": "Audit mode is the right way to introduce a policy, because it shows what would break before anything is blocked. Left there permanently, it only reports violations after they exist, so a database can sit exposed until the next review. Hard requirements should move to deny once the report is clean."
+  },
+  "cp-c": {
+   "station": "compliance",
+   "grade": "bad",
+   "concept": "Access control is not configuration control",
+   "why": "Role-based access control decides who can act. It does not decide what a compliant resource looks like. Anyone with Contributor can still create a storage account in the wrong region or with public access, and a document cannot produce evidence. Azure Policy is the control for resource configuration."
+  },
+  "id-a": {
+   "station": "identity",
+   "grade": "good",
+   "concept": "Hybrid identity with password hash synchronization",
+   "why": "With password hash synchronization, Microsoft Entra ID can check a sign-in itself, so cloud sign-in keeps working when the on-premises directory is unreachable. That matters while the directory sits in a room being emptied. Staff keep one identity and one password, Conditional Access applies multifactor authentication and other conditions at sign-in, and leaked-credential detection becomes available. It is Microsoft's recommended default for hybrid identity."
+  },
+  "id-b": {
+   "station": "identity",
+   "grade": "okay",
+   "concept": "Pass-through authentication and its dependency",
+   "why": "Pass-through authentication is a supported choice, usually picked when policy says passwords must be validated on-premises. The cost is a dependency: every cloud sign-in needs an agent and a domain controller to be reachable. During a data center exit that is the wrong dependency to add. Enabling password hash synchronization as a backup is the usual mitigation."
+  },
+  "id-c": {
+   "station": "identity",
+   "grade": "bad",
+   "concept": "One identity per person",
+   "why": "A shared account removes accountability. Logs can no longer say who opened a record, multifactor authentication cannot belong to one person, and removing a leaver means changing a password that twenty people know. Every person should have their own identity, and licensing is the price of that."
+  },
+  "cu-a": {
+   "station": "identity",
+   "grade": "good",
+   "concept": "Customer identity with Microsoft Entra External ID",
+   "why": "Customer identity is a different problem from workforce identity. Microsoft Entra External ID, in an external tenant, is built for it: branded self-service sign-up, social and email sign-in, password reset and multifactor authentication, at consumer scale and kept apart from the employee directory. The application then trusts standard tokens instead of storing passwords."
+  },
+  "cu-b": {
+   "station": "identity",
+   "grade": "okay",
+   "concept": "Building authentication yourself",
+   "why": "It works, and many applications run this way. But the team then owns password storage, reset flows, lockout, multifactor authentication and each new sign-in provider, and every one of those is a place to make a security mistake. A managed identity service takes that work and that risk away."
+  },
+  "cu-c": {
+   "station": "identity",
+   "grade": "bad",
+   "concept": "Guests are partners, not customers",
+   "why": "Guest accounts in the workforce tenant are for partners and contractors who work with your internal resources. Putting 210,000 customers there mixes consumers into the employee directory, subjects them to policies and reviews meant for staff, and offers none of the customer sign-up experience. Customers belong in an external tenant."
+  },
+  "se-a": {
+   "station": "secrets",
+   "grade": "good",
+   "concept": "Managed identities, least privilege and Key Vault",
+   "why": "A managed identity lets an Azure resource authenticate to services that support Microsoft Entra authentication with no credential for anyone to store, leak or rotate. Azure role-based access control then grants that identity only what it needs, at the narrowest scope. Secrets that must exist, such as a third party's key, go in Key Vault with soft delete and purge protection on, and App Service can read them through Key Vault references. Non-secret settings and feature flags fit Azure App Configuration."
+  },
+  "se-b": {
+   "station": "secrets",
+   "grade": "okay",
+   "concept": "The last secret",
+   "why": "Key Vault is the right home for secrets, keys and certificates, and this is a real improvement. But a client secret used to reach the vault is one more secret that has to be stored somewhere and rotated. A managed identity removes that last one, and removes the database and storage secrets entirely."
+  },
+  "se-c": {
+   "station": "secrets",
+   "grade": "bad",
+   "concept": "Long-lived keys and broad roles",
+   "why": "Getting secrets out of source control helps, but they remain long-lived keys that anyone who can view the app's settings can read. Contributor on a subscription lets the app's identity change or delete almost any resource in it, so one application bug or stolen credential reaches everything. Grant specific data roles at the narrowest scope instead."
+  },
+  "lg-a": {
+   "station": "logging",
+   "grade": "good",
+   "concept": "Designing logging, log routing and monitoring",
+   "why": "Azure Monitor collects platform metrics automatically, but resource logs go nowhere until a diagnostic setting routes them. Deploying those settings by policy means no resource is missed. A single workspace, or as few as requirements allow, lets you query and alert across the whole estate, with access controlled per table or per resource. Workspace-based Application Insights adds request tracing. Retention is set per table, and logs can also be routed to a storage account for cheap archive or to Event Hubs for an external security tool."
+  },
+  "lg-b": {
+   "station": "logging",
+   "grade": "okay",
+   "concept": "How many workspaces",
+   "why": "Separate workspaces are right when data must be split, for example by region for data residency, or by tenant. As a default they scatter the data: a request that crosses three services needs a cross-workspace query, alerts are defined several times, and volume discounts are harder to reach. Start with one and split for a reason."
+  },
+  "lg-c": {
+   "station": "logging",
+   "grade": "bad",
+   "concept": "Logs you did not route do not exist",
+   "why": "Platform metrics are kept for 93 days and the activity log for 90. Resource logs, such as database audit records or firewall decisions, are not collected at all until a diagnostic setting sends them somewhere. A log you did not route before an incident does not exist after it."
+  },
+  "nw-a": {
+   "station": "network",
+   "grade": "good",
+   "concept": "Connecting on-premises sites: VPN and hub-and-spoke",
+   "why": "A site-to-site VPN gives each clinic an encrypted tunnel over the internet line it already has, and can be set up in days. A hub-and-spoke layout puts shared services, such as the gateway and a firewall, in one hub network and peers each workload network to it, so connectivity and inspection are built once. Zone-redundant gateway SKUs survive a datacenter failure. For many branches, Azure Virtual WAN offers the same pattern as a managed service."
+  },
+  "nw-b": {
+   "station": "network",
+   "grade": "okay",
+   "concept": "When ExpressRoute is the answer",
+   "why": "ExpressRoute is a private connection through a connectivity provider. It does not cross the public internet, and it offers higher and more predictable bandwidth and latency. That fits a headquarters or a data center moving large volumes. For 38 small clinics it means 38 provider orders, weeks of lead time for each and a cost far beyond the need. A common design is ExpressRoute for the large site and VPN for the branches, with VPN as the backup path."
+  },
+  "nw-c": {
+   "station": "network",
+   "grade": "bad",
+   "concept": "Public endpoints with an allowlist",
+   "why": "An IP allowlist on a public endpoint leaves the database addressable from the internet and depends on 38 broadband lines keeping the same addresses. Private endpoints and private connectivity keep data services off the internet entirely, which is also what the compliance rules demand."
+  },
+  "ed-a": {
+   "station": "edge",
+   "grade": "good",
+   "concept": "Choosing a load-balancing service",
+   "why": "Choosing a load balancer comes down to two questions: is the traffic HTTP, and is it global or regional? Front Door is the global HTTP service. It terminates encrypted connections at Microsoft's edge, applies web application firewall rules, routes by URL path, caches, and probes each origin so that it stops sending traffic to an unhealthy region within seconds. Restricting the origin to Front Door stops anyone going around it."
+  },
+  "ed-b": {
+   "station": "edge",
+   "grade": "okay",
+   "concept": "Traffic Manager with regional gateways",
+   "why": "This works. Application Gateway is the regional HTTP load balancer with a web application firewall, and Traffic Manager steers between regions. But Traffic Manager works through DNS. It never sees the traffic, so it cannot terminate connections or filter requests, and failover waits for DNS caches to expire. You also configure and run a gateway in every region. Front Door does both jobs in one service."
+  },
+  "ed-c": {
+   "station": "edge",
+   "grade": "bad",
+   "concept": "Layer 4 versus layer 7",
+   "why": "Azure Load Balancer works at layer 4. It forwards TCP and UDP connections and knows nothing about HTTP, so it cannot terminate encrypted connections, route by URL or inspect requests for attacks. It is the right tool for non-HTTP traffic inside a region, not for a public website."
+  },
+  "co-a": {
+   "station": "compute",
+   "grade": "good",
+   "concept": "Matching compute to the workload and the team",
+   "why": "Match the compute service to the workload and to the people who will run it. App Service runs web apps and APIs as a managed platform: patching, scaling rules, deployment slots for swap-based releases, and zone redundancy on Premium plans, with no servers or cluster to operate. A virtual machine is the right choice only where software needs control of the operating system, as the vendor's driver does."
+  },
+  "co-b": {
+   "station": "compute",
+   "grade": "okay",
+   "concept": "When Kubernetes earns its keep",
+   "why": "Azure Kubernetes Service suits many containerized services that need fine control over scheduling and networking, and it would run Kennel well. But a cluster brings node pools, upgrades, ingress and security work that a five-person team with one web application would carry for no gain. For containers without that overhead, Azure Container Apps is the lighter option. For this application, App Service is enough."
+  },
+  "co-c": {
+   "station": "compute",
+   "grade": "bad",
+   "concept": "One big virtual machine",
+   "why": "One virtual machine is a single point of failure, and sizing it for the Monday peak pays for that peak all week. You still patch the operating system and the web server yourself. Several smaller instances that scale out, on a managed platform where possible, give both resilience and elasticity."
+  },
+  "ba-a": {
+   "station": "compute",
+   "grade": "good",
+   "concept": "Compute for batch processing",
+   "why": "Azure Batch is built for large jobs made of many independent tasks. It creates a pool of virtual machines, schedules tasks across them, retries failures and scales the pool to zero when the queue is empty, so you pay only while work runs. Spot capacity is sold at a deep discount and can be taken back at short notice, which is acceptable for tasks that can simply be run again."
+  },
+  "ba-b": {
+   "station": "compute",
+   "grade": "okay",
+   "concept": "A scheduled virtual machine",
+   "why": "This removes most of the waste, because a deallocated virtual machine is not billed for compute, though its disks still are. But one machine cannot spread the work wider to finish sooner, a failure mid-run means starting again by hand, and the scheduling and retry logic is yours to maintain."
+  },
+  "ba-c": {
+   "station": "compute",
+   "grade": "bad",
+   "concept": "Serverless limits",
+   "why": "Serverless functions suit short, event-driven work. On the Consumption plan an execution is stopped after at most ten minutes, so a three-hour job cannot run as one function. It could be redesigned as many small queue-driven functions, or moved to a plan without that limit, but as proposed it will not finish."
+  },
+  "ms-a": {
+   "station": "messaging",
+   "grade": "good",
+   "concept": "Messaging and event-driven architecture",
+   "why": "Messaging decouples a sender from its receivers, so a slow or failed consumer no longer blocks a booking, and a burst simply queues. Service Bus is the enterprise message broker: topics deliver a copy to every subscription, sessions give first-in, first-out handling per key, and duplicate detection and dead-letter queues deal with the awkward cases. Use Event Grid instead to react to discrete events, such as a blob being created, and Event Hubs to take in high-volume streams of telemetry."
+  },
+  "ms-b": {
+   "station": "messaging",
+   "grade": "okay",
+   "concept": "Storage queues versus Service Bus",
+   "why": "Storage queues are simple and cheap, hold very large backlogs, and would absorb the Monday burst. They do not offer publish-and-subscribe, guaranteed ordering, sessions or duplicate detection, so the three consumers and the ordering rule become code you write and test yourself. When those features are requirements, Service Bus is the fit."
+  },
+  "ms-c": {
+   "station": "messaging",
+   "grade": "bad",
+   "concept": "Synchronous coupling",
+   "why": "Synchronous calls tie Kennel's availability to the availability of all three systems at once. If any is slow, bookings are slow, and if one is down, a booking fails or is left half-finished. Retries under load make a struggling system worse. A queue or topic between them lets each side fail and recover independently."
+  },
+  "ap-a": {
+   "station": "apis",
+   "grade": "good",
+   "concept": "API integration with API Management",
+   "why": "API Management puts a gateway between consumers and backends. Policies at the gateway validate tokens, apply quotas and rate limits per subscription, transform and cache responses, and log every call, with no change to application code. Products and subscriptions let you grant or revoke one partner's access, versions let the backend change without breaking them, and the developer portal documents it all."
+  },
+  "ap-b": {
+   "station": "apis",
+   "grade": "okay",
+   "concept": "Doing the gateway's job in code",
+   "why": "This is workable for one partner. But authentication, throttling, per-partner logging and versioning all become application code, repeated for each API, and the backend itself sits on the internet. Those cross-cutting concerns are exactly what a gateway centralizes."
+  },
+  "ap-c": {
+   "station": "apis",
+   "grade": "bad",
+   "concept": "Integrating through the database",
+   "why": "Direct database access makes the schema the contract, so no table can change again without breaking a partner. It bypasses every business rule in the application, opens the database to outside networks, and gives no way to throttle a bad query. Integrate through an API, never through the data store."
+  },
+  "ca-a": {
+   "station": "apis",
+   "grade": "good",
+   "concept": "Caching with a shared, distributed cache",
+   "why": "In the cache-aside pattern the application looks in the cache first, reads the database only on a miss, and stores the result with an expiry. A distributed cache such as Azure Managed Redis, the successor to Azure Cache for Redis, is shared by every instance, so all of them see the same data and it survives an instance restarting or being removed. It is also the place for session state in a scaled-out application."
+  },
+  "ca-b": {
+   "station": "apis",
+   "grade": "okay",
+   "concept": "Scaling the database instead of caching",
+   "why": "More database capacity does make the page faster, and sometimes that is the quickest fix. But it pays the highest unit price in the design to recompute an answer that has not changed, and the cost grows with every clinic added. Cache what is read often and changes rarely, and scale the database for work only it can do."
+  },
+  "ca-c": {
+   "station": "apis",
+   "grade": "bad",
+   "concept": "In-memory state on scaled-out instances",
+   "why": "An in-memory cache is private to each instance. With several instances behind a load balancer, two front desks can see different schedules depending on which instance answers, and session state vanishes whenever an instance restarts or autoscale removes it. Shared state belongs in a shared store."
+  },
+  "sq-a": {
+   "station": "sql",
+   "grade": "good",
+   "concept": "Choosing a relational data service",
+   "why": "Azure SQL Managed Instance is the platform service with near-complete SQL Server compatibility: SQL Agent, cross-database queries, CLR and linked servers work at the instance level, as they do on-premises. Microsoft handles patching, backups and high availability. That makes it the usual target for moving an existing SQL Server estate without rewriting it."
+  },
+  "sq-b": {
+   "station": "sql",
+   "grade": "okay",
+   "concept": "SQL Server on a virtual machine",
+   "why": "SQL Server on a virtual machine gives full compatibility and access to the operating system, which some workloads need, for example a feature or version that no platform service supports. Nothing here needs that. Henrik would still own patching, backup configuration and the high-availability design, which is the work he hoped to hand over."
+  },
+  "sq-c": {
+   "station": "sql",
+   "grade": "bad",
+   "concept": "Compatibility gaps in Azure SQL Database",
+   "why": "Azure SQL Database is a fine target for new or modernized applications. But a single database has no SQL Agent and no CLR, and does not support ordinary cross-database queries. Every one of those would have to be redesigned before cutover, which is a rewrite of the data layer inside a 90-day deadline."
+  },
+  "mv-a": {
+   "station": "sql",
+   "grade": "good",
+   "concept": "Online database migration",
+   "why": "An online migration keeps the source in use while changes flow to the target, so downtime is only the final cutover. For SQL Server to Managed Instance, the Managed Instance link replicates in near real time, and Log Replay Service is the alternative based on shipping log backups. Azure Database Migration Service can orchestrate migrations like these. Either way you can test against the target before committing."
+  },
+  "mv-b": {
+   "station": "sql",
+   "grade": "okay",
+   "concept": "Offline backup and restore",
+   "why": "Native backup and restore is simple and reliable. The source must stop taking writes from the final backup until the restore completes, which for 1.2 terabytes is hours, not minutes. It suits systems that can close for a night. This one cannot."
+  },
+  "mv-c": {
+   "station": "sql",
+   "grade": "bad",
+   "concept": "What a BACPAC is for",
+   "why": "A BACPAC is a logical export of schema and data, intended for small databases and for moving between platforms. For a database this size it is slow, it is only consistent if nothing writes during the export, and a failed import means starting again. It is not a migration method for a busy 1.2-terabyte system."
+  },
+  "ds-a": {
+   "station": "sql",
+   "grade": "good",
+   "concept": "Service tiers and database scalability",
+   "why": "A service tier is a choice of storage and availability architecture, not only of size. General Purpose keeps data on remote storage and suits most workloads. Business Critical keeps it on local solid-state disks for lower latency and runs a set of replicas, one of which can serve read-only connections at no extra charge. Read scale-out moves the reports off the primary entirely. Compute size is then chosen within the tier."
+  },
+  "ds-b": {
+   "station": "sql",
+   "grade": "okay",
+   "concept": "Scaling up",
+   "why": "Scaling up is quick and can be reversed, and it will help. But reports and clinics still compete for the same primary, so the database must be sized for the worst hour of the week and paid for all week. Separating the read workload fixes the contention instead of outspending it."
+  },
+  "ds-c": {
+   "station": "sql",
+   "grade": "bad",
+   "concept": "Sharding when you do not need it",
+   "why": "Sharding spreads data across databases, and it is the answer when one database truly cannot hold or serve the load. It needs routing logic, makes cross-clinic queries hard, and is a deep application change. Lantern's problem is reads competing with writes, which a readable replica solves with a connection string. Where you do have many small separate databases, an elastic pool lets them share resources."
+  },
+  "bl-a": {
+   "station": "storage",
+   "grade": "good",
+   "concept": "Blob access tiers and lifecycle management",
+   "why": "Blob access tiers trade storage price against access price. Hot costs most to store and least to read. Cool and cold cost less to store and more to read, and expect data to stay at least 30 and 90 days. Archive is cheapest but offline: a blob must be rehydrated before it can be read, which takes hours, and it should stay 180 days. A lifecycle management policy moves blobs between tiers by age or last access automatically, so cost follows the real access pattern."
+  },
+  "bl-b": {
+   "station": "storage",
+   "grade": "okay",
+   "concept": "Everything in the hot tier",
+   "why": "Hot everywhere is simple and never slow. It also pays the top storage rate for seven years on images nobody opens after two months, and at 40 terabytes and growing that difference is large. Tiering exists for exactly this pattern."
+  },
+  "bl-c": {
+   "station": "storage",
+   "grade": "bad",
+   "concept": "Archive is offline",
+   "why": "Archive blobs cannot be read directly. Each must be rehydrated to an online tier first, which can take up to 15 hours at standard priority, and data moved or deleted before 180 days incurs an early deletion charge. That suits records kept for compliance, not images a vet needs at this week's follow-up visit."
+  },
+  "db-a": {
+   "station": "storage",
+   "grade": "good",
+   "concept": "Migrating large volumes of unstructured data",
+   "why": "Do the arithmetic first: 40 terabytes over a fully dedicated 200-megabit line is about 19 days, and this line is shared. Azure Data Box is a rugged storage device shipped to you. You copy to it at local network speed, ship it back, and Microsoft loads it into your storage account. An online tool then carries only the changes since the copy. Tens of terabytes on a modest line is offline-transfer territory."
+  },
+  "db-b": {
+   "station": "storage",
+   "grade": "okay",
+   "concept": "Online transfer on a tight line",
+   "why": "AzCopy is the right tool for online transfer, and it can resume and synchronize. Running mostly at night, 40 terabytes on this line takes around six weeks if nothing goes wrong. That leaves little margin before the lease ends, and it competes with database replication for the same line. It can work, but it bets the deadline on the network."
+  },
+  "db-c": {
+   "station": "storage",
+   "grade": "bad",
+   "concept": "The wrong tool for bulk transfer",
+   "why": "Browser uploads are for a handful of files. They cannot resume, cannot verify 30 million files, and cannot keep up with new images arriving. The copy would not finish."
+  },
+  "cs-a": {
+   "station": "nosql",
+   "grade": "good",
+   "concept": "Storing semi-structured data",
+   "why": "Semi-structured data with a changing shape fits a document database. Cosmos DB stores JSON without a fixed schema, indexes every property by default, and scales by partition, so choosing a partition key that spreads writes evenly and matches the common query, here one device's history, is the main design decision. Autoscale follows the load, time-to-live deletes old items automatically, and regions can be added later."
+  },
+  "cs-b": {
+   "station": "nosql",
+   "grade": "okay",
+   "concept": "Table Storage as a key-value store",
+   "why": "Table Storage is a low-cost key-value store and can hold this data. It indexes only the partition key and row key, so a query on any other field scans, and it lacks the throughput guarantees, time-to-live and multi-region writes that Cosmos DB provides. It is reasonable for simple lookups on a tight budget, and limiting as the queries grow."
+  },
+  "cs-c": {
+   "station": "nosql",
+   "grade": "bad",
+   "concept": "Telemetry in the transactional database",
+   "why": "A relational table wants a stable schema. Here each new device model means a schema change on the production database, most columns are empty in most rows, and 400 devices writing every minute add constant load to the system that runs the clinics. Keep telemetry out of the transactional database."
+  },
+  "df-a": {
+   "station": "dataflow",
+   "grade": "good",
+   "concept": "Data integration and analysis",
+   "why": "Data integration is its own layer. Data Factory orchestrates copying and transforming data from many sources, in the cloud and on-premises, on a schedule or a trigger. Landing it in Azure Data Lake Storage keeps cheap, complete history, and an analytics engine built for large scans serves the reports, so analysis never touches the transactional systems."
+  },
+  "df-b": {
+   "station": "dataflow",
+   "grade": "okay",
+   "concept": "Reporting straight from the sources",
+   "why": "For a few small sources this is fine, and it is where many teams start. Every report then repeats its own cleaning and joining logic, history is limited to what each source keeps, and every refresh queries the operational systems directly. As the questions multiply, a shared, modeled store pays for itself."
+  },
+  "df-c": {
+   "station": "dataflow",
+   "grade": "bad",
+   "concept": "Analytics on the transactional primary",
+   "why": "This makes the production database both the integration hub and the analytics engine. Long analytical scans compete with clinic transactions, a slow remote source holds resources on the primary, and nothing keeps history. Operational and analytical workloads should be separated."
+  },
+  "av-a": {
+   "station": "avail",
+   "grade": "good",
+   "concept": "High availability with availability zones",
+   "why": "Availability zones are physically separate datacenters within a region, each with independent power, cooling and networking. A zone-redundant service keeps running, with no action from you, when one zone fails. For virtual machines, two or more instances in different zones raise the service level to 99.99 percent. High availability has to be designed for every tier, because a design is only as available as its weakest one."
+  },
+  "av-b": {
+   "station": "avail",
+   "grade": "okay",
+   "concept": "Availability sets and local redundancy",
+   "why": "An availability set spreads virtual machines across fault and update domains, meaning racks and maintenance groups, inside one datacenter, for a 99.95 percent service level. Locally redundant storage keeps three copies in one datacenter. Both survive a hardware failure. Neither survives losing the datacenter, which is the stated requirement."
+  },
+  "av-c": {
+   "station": "avail",
+   "grade": "bad",
+   "concept": "Bigger is not more available",
+   "why": "A single instance has no redundancy at all. A single virtual machine on premium disks carries a 99.9 percent service level, which allows nearly nine hours of downtime a year, and any host failure or maintenance event is an outage. A larger machine is not a more available one."
+  },
+  "bk-a": {
+   "station": "backup",
+   "grade": "good",
+   "concept": "Backup and recovery for compute, databases and blobs",
+   "why": "A backup lets you go back to how things were. Azure SQL takes automatic backups that allow a restore to any point in the retention period, up to 35 days, and long-term retention keeps selected full backups for up to ten years. Blob soft delete and versioning recover deleted or overwritten objects. Azure Backup protects virtual machines, and soft delete and immutability on the vault stop an attacker, or an administrator, from destroying the backups themselves."
+  },
+  "bk-b": {
+   "station": "backup",
+   "grade": "okay",
+   "concept": "Defaults are a start, not a design",
+   "why": "The virtual machines are covered, and the database's default automatic backups do give a short point-in-time window. But nothing meets the seven-year rule, the 40 terabytes of images have no protection against deletion or overwriting, and whoever compromises an administrator can delete the backups."
+  },
+  "bk-c": {
+   "station": "backup",
+   "grade": "bad",
+   "concept": "Replication is not backup",
+   "why": "Replication copies every change faithfully to all replicas within seconds, and that includes the mistaken update, the deletion and the encryption. Redundancy protects against hardware and site failure. Only backups, versions and snapshots held apart from the live data let you go back in time."
+  },
+  "dr-a": {
+   "station": "dr",
+   "grade": "good",
+   "concept": "Designing recovery to meet recovery objectives",
+   "why": "Start from the recovery time and recovery point objectives, and buy just enough to meet them. A failover group replicates the database continuously to another region, with data loss typically measured in seconds, and gives the application one listener name that follows the primary. Site Recovery replicates virtual machines and orchestrates their failover. A small standby app tier scales out after failover, and Front Door redirects users. A plan that has never been tested is a hope, so drills are part of the design."
+  },
+  "dr-b": {
+   "station": "dr",
+   "grade": "okay",
+   "concept": "Active-active and its price",
+   "why": "Active-active in two regions gives the lowest recovery time and beats both objectives. It also doubles the compute bill, and writing in two regions brings data consistency problems that the application must be built for. When the business has asked for four hours and fifteen minutes, this pays for a requirement nobody stated."
+  },
+  "dr-c": {
+   "station": "dr",
+   "grade": "bad",
+   "concept": "Geo-restore against tight objectives",
+   "why": "Geo-restore rebuilds a database in another region from geo-replicated backups. It is the cheapest option and a valid one for relaxed objectives. But those backups can lag by up to an hour, and Microsoft's own estimate for a geo-restore is up to twelve hours, before everything around the database is redeployed. Against four hours and fifteen minutes it misses both numbers."
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "station": "assess",
+   "title": "Ninety days",
+   "text": [
+    "Lantern Veterinary Group runs 38 clinics from one rented data center, and the landlord is not renewing the lease. In ninety days the power goes off.",
+    "Noor, the chief technology officer, hired you as the solutions architect. “Everything in that room has to live in Azure by then. On day 88 you present the design to the review board, and they will ask you to defend every box on it.”",
+    "Henrik, who has run the infrastructure for eleven years, hands you the server inventory. It is a spreadsheet, last updated three years ago. “Sixty-one servers,” he says. “I think.”"
+   ],
+   "choices": [
+    {
+     "text": "Refactor first. Have the developers rebuild every application as cloud-native services before anything moves.",
+     "to": "rewrite",
+     "outcome": "as-c"
+    },
+    {
+     "text": "Run Azure Migrate discovery and assessment: deploy the appliance, collect performance data and dependencies for a few weeks, then sort each workload into rehost, replatform, refactor or retire.",
+     "to": "structure",
+     "outcome": "as-a"
+    },
+    {
+     "text": "Trust the spreadsheet. Plan one virtual machine in Azure for each server, sized to match its current hardware.",
+     "to": "structure",
+     "outcome": "as-b"
+    }
+   ]
+  },
+  {
+   "id": "rewrite",
+   "station": "assess",
+   "title": "Week five",
+   "text": [
+    "By week five the developers have rebuilt one application out of nine, and it does not yet pass its tests. Nobody has looked at the other servers, because nobody had time.",
+    "Noor asks whether the date can move. It cannot; the landlord has already sold the building. You deploy the Azure Migrate appliance the next morning. It finds 74 servers, not 61, and eleven that nobody has signed in to for a year."
+   ],
+   "choices": [
+    {
+     "text": "Start again from the assessment.",
+     "to": "structure"
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "station": "structure",
+   "title": "Where things live",
+   "text": [
+    "With a list of what is moving, the next question is where it lands. Lantern has exactly one Azure subscription, which Henrik opened with a company credit card to test backups.",
+    "Odile, from finance, wants to see cost by application and by clinic region. Abebi, who leads security and compliance, wants production walled off from experiments."
+   ],
+   "choices": [
+    {
+     "text": "Build a management group hierarchy with separate subscriptions for platform services, production and non-production, resource groups per workload, and a small set of required tags for cost center, owner and environment.",
+     "to": "compliance",
+     "outcome": "st-a"
+    },
+    {
+     "text": "Keep it simple: one subscription, one resource group, and a naming convention that says what each resource is for.",
+     "to": "onegroup",
+     "outcome": "st-c"
+    },
+    {
+     "text": "Stay in the one subscription. Separate workloads into resource groups and use tags for cost reporting.",
+     "to": "compliance",
+     "outcome": "st-b"
+    }
+   ]
+  },
+  {
+   "id": "onegroup",
+   "station": "structure",
+   "title": "rg-lantern",
+   "text": [
+    "Three weeks in, the single resource group holds 140 resources. A contractor finishing a test asks to delete “his” things and removes the staging database with them, because his role covers the whole group.",
+    "Odile’s first cost report has one line on it. You spend two days moving resources into a proper hierarchy of subscriptions and resource groups."
+   ],
+   "choices": [
+    {
+     "text": "Turn to Abebi’s list.",
+     "to": "compliance"
+    }
+   ]
+  },
+  {
+   "id": "compliance",
+   "station": "compliance",
+   "title": "The auditor’s list",
+   "text": [
+    "Lantern takes card payments and answers to three state veterinary boards. Abebi’s list is short: data stays in United States regions, no database or storage account is open to the public internet, and she can show an auditor the evidence on any day of the year, not only the week before the audit.",
+    "“I do not want a promise,” she says. “I want something that says no.”"
+   ],
+   "choices": [
+    {
+     "text": "Assign the policies in audit mode only, and review the non-compliance report each month.",
+     "to": "identity",
+     "outcome": "cp-b"
+    },
+    {
+     "text": "Write the rules into a standards document, limit who has the Contributor role, and rely on change review to catch mistakes.",
+     "to": "drift",
+     "outcome": "cp-c"
+    },
+    {
+     "text": "Assign Azure Policy initiatives at the management group: deny for hard rules such as allowed regions and public network access, audit and deploy-if-not-exists for the rest, with compliance tracked on one dashboard.",
+     "to": "identity",
+     "outcome": "cp-a"
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "station": "compliance",
+   "title": "Evidence",
+   "text": [
+    "In week six a developer follows an online tutorial and creates a storage account for a quick test. The tutorial uses a European region and turns on anonymous access. Nothing stops him, because his role allows it.",
+    "Abebi finds the account 22 days later, during a sweep before the audit. You assign the policy initiative that afternoon. The compliance view finds nine more."
+   ],
+   "choices": [
+    {
+     "text": "Move on to who signs in.",
+     "to": "identity"
+    }
+   ]
+  },
+  {
+   "id": "identity",
+   "station": "identity",
+   "title": "Nine hundred sign-ins",
+   "text": [
+    "Nine hundred staff sign in to an on-premises Active Directory, and Kennel, the practice-management application, will soon sign them in through Microsoft Entra ID. The domain controllers will move to Azure later. For now they sit in the room that is closing.",
+    "Dr. Whitlock, the clinical director, puts it plainly. “If a vet cannot sign in, a clinic stops.”"
+   ],
+   "choices": [
+    {
+     "text": "Synchronize the directory to Microsoft Entra ID with password hash synchronization and seamless single sign-on, and require multifactor authentication through Conditional Access.",
+     "to": "customers",
+     "outcome": "id-a"
+    },
+    {
+     "text": "Synchronize the directory and use pass-through authentication, so that passwords are only ever checked by the on-premises domain controllers.",
+     "to": "customers",
+     "outcome": "id-b"
+    },
+    {
+     "text": "Skip the directory work. Create one shared Microsoft Entra account per clinic for the staff there to use.",
+     "to": "shared",
+     "outcome": "id-c"
+    }
+   ]
+  },
+  {
+   "id": "shared",
+   "station": "identity",
+   "title": "Who was it?",
+   "text": [
+    "A client complains that someone at a clinic looked up her home address. Kennel’s audit log says the lookup was made by “clinic14”. Twenty-three people use that account, and its password is on a sticky note visible in two photographs on the clinic’s social media page.",
+    "You set up directory synchronization with password hash synchronization. Within a week everyone signs in as themselves."
+   ],
+   "choices": [
+    {
+     "text": "Now the pet owners.",
+     "to": "customers"
+    }
+   ]
+  },
+  {
+   "id": "customers",
+   "station": "identity",
+   "title": "Pet owners",
+   "text": [
+    "The client portal lets 210,000 pet owners book visits and see vaccination records. Today it keeps its own table of usernames and passwords, and Cass, the lead developer, fixes each password-reset bug herself.",
+    "Marketing wants owners to be able to sign in with a Google or Apple account."
+   ],
+   "choices": [
+    {
+     "text": "Invite each pet owner as a guest user in Lantern’s workforce tenant, the same way contractors are invited.",
+     "to": "guests",
+     "outcome": "cu-c"
+    },
+    {
+     "text": "Keep the portal’s own account table, and add multifactor authentication and social sign-in to the application code.",
+     "to": "secrets",
+     "outcome": "cu-b"
+    },
+    {
+     "text": "Use Microsoft Entra External ID in a separate external tenant for customer sign-up and sign-in, with social identity providers and self-service password reset.",
+     "to": "secrets",
+     "outcome": "cu-a"
+    }
+   ]
+  },
+  {
+   "id": "guests",
+   "station": "identity",
+   "title": "Two hundred thousand guests",
+   "text": [
+    "The pilot invites 2,000 owners. Each receives an invitation email that reads like corporate onboarding, followed by a consent screen naming Lantern’s internal directory. Half never finish.",
+    "Abebi’s quarterly access review, which lists every guest account for a manager to approve, now lists 2,000 pet owners. She asks, calmly, when it will list 210,000. You create an external tenant."
+   ],
+   "choices": [
+    {
+     "text": "On to what the applications themselves hold.",
+     "to": "secrets"
+    }
+   ]
+  },
+  {
+   "id": "secrets",
+   "station": "secrets",
+   "title": "The password in the config file",
+   "text": [
+    "Cass shows you Kennel’s configuration file. It contains the database administrator password, a storage account key and the text-message provider’s API key, and it has been in source control since 2017.",
+    "In Azure the application needs to reach its database, its storage and that text-message provider."
+   ],
+   "choices": [
+    {
+     "text": "Move the values out of source control into the app’s configuration settings, and give the app’s service principal Contributor on the subscription so it never hits a permissions error.",
+     "to": "keys",
+     "outcome": "se-c"
+    },
+    {
+     "text": "Give the app a managed identity, grant it least-privilege roles on the database and storage, and keep the one remaining third-party secret in Key Vault, referenced from the app’s settings.",
+     "to": "logging",
+     "outcome": "se-a"
+    },
+    {
+     "text": "Move all three secrets into Key Vault, and have the app authenticate to the vault with a service principal and client secret.",
+     "to": "logging",
+     "outcome": "se-b"
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "station": "secrets",
+   "title": "Two lines",
+   "text": [
+    "Abebi commissions a penetration test. The tester finds a path-traversal bug in an old report page, reads the application’s settings, and takes the storage key. With the service principal’s rights she then lists every resource in the subscription.",
+    "Her report is two lines long. “I stopped here. An attacker would not.” You rotate every key and move the application to a managed identity."
+   ],
+   "choices": [
+    {
+     "text": "Next: knowing what your systems are doing.",
+     "to": "logging"
+    }
+   ]
+  },
+  {
+   "id": "logging",
+   "station": "logging",
+   "title": "What happened at 2 a.m.?",
+   "text": [
+    "Henrik’s monitoring today is a wall screen and a pager. In Azure there will be dozens of resources across several subscriptions.",
+    "Abebi needs sign-in and activity records kept for a year. Cass wants to follow one slow request from the web application down to the database query that caused it."
+   ],
+   "choices": [
+    {
+     "text": "Create a separate Log Analytics workspace for each application, so that every team owns its own logs.",
+     "to": "network",
+     "outcome": "lg-b"
+    },
+    {
+     "text": "Send platform and resource logs to one central Log Analytics workspace through diagnostic settings deployed by policy, use Application Insights for the applications, and set long-term retention for the audit data.",
+     "to": "network",
+     "outcome": "lg-a"
+    },
+    {
+     "text": "Use the metrics and logs each resource shows in the portal by default, and add more if something goes wrong.",
+     "to": "dark",
+     "outcome": "lg-c"
+    }
+   ]
+  },
+  {
+   "id": "dark",
+   "station": "logging",
+   "title": "Nothing to read",
+   "text": [
+    "At 2 a.m. on a Tuesday, Kennel returns errors for forty minutes and then recovers by itself. In the morning Noor asks what happened.",
+    "The platform metrics show a processor spike on the database. The database’s own logs would say why, but nobody routed them anywhere, so they were never kept. The oldest sign-in records Abebi needs have already aged out. You create the workspace and the policy that day."
+   ],
+   "choices": [
+    {
+     "text": "Now connect the clinics.",
+     "to": "network"
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "station": "network",
+   "title": "Thirty-eight clinics",
+   "text": [
+    "Every clinic has an ordinary business broadband line and a small firewall. Today each one has a tunnel to the data center. In Azure, Kennel’s database and the imaging archive must not be reachable from the public internet.",
+    "Henrik has a quote on his desk for dedicated private circuits. It is a large number."
+   ],
+   "choices": [
+    {
+     "text": "Order an ExpressRoute circuit for every clinic, so that no clinic traffic touches the internet.",
+     "to": "edge",
+     "outcome": "nw-b"
+    },
+    {
+     "text": "Skip private networking. Give the database a public endpoint and allow only the clinics’ public IP addresses through its firewall.",
+     "to": "allowlist",
+     "outcome": "nw-c"
+    },
+    {
+     "text": "Build a hub virtual network with a zone-redundant VPN gateway, connect each clinic by site-to-site VPN, and peer the workload networks to the hub as spokes.",
+     "to": "edge",
+     "outcome": "nw-a"
+    }
+   ]
+  },
+  {
+   "id": "allowlist",
+   "station": "network",
+   "title": "Clinic 22",
+   "text": [
+    "Clinic 22’s broadband provider changes the clinic’s public address overnight, as its contract allows. At opening time nobody there can load a patient record.",
+    "The front desk calls Henrik, who adds the new address by hand and mentions that this is the third clinic this month. The same week Abebi’s scan flags the database as reachable from the internet. You build the hub and the tunnels."
+   ],
+   "choices": [
+    {
+     "text": "Next, the part the public sees.",
+     "to": "edge"
+    }
+   ]
+  },
+  {
+   "id": "edge",
+   "station": "edge",
+   "title": "The front door",
+   "text": [
+    "The client portal faces the internet, and the plan is to run it in two regions. It needs one address, encrypted connections, protection from common web attacks, and a way to send owners to whichever region is healthy."
+   ],
+   "choices": [
+    {
+     "text": "Put a public Standard Load Balancer in front of the web servers.",
+     "to": "layer4",
+     "outcome": "ed-c"
+    },
+    {
+     "text": "Put Azure Front Door, with its web application firewall, in front of the portal, and allow the app to accept traffic only from Front Door.",
+     "to": "compute",
+     "outcome": "ed-a"
+    },
+    {
+     "text": "Use Traffic Manager to direct owners to a region, with an Application Gateway and web application firewall in each region.",
+     "to": "compute",
+     "outcome": "ed-b"
+    }
+   ]
+  },
+  {
+   "id": "layer4",
+   "station": "edge",
+   "title": "Port 443, wide open",
+   "text": [
+    "The portal pilot goes live behind the load balancer. Within a day Cass is looking at thousands of requests probing for SQL injection, every one of them delivered faithfully to the application. Nothing in front of it understands HTTP.",
+    "The certificate is installed by hand on each server, and one copy already differs from the others. You put Front Door in front."
+   ],
+   "choices": [
+    {
+     "text": "Now decide where the application itself runs.",
+     "to": "compute"
+    }
+   ]
+  },
+  {
+   "id": "compute",
+   "station": "compute",
+   "title": "Where Kennel runs",
+   "text": [
+    "Kennel is a .NET web application and API. Today it runs on four Windows servers behind a hardware load balancer, and its load triples on Monday mornings.",
+    "Cass has five developers, and none of them has run Kubernetes. There is one odd piece: a service that talks to laboratory instruments and needs a vendor’s driver installed in Windows."
+   ],
+   "choices": [
+    {
+     "text": "Run Kennel on Azure App Service with autoscale and deployment slots, and keep only the lab-instrument service on virtual machines.",
+     "to": "batch",
+     "outcome": "co-a"
+    },
+    {
+     "text": "Rehost Kennel as it is, on one large virtual machine with room to spare for Mondays.",
+     "to": "bigvm",
+     "outcome": "co-c"
+    },
+    {
+     "text": "Put Kennel in containers and run it on Azure Kubernetes Service for maximum control and portability.",
+     "to": "batch",
+     "outcome": "co-b"
+    }
+   ]
+  },
+  {
+   "id": "bigvm",
+   "station": "compute",
+   "title": "Monday, 8:05",
+   "text": [
+    "The first Monday on the big virtual machine goes fine. On the second, the host needs maintenance and the machine restarts at 8:05 a.m. For six minutes, 38 front desks cannot check anyone in.",
+    "From Tuesday to Friday the machine idles at nine percent. Odile circles the monthly cost in red. You move Kennel to App Service."
+   ],
+   "choices": [
+    {
+     "text": "One job is left on the old servers.",
+     "to": "batch"
+    }
+   ]
+  },
+  {
+   "id": "batch",
+   "station": "compute",
+   "title": "The 1 a.m. job",
+   "text": [
+    "Every night a job renders about 60,000 reminder letters and invoices as PDF files. It takes three hours on a 32-core server that does nothing for the other 21.",
+    "The work divides into independent pieces, one per clinic and document type. If a piece is interrupted, it can simply be run again."
+   ],
+   "choices": [
+    {
+     "text": "Rewrite it as a single Azure Function on the Consumption plan, started by a timer.",
+     "to": "timeout",
+     "outcome": "ba-c"
+    },
+    {
+     "text": "Keep a dedicated virtual machine for it, and use automation to start it at night and deallocate it afterwards.",
+     "to": "messaging",
+     "outcome": "ba-b"
+    },
+    {
+     "text": "Run it on Azure Batch with a pool that scales up at 1 a.m. and back to zero, using Spot virtual machines for the interruptible work.",
+     "to": "messaging",
+     "outcome": "ba-a"
+    }
+   ]
+  },
+  {
+   "id": "timeout",
+   "station": "compute",
+   "title": "Ten minutes",
+   "text": [
+    "On the first night the function stops at exactly ten minutes, having produced 3,100 letters. On the second night the timer fires and it begins again with the first clinic.",
+    "By Thursday it has produced the same 3,100 letters four times and none of the other 57,000. You move the job to Azure Batch."
+   ],
+   "choices": [
+    {
+     "text": "Now the way the systems talk to each other.",
+     "to": "messaging"
+    }
+   ]
+  },
+  {
+   "id": "messaging",
+   "station": "messaging",
+   "title": "Booked, billed, reminded",
+   "text": [
+    "When a visit is booked, three things must follow: a reminder is scheduled, billing opens an invoice, and the stock system reserves vaccines. Today Kennel calls each system directly and waits for an answer.",
+    "Changes to one appointment have to be handled in order, and none may be lost. Monday mornings bring ten times the normal rate."
+   ],
+   "choices": [
+    {
+     "text": "Publish each booking to an Azure Service Bus topic with a subscription for each consumer, using sessions to keep each appointment’s messages in order and dead-letter queues for failures.",
+     "to": "apis",
+     "outcome": "ms-a"
+    },
+    {
+     "text": "Write each booking to an Azure Storage queue for each consumer to poll.",
+     "to": "apis",
+     "outcome": "ms-b"
+    },
+    {
+     "text": "Keep the direct calls, and add retries so that Kennel tries each system again when one fails.",
+     "to": "chain",
+     "outcome": "ms-c"
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "station": "messaging",
+   "title": "The stock system has a bad morning",
+   "text": [
+    "On a Monday at 8:40 the stock system slows down. Kennel waits on it, then retries, which slows it further. Within minutes no front desk can book a visit.",
+    "When it recovers, 212 visits have invoices but no reminders, and someone has to reconcile them by hand. You put a Service Bus topic between Kennel and the three systems."
+   ],
+   "choices": [
+    {
+     "text": "Other companies want in as well.",
+     "to": "apis"
+    }
+   ]
+  },
+  {
+   "id": "apis",
+   "station": "apis",
+   "title": "Partners at the gate",
+   "text": [
+    "Two pet-insurance companies and a reference laboratory want to exchange data with Kennel. Each has asked for “access”.",
+    "Abebi wants to know who called what, to be able to cut one partner off without touching the others, and to stop one partner’s bug from flooding the system."
+   ],
+   "choices": [
+    {
+     "text": "Give each partner a read-only database login and add their addresses to the firewall.",
+     "to": "sqllogin",
+     "outcome": "ap-c"
+    },
+    {
+     "text": "Publish a versioned API through Azure API Management, with a subscription for each partner, token validation and rate limits, and keep the backend private.",
+     "to": "cache",
+     "outcome": "ap-a"
+    },
+    {
+     "text": "Expose Kennel’s existing API to the internet and issue each partner an API key that the application checks.",
+     "to": "cache",
+     "outcome": "ap-b"
+    }
+   ]
+  },
+  {
+   "id": "sqllogin",
+   "station": "apis",
+   "title": "No date filter",
+   "text": [
+    "One insurer’s developer runs a report that joins every visit to every line item, with no date filter, at 10 a.m. on a weekday. Clinics wait twelve seconds for each page.",
+    "A month later Cass renames a column and both insurers’ integrations break overnight. You revoke the logins and publish an API through API Management."
+   ],
+   "choices": [
+    {
+     "text": "One page is still slow.",
+     "to": "cache"
+    }
+   ]
+  },
+  {
+   "id": "cache",
+   "station": "apis",
+   "title": "The schedule page",
+   "text": [
+    "The most-viewed page in Kennel is the day’s schedule. Every front desk refreshes it all day, and each view runs the same expensive queries for data that changes a few times an hour.",
+    "Kennel now runs on several instances that scale out and in with demand."
+   ],
+   "choices": [
+    {
+     "text": "Scale the database up to a larger compute size to absorb the repeated queries.",
+     "to": "sql",
+     "outcome": "ca-b"
+    },
+    {
+     "text": "Add Azure Managed Redis as a shared cache using the cache-aside pattern, with a short expiry and invalidation when a booking changes.",
+     "to": "sql",
+     "outcome": "ca-a"
+    },
+    {
+     "text": "Cache the schedule in each web instance’s own memory, along with user session state.",
+     "to": "stale",
+     "outcome": "ca-c"
+    }
+   ]
+  },
+  {
+   "id": "stale",
+   "station": "apis",
+   "title": "Two schedules",
+   "text": [
+    "Clinic 9 double-books a surgery slot. One receptionist’s screen came from an instance that had not yet heard about the other’s booking.",
+    "The same afternoon autoscale removes an instance, and forty people are signed out in the middle of a form. You add a shared cache."
+   ],
+   "choices": [
+    {
+     "text": "Now the data itself.",
+     "to": "sql"
+    }
+   ]
+  },
+  {
+   "id": "sql",
+   "station": "sql",
+   "title": "One point two terabytes",
+   "text": [
+    "Kennel’s database runs on SQL Server 2016. It is 1.2 terabytes, with a dozen SQL Agent jobs, queries that join across three databases on the same server, and a few CLR functions written by someone who left in 2019.",
+    "Henrik is tired of patching it. Ninety days leave no time to rewrite the data layer."
+   ],
+   "choices": [
+    {
+     "text": "Migrate to a single Azure SQL Database.",
+     "to": "broken",
+     "outcome": "sq-c"
+    },
+    {
+     "text": "Move it to SQL Server on an Azure virtual machine.",
+     "to": "sqlmove",
+     "outcome": "sq-b"
+    },
+    {
+     "text": "Migrate to Azure SQL Managed Instance.",
+     "to": "sqlmove",
+     "outcome": "sq-a"
+    }
+   ]
+  },
+  {
+   "id": "broken",
+   "station": "sql",
+   "title": "The compatibility report",
+   "text": [
+    "The migration assessment lists 214 blocking issues: the Agent jobs, the CLR functions, and three-part names in 380 stored procedures. Cass estimates four months of work. Eleven weeks remain.",
+    "You point the same assessment at Azure SQL Managed Instance. It reports no blockers."
+   ],
+   "choices": [
+    {
+     "text": "Plan the move itself.",
+     "to": "sqlmove"
+    }
+   ]
+  },
+  {
+   "id": "sqlmove",
+   "station": "sql",
+   "title": "Cutover",
+   "text": [
+    "The clinics are open seven days a week, and the emergency hospital never closes. Dr. Whitlock will accept minutes of downtime late on a Sunday night. She will not accept hours.",
+    "The database changes every second of every day."
+   ],
+   "choices": [
+    {
+     "text": "Take a full backup on Saturday night, restore it in Azure, and reopen when the restore finishes.",
+     "to": "dbscale",
+     "outcome": "mv-b"
+    },
+    {
+     "text": "Use an online migration: replicate continuously to Azure with the Managed Instance link, validate, then cut over in a short planned window.",
+     "to": "dbscale",
+     "outcome": "mv-a"
+    },
+    {
+     "text": "Export the database to a BACPAC file and import it in Azure.",
+     "to": "bacpac",
+     "outcome": "mv-c"
+    }
+   ]
+  },
+  {
+   "id": "bacpac",
+   "station": "sql",
+   "title": "Hour nineteen",
+   "text": [
+    "The export is in its nineteenth hour when the emergency hospital, which nobody could close, admits a dog hit by a car. The staff write the record on paper.",
+    "The import fails at 71 percent on a constraint, because rows changed while the export ran. Monday opens on the old server. You set up continuous replication, and two Sundays later the cutover takes eleven minutes."
+   ],
+   "choices": [
+    {
+     "text": "Then Monday morning arrives.",
+     "to": "dbscale"
+    }
+   ]
+  },
+  {
+   "id": "dbscale",
+   "station": "sql",
+   "title": "Monday reports",
+   "text": [
+    "Head-office analysts run heavy reports against Kennel’s database every Monday morning, exactly when the clinics are busiest. Pages slow to a crawl.",
+    "Kennel is also a chatty transactional application, and it is sensitive to storage latency."
+   ],
+   "choices": [
+    {
+     "text": "Choose the Business Critical service tier, and send report queries to its built-in readable replica with a read-only connection string.",
+     "to": "blobs",
+     "outcome": "ds-a"
+    },
+    {
+     "text": "Split the data into one database per clinic and have the application route each query.",
+     "to": "shards",
+     "outcome": "ds-c"
+    },
+    {
+     "text": "Stay on the General Purpose tier and add vCores until Monday morning is tolerable.",
+     "to": "blobs",
+     "outcome": "ds-b"
+    }
+   ]
+  },
+  {
+   "id": "shards",
+   "station": "sql",
+   "title": "Thirty-eight databases",
+   "text": [
+    "The developers spend three weeks on routing code. The first cross-clinic report, vaccine use by region, now needs 38 queries and a spreadsheet. A dog whose owner moved from clinic 4 to clinic 30 exists twice.",
+    "Monday mornings are no faster, because the reports were the problem all along. You merge the data back and change the service tier."
+   ],
+   "choices": [
+    {
+     "text": "Now the largest thing in the room.",
+     "to": "blobs"
+    }
+   ]
+  },
+  {
+   "id": "blobs",
+   "station": "storage",
+   "title": "Forty terabytes of X-rays",
+   "text": [
+    "The imaging archive holds 40 terabytes of X-rays and ultrasound scans, about 30 million files, and grows by 600 gigabytes a month.",
+    "Vets open an image constantly in the two months after a visit and almost never after that. State rules say every image is kept for seven years."
+   ],
+   "choices": [
+    {
+     "text": "Store everything in the archive tier from the first day, since it has the lowest price per gigabyte.",
+     "to": "archive",
+     "outcome": "bl-c"
+    },
+    {
+     "text": "Store everything in the hot tier, so that every image is always instant.",
+     "to": "databox",
+     "outcome": "bl-b"
+    },
+    {
+     "text": "Store the images in Blob Storage with a lifecycle policy: hot at first, cool after 60 days, and colder tiers later for images that can wait.",
+     "to": "databox",
+     "outcome": "bl-a"
+    }
+   ]
+  },
+  {
+   "id": "archive",
+   "station": "storage",
+   "title": "Please wait",
+   "text": [
+    "A surgeon opens last week’s X-ray before a follow-up operation. Kennel shows a spinner and then an error. The image is offline, and bringing it back will take most of a day.",
+    "The clinic takes a new X-ray, and the owner is not pleased to pay for it. Dr. Whitlock calls you before lunch. You replace the setting with a lifecycle policy."
+   ],
+   "choices": [
+    {
+     "text": "The images still have to get to Azure.",
+     "to": "databox"
+    }
+   ]
+  },
+  {
+   "id": "databox",
+   "station": "storage",
+   "title": "Moving the archive",
+   "text": [
+    "The 40 terabytes sit on a file server in the data center. The site’s internet line is 200 megabits per second, shared with every clinic’s traffic during the day, and the room closes in a matter of weeks.",
+    "New images keep arriving while you copy."
+   ],
+   "choices": [
+    {
+     "text": "Order an Azure Data Box for the bulk copy, then use AzCopy to synchronize the files added since.",
+     "to": "cosmos",
+     "outcome": "db-a"
+    },
+    {
+     "text": "Have office staff upload the folders through the Azure portal, a few at a time.",
+     "to": "upload",
+     "outcome": "db-c"
+    },
+    {
+     "text": "Copy everything over the network with AzCopy, limited to run at full speed only at night.",
+     "to": "cosmos",
+     "outcome": "db-b"
+    }
+   ]
+  },
+  {
+   "id": "upload",
+   "station": "storage",
+   "title": "Folder 212",
+   "text": [
+    "After a week, two office staff have uploaded 212 folders out of roughly 61,000. The browser times out on the large ones, and nobody can say which files arrived whole.",
+    "You order a Data Box. It is filled in four days and back with Microsoft in seven."
+   ],
+   "choices": [
+    {
+     "text": "Not all of the data is files and tables.",
+     "to": "cosmos"
+    }
+   ]
+  },
+  {
+   "id": "cosmos",
+   "station": "nosql",
+   "title": "Fridge sensors",
+   "text": [
+    "Each clinic’s vaccine fridges and anesthesia machines report a reading every minute as JSON. The fields differ by device model and change with firmware updates. There are 400 devices today and a new model most quarters.",
+    "Kennel shows one device’s recent history and raises an alert when a reading is out of range. Nobody needs readings older than 90 days. Lantern also plans to open clinics in two more parts of the country."
+   ],
+   "choices": [
+    {
+     "text": "Add a table to Kennel’s SQL database, with a column for every field that any device sends.",
+     "to": "widetable",
+     "outcome": "cs-c"
+    },
+    {
+     "text": "Store the readings in Azure Cosmos DB for NoSQL, partitioned by device, with autoscale throughput and a time-to-live of 90 days.",
+     "to": "dataflow",
+     "outcome": "cs-a"
+    },
+    {
+     "text": "Store the readings in Azure Table Storage, with the device as the partition key.",
+     "to": "dataflow",
+     "outcome": "cs-b"
+    }
+   ]
+  },
+  {
+   "id": "widetable",
+   "station": "nosql",
+   "title": "Column 147",
+   "text": [
+    "In three months the readings table passes 50 million rows, and its maintenance now runs into clinic opening hours. Each new device model waits for a database change window.",
+    "The newest fridges sit unmonitored for two weeks while column 147 is scheduled. One fails over a weekend, and a clinic throws away its vaccine stock. You move the readings to Cosmos DB."
+   ],
+   "choices": [
+    {
+     "text": "Finance wants all of it in one report.",
+     "to": "dataflow"
+    }
+   ]
+  },
+  {
+   "id": "dataflow",
+   "station": "dataflow",
+   "title": "One version of the numbers",
+   "text": [
+    "Odile and her analysts want one place to answer questions that span systems: revenue by clinic from Kennel, turnaround times from the laboratory’s daily CSV files, fridge failures from the device readings.",
+    "Today that is three exports and a spreadsheet, and the numbers never agree."
+   ],
+   "choices": [
+    {
+     "text": "Use Azure Data Factory pipelines to land data from each source in a data lake on a schedule, and serve it to Power BI from an analytics platform such as Microsoft Fabric or Azure Synapse Analytics.",
+     "to": "avail",
+     "outcome": "df-a"
+    },
+    {
+     "text": "Give the analysts linked-server queries from Kennel’s primary database out to the other systems.",
+     "to": "linked",
+     "outcome": "df-c"
+    },
+    {
+     "text": "Have Power BI import directly from each source system on a nightly refresh.",
+     "to": "avail",
+     "outcome": "df-b"
+    }
+   ]
+  },
+  {
+   "id": "linked",
+   "station": "dataflow",
+   "title": "Quarter end",
+   "text": [
+    "At quarter end an analyst joins three years of invoices to the laboratory files through a linked server. The query runs for 50 minutes on the primary, and the clinics feel every one of them.",
+    "The number it produces still does not match the one finance exported last week. You build the pipelines and a single model for both."
+   ],
+   "choices": [
+    {
+     "text": "Now make it stay up.",
+     "to": "avail"
+    }
+   ]
+  },
+  {
+   "id": "avail",
+   "station": "avail",
+   "title": "When a datacenter fails",
+   "text": [
+    "Noor’s requirement is one sentence: losing a single Azure datacenter must not close a clinic. The region you chose has three availability zones.",
+    "The design has App Service for Kennel, the managed database, the storage accounts and the lab-instrument service on virtual machines."
+   ],
+   "choices": [
+    {
+     "text": "Use availability sets for the virtual machines and locally redundant options everywhere else.",
+     "to": "backup",
+     "outcome": "av-b"
+    },
+    {
+     "text": "Make every tier zone-redundant: App Service instances across zones, a zone-redundant database, zone-redundant storage, and the lab service on virtual machines in different zones behind a load balancer.",
+     "to": "backup",
+     "outcome": "av-a"
+    },
+    {
+     "text": "Run one instance of each component on premium hardware and rely on Azure to repair it quickly.",
+     "to": "single",
+     "outcome": "av-c"
+    }
+   ]
+  },
+  {
+   "id": "single",
+   "station": "avail",
+   "title": "Zone 2",
+   "text": [
+    "A cooling failure takes one zone offline for five hours on a Thursday. Every Kennel component happened to live in it. Thirty-eight clinics go back to paper.",
+    "Noor forwards you Microsoft’s status page, which notes that zone-redundant services “experienced no impact”. You redeploy every tier across three zones."
+   ],
+   "choices": [
+    {
+     "text": "Staying up is not the same as getting data back.",
+     "to": "backup"
+    }
+   ]
+  },
+  {
+   "id": "backup",
+   "station": "backup",
+   "title": "The bad afternoon",
+   "text": [
+    "Abebi describes the afternoon she plans for. Ransomware encrypts the files. Or a stolen administrator account deletes things. Or a script meant for one clinic updates every invoice at 2:14 p.m.",
+    "Records must also be retrievable for seven years."
+   ],
+   "choices": [
+    {
+     "text": "Use point-in-time restore plus long-term retention for the database, soft delete and versioning for blobs, and Azure Backup for the virtual machines, with soft delete and immutability on the vault.",
+     "to": "dr",
+     "outcome": "bk-a"
+    },
+    {
+     "text": "Rely on redundancy. The storage is replicated and the database has replicas, so there are always several copies.",
+     "to": "copies",
+     "outcome": "bk-c"
+    },
+    {
+     "text": "Turn on Azure Backup for the virtual machines, and leave the database and storage on their default settings.",
+     "to": "dr",
+     "outcome": "bk-b"
+    }
+   ]
+  },
+  {
+   "id": "copies",
+   "station": "backup",
+   "title": "Ninety thousand empty files",
+   "text": [
+    "During a clinic computer replacement, a misconfigured sync tool overwrites 90,000 X-ray files with empty ones. Replication carries every empty file to the second region within minutes. There are no earlier versions to return to.",
+    "The images are recovered over two weeks from the old file server, which by luck has not yet been wiped. You turn on versioning, soft delete and proper backups before it is."
+   ],
+   "choices": [
+    {
+     "text": "One question is left.",
+     "to": "dr"
+    }
+   ]
+  },
+  {
+   "id": "dr",
+   "station": "dr",
+   "title": "When a region fails",
+   "text": [
+    "The last question before the review is the whole region. The business has agreed its numbers: Kennel is back within four hours, having lost at most fifteen minutes of data. Images can wait a day.",
+    "Odile has seen the cost estimate, and asks that you buy what those numbers need and no more."
+   ],
+   "choices": [
+    {
+     "text": "Run everything at full scale in two regions at once, active-active.",
+     "to": "review",
+     "outcome": "dr-b"
+    },
+    {
+     "text": "Restore from geo-redundant backups into another region if the worst ever happens.",
+     "to": "georestore",
+     "outcome": "dr-c"
+    },
+    {
+     "text": "Keep a warm standby in a second region: a failover group for the database, the app deployed at small scale behind Front Door, Azure Site Recovery for the virtual machines, geo-redundant storage, and a failover drill every quarter.",
+     "to": "review",
+     "outcome": "dr-a"
+    }
+   ]
+  },
+  {
+   "id": "georestore",
+   "station": "dr",
+   "title": "The tabletop",
+   "text": [
+    "Noor runs a rehearsal before sign-off, and you start a geo-restore into the second region. At the four-hour mark the database is 38 percent restored. The newest data it will contain is 47 minutes older than the simulated outage.",
+    "Nobody raises their voice. Noor writes the two agreed numbers on the whiteboard, underlines them, and looks at you. You replace the plan with a failover group and a warm standby."
+   ],
+   "choices": [
+    {
+     "text": "Day 88.",
+     "to": "review"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": "The design review",
+   "text": [
+    "Day 88. The review board is Noor, Abebi, Odile and Dr. Whitlock, and your design covers the wall: every box, every line.",
+    "“Walk us through it,” Noor says. “Then we will tell you what we wish we had asked ninety days ago.”"
+   ],
+   "final": true
+  },
+  {
+   "id": "end-a",
+   "title": "Approved as drawn",
+   "text": [
+    "The board asks hard questions for two hours, and every answer is already on the drawing. Odile says it is the first cost model she has understood. Abebi closes her laptop, which those who know her recognize as praise.",
+    "The data center goes dark on day 90. On day 91 the clinics open, and nobody at a front desk knows that anything happened."
+   ],
+   "ending": {
+    "min": 58
+   }
+  },
+  {
+   "id": "end-b",
+   "title": "Approved, with conditions",
+   "text": [
+    "The design passes. The board attaches a short list: a tier that costs more than it needs to, a control to tighten, a gap to close before spring. You agree with every item.",
+    "The migration finishes on time, and the list becomes January’s work."
+   ],
+   "ending": {
+    "min": 32
+   }
+  },
+  {
+   "id": "end-c",
+   "title": "Back to the whiteboard",
+   "text": [
+    "The board finds gaps you cannot defend: money spent where no requirement asked for it, and requirements that nothing on the wall meets. Noor negotiates sixty more days in the data center, at a price she does not enjoy.",
+    "You redraw the design. The second version is better, and you can say why each box changed."
+   ],
+   "ending": {
+    "min": 10
+   }
+  },
+  {
+   "id": "end-d",
+   "title": "Another year in the room",
+   "text": [
+    "The review stops after forty minutes. Too many answers begin with “we could add that later”.",
+    "Lantern signs another year in the data center at the landlord’s price, and the migration restarts with outside help. You keep the first drawing. It is a complete list of the questions to ask first next time."
+   ],
+   "ending": {
+    "min": -999
+   }
+  }
+ ]
+}
