@@ -78,7 +78,8 @@ body.pe #print{display:block}
 /* Site chrome: shelf, about page, footer. */
 a{color:var(--line)}
 .band a{color:inherit}
-.home{font:700 14px Figtree,system-ui,sans-serif;text-decoration:none;opacity:.85;display:inline-block;margin-bottom:4px}
+.home{font:700 14px Figtree,system-ui,sans-serif;text-decoration:none;opacity:.9;display:inline-flex;align-items:center;gap:8px;margin-bottom:6px}
+.home .mark{width:26px;height:26px;flex:none}
 .home:hover{opacity:1;text-decoration:underline}
 .wrap{max-width:1240px;margin:0 auto;padding:32px max(4vw,16px) 56px}
 .prose{max-width:680px}
@@ -87,7 +88,12 @@ a{color:var(--line)}
 .book{display:grid;grid-template-rows:auto 1fr;height:100%;border:2px solid var(--rule);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--panel)}
 .book:hover{border-color:var(--line)}
 .book:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.spine{background:var(--band);color:#fff;padding:18px 18px 16px}
+.spine{background:var(--band);color:#fff;padding:18px 18px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ico{width:44px;height:44px;flex:none;opacity:.9}
+.brand{display:flex;align-items:center;gap:16px}
+.brand .mark{width:clamp(52px,7vw,68px);height:auto;aspect-ratio:1;flex:none}
+.hero{width:min(360px,34vw);height:auto;flex:none}
+@media(max-width:760px){.hero{display:none}}
 .spine .exam{font:800 13px Figtree,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .spine h2{font:800 28px/1.05 Figtree,system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
 .book .body{padding:16px 18px 18px;display:grid;gap:12px;align-content:space-between}
