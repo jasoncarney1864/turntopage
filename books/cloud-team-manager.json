@@ -1,0 +1,1315 @@
+{
+  "id": "cloud-team-manager",
+  "exam": "Interview",
+  "vendor": "Job",
+  "title": "The Thursday Call",
+  "tagline": "A branching interview rehearsal. Land an Azure cloud team manager role at a hospital system, gaps and all.",
+  "blurb": "You are interviewing to lead the Azure infrastructure team at a seven-hospital health system, and you don’t have every box on the job description. Answer thirteen of the director’s questions on leadership, HIPAA, Epic, infrastructure as code, DevSecOps and design, and learn how to own your gaps.",
+  "mapLabel": "Route map of your interview answers",
+  "icon": "book",
+  "factCheck": "An original interview rehearsal; Saltmarsh Health and every person in it are invented. Azure and HIPAA points checked against Microsoft Learn documentation, and Epic infrastructure points against public vendor architecture guides, in December 2026. Not legal or compliance advice.",
+  "printSeed": 20261210,
+  "theme": {
+    "line": [
+      "#b5651d",
+      "#f0a868"
+    ],
+    "band": [
+      "#8a4a12",
+      "#3a210a"
+    ]
+  },
+  "points": {
+    "good": 3,
+    "okay": 1,
+    "bad": -2
+  },
+  "stations": [
+    {
+      "id": "pitch",
+      "label": "Your pitch",
+      "short": "Pitch",
+      "act": "Opening"
+    },
+    {
+      "id": "manage",
+      "label": "Management",
+      "short": "Manage",
+      "act": "Opening"
+    },
+    {
+      "id": "ehr",
+      "label": "The EHR",
+      "short": "EHR",
+      "act": "Healthcare"
+    },
+    {
+      "id": "ninety",
+      "label": "First 90 days",
+      "short": "90 days",
+      "act": "Leadership"
+    },
+    {
+      "id": "perform",
+      "label": "Performance",
+      "short": "Perform",
+      "act": "Leadership"
+    },
+    {
+      "id": "iac",
+      "label": "Infrastructure as code",
+      "short": "IaC",
+      "act": "Platform"
+    },
+    {
+      "id": "devsecops",
+      "label": "DevSecOps",
+      "short": "DevSecOps",
+      "act": "Platform"
+    },
+    {
+      "id": "hipaa",
+      "label": "HIPAA",
+      "short": "HIPAA",
+      "act": "Healthcare"
+    },
+    {
+      "id": "design",
+      "label": "Resilient design",
+      "short": "Design",
+      "act": "Architecture"
+    },
+    {
+      "id": "incident",
+      "label": "Incident",
+      "short": "Incident",
+      "act": "Operations"
+    },
+    {
+      "id": "certs",
+      "label": "Certifications",
+      "short": "Certs",
+      "act": "Fit"
+    },
+    {
+      "id": "why",
+      "label": "Why this role",
+      "short": "Why",
+      "act": "Fit"
+    },
+    {
+      "id": "ask",
+      "label": "Your questions",
+      "short": "Ask",
+      "act": "Close"
+    }
+  ],
+  "outcomes": {
+    "pitch-a": {
+      "station": "pitch",
+      "grade": "good",
+      "concept": "The opening pitch",
+      "why": "Lead with who you are now, give three proof points that mirror the job description, and close with why this role. It does the matching for the interviewer."
+    },
+    "pitch-b": {
+      "station": "pitch",
+      "grade": "okay",
+      "concept": "Chronology versus relevance",
+      "why": "A résumé walk is accurate but slow, and it leaves the interviewer to connect your history to the role. Relevance first, chronology only if asked."
+    },
+    "pitch-c": {
+      "station": "pitch",
+      "grade": "bad",
+      "concept": "Choosing the headline",
+      "why": "Interesting is not the same as relevant. Side work can show you stay current, but as the headline it signals you might be more interested in something else."
+    },
+    "manage-a": {
+      "station": "manage",
+      "grade": "bad",
+      "concept": "Overclaiming management",
+      "why": "Leading a technical direction is not the same as managing people. Calling it management invites a follow-up that exposes the stretch and costs trust in every other answer."
+    },
+    "manage-b": {
+      "station": "manage",
+      "grade": "good",
+      "concept": "Owning a gap",
+      "why": "Specific evidence first, then a clean statement of the gap. Directors trust candidates who mark their own gaps, and it makes every other claim more believable."
+    },
+    "manage-c": {
+      "station": "manage",
+      "grade": "okay",
+      "concept": "Answering the whole question",
+      "why": "A bare title gives the interviewer nothing to evaluate, and skipping half the question looks like avoidance."
+    },
+    "ehr-a": {
+      "station": "ehr",
+      "grade": "okay",
+      "concept": "Fast learner",
+      "why": "Honesty is necessary but not enough. Show you understand the shape of the problem, then say how you would learn the rest."
+    },
+    "ehr-b": {
+      "station": "ehr",
+      "grade": "good",
+      "concept": "Closing an EHR gap",
+      "why": "You can’t claim experience you lack, but you can show you know what the system demands of the platform and who owns which decisions. That turns a gap into a short learning curve."
+    },
+    "ehr-c": {
+      "station": "ehr",
+      "grade": "bad",
+      "concept": "Implied experience",
+      "why": "Hinting at experience you don’t have invites a follow-up that exposes it. Interviewers remember a bluff long after they forget a gap."
+    },
+    "ninety-a": {
+      "station": "ninety",
+      "grade": "good",
+      "concept": "New-manager onboarding",
+      "why": "People first, systems second, and align to the director’s roadmap instead of imposing your own. Quick wins chosen by the team build trust."
+    },
+    "ninety-b": {
+      "station": "ninety",
+      "grade": "bad",
+      "concept": "Changing too fast",
+      "why": "Tool decisions come after you understand why things are the way they are. Big early rewrites cost trust and rarely pay off."
+    },
+    "ninety-c": {
+      "station": "ninety",
+      "grade": "okay",
+      "concept": "Player-coach balance",
+      "why": "Hands-on work helps a new manager learn, but a manager’s plan has to center on people, stakeholders and direction."
+    },
+    "perform-a": {
+      "station": "perform",
+      "grade": "okay",
+      "concept": "Behavioral questions",
+      "why": "“Tell me about a time” wants a specific story. Philosophy without a story sounds rehearsed."
+    },
+    "perform-b": {
+      "station": "perform",
+      "grade": "good",
+      "concept": "The STAR story",
+      "why": "Situation, task, action, result, in under two minutes, with an ending. It proves you have done the job, not just thought about it."
+    },
+    "perform-c": {
+      "station": "perform",
+      "grade": "bad",
+      "concept": "Dodging",
+      "why": "Claiming a problem never happened reads as inexperience or lack of self-awareness."
+    },
+    "iac-a": {
+      "station": "iac",
+      "grade": "bad",
+      "concept": "Tool wars",
+      "why": "Rewriting working code to change tools is expensive and rarely justified. Consistency and controls matter more than the tool."
+    },
+    "iac-b": {
+      "station": "iac",
+      "grade": "good",
+      "concept": "Standardizing IaC",
+      "why": "Pick a primary tool collaboratively, then enforce the practice: modules, protected state, pull requests, pipeline identities and drift detection."
+    },
+    "iac-c": {
+      "station": "iac",
+      "grade": "okay",
+      "concept": "Showing depth",
+      "why": "On your strongest topic, a cautious non-answer wastes the chance to prove expertise."
+    },
+    "devsecops-a": {
+      "station": "devsecops",
+      "grade": "okay",
+      "concept": "Pipeline-only security",
+      "why": "Scanning is one layer. Without platform policy and identity controls, security depends on every pipeline being perfect."
+    },
+    "devsecops-b": {
+      "station": "devsecops",
+      "grade": "bad",
+      "concept": "Handing off security",
+      "why": "DevSecOps means the platform team owns secure defaults and builds the gates, working with security instead of handing off to them."
+    },
+    "devsecops-c": {
+      "station": "devsecops",
+      "grade": "good",
+      "concept": "Layered DevSecOps",
+      "why": "Pipeline gates, platform guardrails and identity together, with security findings treated as normal work with owners."
+    },
+    "hipaa-a": {
+      "station": "hipaa",
+      "grade": "good",
+      "concept": "HIPAA on Azure",
+      "why": "HIPAA is shared responsibility. The platform should make private networking, encryption, least privilege and logging the default, with policy as evidence."
+    },
+    "hipaa-b": {
+      "station": "hipaa",
+      "grade": "bad",
+      "concept": "The BAA myth",
+      "why": "A business associate agreement covers the provider’s obligations only. How you configure, access and log is still your responsibility."
+    },
+    "hipaa-c": {
+      "station": "hipaa",
+      "grade": "okay",
+      "concept": "Specifics win",
+      "why": "Detail is how a candidate without a healthcare employer proves the gap is small."
+    },
+    "design-a": {
+      "station": "design",
+      "grade": "bad",
+      "concept": "Requirements first",
+      "why": "Designing before you know the RTO and RPO, and before you know how the application replicates, produces an expensive design that may not even work."
+    },
+    "design-b": {
+      "station": "design",
+      "grade": "good",
+      "concept": "Designing for regional failure",
+      "why": "Requirements, then zones, then a prepared second region, then tested failover. Cost can be managed by running DR smaller and scaling on failover."
+    },
+    "design-c": {
+      "station": "design",
+      "grade": "okay",
+      "concept": "Tool versus design",
+      "why": "Naming a service answers “what would you click”, not “what would you design”."
+    },
+    "incident-a": {
+      "station": "incident",
+      "grade": "good",
+      "concept": "Leading an incident",
+      "why": "A manager’s first job in a major incident is command and communication, with patient safety first and root cause after restoration."
+    },
+    "incident-b": {
+      "station": "incident",
+      "grade": "okay",
+      "concept": "Hero mode",
+      "why": "Hands-on help is fine only after someone owns command and communication."
+    },
+    "incident-c": {
+      "station": "incident",
+      "grade": "bad",
+      "concept": "Severity awareness",
+      "why": "Know which incidents need a manager in the room. Anything blocking clinical care does."
+    },
+    "certs-a": {
+      "station": "certs",
+      "grade": "bad",
+      "concept": "Respecting the requirement",
+      "why": "Dismissing a listed requirement reads as unwillingness to meet the employer halfway."
+    },
+    "certs-b": {
+      "station": "certs",
+      "grade": "okay",
+      "concept": "Commit to a date",
+      "why": "A plan without a date is not a plan."
+    },
+    "certs-c": {
+      "station": "certs",
+      "grade": "good",
+      "concept": "Certification gaps",
+      "why": "Be honest, give dates, and tie the exam content to experience you already have."
+    },
+    "why-a": {
+      "station": "why",
+      "grade": "okay",
+      "concept": "Motivation",
+      "why": "Motivation answers land best when they connect your goals to the employer’s mission."
+    },
+    "why-b": {
+      "station": "why",
+      "grade": "good",
+      "concept": "Why this role",
+      "why": "Show you want this job specifically: ownership, mission, and a realistic yes to the practical terms."
+    },
+    "why-c": {
+      "station": "why",
+      "grade": "bad",
+      "concept": "Signaling commitment",
+      "why": "Whatever your long-term options, the interview is not the place to say the role is a bridge."
+    },
+    "ask-a": {
+      "station": "ask",
+      "grade": "bad",
+      "concept": "Always ask",
+      "why": "Having no questions suggests low interest or low preparation."
+    },
+    "ask-b": {
+      "station": "ask",
+      "grade": "okay",
+      "concept": "Who to ask what",
+      "why": "Pay, benefits and time off belong with the recruiter. Use the director’s time on the work."
+    },
+    "ask-c": {
+      "station": "ask",
+      "grade": "good",
+      "concept": "Questions for the interviewer",
+      "why": "Ask about success criteria, ownership, the team and the biggest problems. It shows you are already thinking like the manager."
+    }
+  },
+  "sections": [
+    {
+      "id": "start",
+      "station": "pitch",
+      "title": "The night before",
+      "text": [
+        "Thursday, 9:55 a.m. Pacific. Collared shirt on, camera framed, water on the desk. At ten o’clock, one in the afternoon on the East Coast, the video call opens.",
+        "You are interviewing for Azure Cloud Team Manager at Saltmarsh Health, a seven-hospital system. The role leads the Azure infrastructure team: infrastructure as code, security, DevSecOps. They want healthcare Azure leadership, AZ-104 and AZ-305, and Epic experience.",
+        "You bring years of Azure landing zones, Terraform and Bicep, AKS and DevSecOps, plus real management time at a consulting firm. You do not bring Epic, a hospital employer, or the two certifications yet. This interview is about winning anyway: leading with your strengths and being straight about the gaps.",
+        "Your interviewer is Renata, Director of IT Architecture and Planning. She thinks in designs and roadmaps, and she notices hand-waving. Where a model answer has [brackets], fill in your own specifics."
+      ],
+      "choices": [
+        {
+          "text": "Join the call.",
+          "to": "pitch"
+        }
+      ]
+    },
+    {
+      "id": "pitch",
+      "station": "pitch",
+      "title": "Tell me about yourself",
+      "text": [
+        "Small talk about the weather in the harbor town where Saltmarsh Health is based, then Renata leans in. “So, tell me a little about yourself, and why this role.”",
+        "You have about two minutes before her attention drifts."
+      ],
+      "choices": [
+        {
+          "text": "A two-minute arc: who you are now, three strengths that match the job, and why this role.",
+          "to": "pitch-ra",
+          "outcome": "pitch-a"
+        },
+        {
+          "text": "Walk through your résumé in order, starting with your first developer job.",
+          "to": "pitch-rb",
+          "outcome": "pitch-b"
+        },
+        {
+          "text": "Open with your side work evaluating AI models, since it’s the most interesting thing you do.",
+          "to": "pitch-rc",
+          "outcome": "pitch-c"
+        }
+      ]
+    },
+    {
+      "id": "pitch-ra",
+      "station": "pitch",
+      "title": "The two-minute arc",
+      "text": [
+        "Renata nods along, because she is hearing her own job description back with proof attached.",
+        "“I’m an Azure platform architect. For the last several years I’ve designed landing zones and the infrastructure as code behind them, in Terraform and Bicep, for banks, universities and a utility. Three things matter for this role. I build foundations: management groups, policy, hub-and-spoke networks, AKS, pipelines. I build security in rather than bolting it on. And I’ve led teams: at a consulting firm I built a DevOps team from scratch, including engineers offshore. What draws me here is owning a team and a platform for the long haul, where reliability matters to patients.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "manage"
+        }
+      ]
+    },
+    {
+      "id": "pitch-rb",
+      "station": "pitch",
+      "title": "The long walk",
+      "text": [
+        "Every fact is true, but by the time you reach the consulting firm, Renata has glanced at her other monitor twice.",
+        "A chronological tour makes her do the work of matching you to the job. Start with what you are now; earlier jobs can be one sentence."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "manage"
+        }
+      ]
+    },
+    {
+      "id": "pitch-rc",
+      "station": "pitch",
+      "title": "Wrong headline",
+      "text": [
+        "Renata asks two polite questions about it, then: “And how does that relate to running an Azure infrastructure team?”",
+        "You spent your opening on the thing furthest from the job. For a hospital manager role, the headline is platform, leadership and security."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "manage"
+        }
+      ]
+    },
+    {
+      "id": "manage",
+      "station": "manage",
+      "title": "The management question",
+      "text": [
+        "“This is a manager role: people, priorities, budgets, vendors. Tell me about actually managing a team, and specifically in healthcare.”",
+        "This is the first gap probe. Your recent roles have been senior individual-contributor contracts, and your management years were at a consulting firm, not a hospital."
+      ],
+      "choices": [
+        {
+          "text": "Say you’ve effectively managed the teams on all your recent contracts, since you set their technical direction.",
+          "to": "manage-ra",
+          "outcome": "manage-a"
+        },
+        {
+          "text": "Lead with the consulting-firm management in detail, then say plainly that recent roles were lead-architect, and name the healthcare-adjacent work you do have.",
+          "to": "manage-rb",
+          "outcome": "manage-b"
+        },
+        {
+          "text": "Say you were a senior manager at the consulting firm and leave it there.",
+          "to": "manage-rc",
+          "outcome": "manage-c"
+        }
+      ]
+    },
+    {
+      "id": "manage-ra",
+      "station": "manage",
+      "title": "The stretch",
+      "text": [
+        "Renata asks the follow-up every director asks: “How many direct reports did you have there? Did you write their reviews?”",
+        "Now you are backpedalling. Influence without authority is real and worth mentioning, but calling it management invites a probe you cannot win, and contract-to-hire means they will check."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ehr"
+        }
+      ]
+    },
+    {
+      "id": "manage-rb",
+      "station": "manage",
+      "title": "Proof, then honesty",
+      "text": [
+        "Renata writes something down and looks up with more interest than before.",
+        "“At the consulting firm I was a senior manager. I built and trained a DevOps team from scratch, including engineers offshore: hiring, onboarding, standards, a cadence across time zones, and the stakeholders. Team size was [your number]. Since then I’ve chosen hands-on architect contracts where I set direction but wasn’t the people manager. On healthcare, I worked at a pharmacy services company where HIPAA controls were part of daily work. I haven’t run an infrastructure team inside a hospital, and that’s what I’d be growing into.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ehr"
+        }
+      ]
+    },
+    {
+      "id": "manage-rc",
+      "station": "manage",
+      "title": "True but thin",
+      "text": [
+        "Good fact, no texture. Renata has to pull the details out of you, and she notices you skipped the healthcare half of the question.",
+        "Add what you actually did as a manager, and answer the healthcare part directly, gap included."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ehr"
+        }
+      ]
+    },
+    {
+      "id": "ehr",
+      "station": "ehr",
+      "title": "Epic",
+      "text": [
+        "“We run Epic for our electronic health record. Some of it is on premises, and cloud is on the roadmap. What’s your Epic experience?”",
+        "You have none. The job description lists it as required."
+      ],
+      "choices": [
+        {
+          "text": "“I haven’t worked with Epic, but I’m a fast learner.”",
+          "to": "ehr-ra",
+          "outcome": "ehr-a"
+        },
+        {
+          "text": "Be honest, then show you understand what Epic asks of infrastructure and how you’d work with Epic’s own technical team.",
+          "to": "ehr-rb",
+          "outcome": "ehr-b"
+        },
+        {
+          "text": "Mention that a past employer integrated with hospital systems, so you’ve worked around Epic.",
+          "to": "ehr-rc",
+          "outcome": "ehr-c"
+        }
+      ]
+    },
+    {
+      "id": "ehr-ra",
+      "station": "ehr",
+      "title": "Honest, empty",
+      "text": [
+        "Honest is right. But “fast learner” is what every candidate says, and Renata learns nothing about how you would close the gap."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ninety"
+        }
+      ]
+    },
+    {
+      "id": "ehr-rb",
+      "station": "ehr",
+      "title": "Honest, and fluent",
+      "text": [
+        "Renata raises her eyebrows. “That’s more than most candidates know.”",
+        "“I haven’t supported Epic directly. What I know is the shape of it: the operational database on InterSystems IRIS, which is extremely sensitive to storage latency; reporting and disaster-recovery shadow copies; Clarity and Caboodle on SQL Server for reporting; and the Hyperspace client delivered through Citrix or Azure Virtual Desktop. Epic is prescriptive: sizing comes from their hardware configuration guide, and their technical services team signs off. So my job wouldn’t be to reinvent Epic. It would be to build the landing zone, network, identity, security and automation around it to Epic’s spec, and to partner closely with your Epic team.”",
+        "If she asks about specific virtual machine sizes or storage, say you would follow Epic’s current guidance rather than naming a SKU you can’t defend."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ninety"
+        }
+      ]
+    },
+    {
+      "id": "ehr-rc",
+      "station": "ehr",
+      "title": "The fog machine",
+      "text": [
+        "Renata: “What did that integration look like? Which interfaces?” You don’t know, because you weren’t on it.",
+        "Implying adjacent experience is the fastest way to lose a director’s trust. The gap is survivable. A bluff is not."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ninety"
+        }
+      ]
+    },
+    {
+      "id": "ninety",
+      "station": "ninety",
+      "title": "Your first 90 days",
+      "text": [
+        "“Say you start in January. The team is eight engineers, some contractors, and a backlog that’s mostly tickets. What do your first 90 days look like?”"
+      ],
+      "choices": [
+        {
+          "text": "Listen and map for 30 days, agree on quick wins and norms by 60, and deliver a roadmap with metrics by 90.",
+          "to": "ninety-ra",
+          "outcome": "ninety-a"
+        },
+        {
+          "text": "Day one: standardize on one tool, set up pipelines, and move everything into code within 90 days.",
+          "to": "ninety-rb",
+          "outcome": "ninety-b"
+        },
+        {
+          "text": "Get hands-on fast: pick up tickets yourself so the team sees you can do the work.",
+          "to": "ninety-rc",
+          "outcome": "ninety-c"
+        }
+      ]
+    },
+    {
+      "id": "ninety-ra",
+      "station": "ninety",
+      "title": "Listen, stabilize, steer",
+      "text": [
+        "Renata smiles for the first time. “That’s close to how I’d want it done.”",
+        "“First 30 days, I listen: one-on-ones with every engineer, meetings with the EHR team, security, networking and app owners, and an inventory of how changes actually ship. Nothing big changes. By 60, a few quick wins the team picks, usually toil they hate, plus working norms: pull requests for all infrastructure, a module library, a definition of done that includes security checks. By 90, a written roadmap agreed with you, with a few metrics: change failure rate, lead time, and the share of resources under code.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "perform"
+        }
+      ]
+    },
+    {
+      "id": "ninety-rb",
+      "station": "ninety",
+      "title": "The bulldozer",
+      "text": [
+        "Renata, who chose the current tooling two years ago: “Hm. We use Bicep.”",
+        "Even if your destination is right, a new manager who rebuilds everything before learning the team loses them by week three."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "perform"
+        }
+      ]
+    },
+    {
+      "id": "ninety-rc",
+      "station": "ninety",
+      "title": "Player-coach, overplayed",
+      "text": [
+        "Some hands-on time earns credibility and teaches you the estate, so this isn’t wrong.",
+        "But as the whole plan it signals an engineer who will hide in the keyboard. Put hands-on work inside a plan built around people, stakeholders and a roadmap."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "perform"
+        }
+      ]
+    },
+    {
+      "id": "perform",
+      "station": "perform",
+      "title": "The struggling engineer",
+      "text": [
+        "“Tell me about a time someone on your team wasn’t performing. What did you do?”",
+        "A behavioral question. She wants a real story with an ending."
+      ],
+      "choices": [
+        {
+          "text": "Explain your philosophy: clear expectations, regular feedback, support before consequences.",
+          "to": "perform-ra",
+          "outcome": "perform-a"
+        },
+        {
+          "text": "Tell one specific story with the situation, what you did, the result, and what you learned.",
+          "to": "perform-rb",
+          "outcome": "perform-b"
+        },
+        {
+          "text": "Say you haven’t really had that problem, because you hire well.",
+          "to": "perform-rc",
+          "outcome": "perform-c"
+        }
+      ]
+    },
+    {
+      "id": "perform-ra",
+      "station": "perform",
+      "title": "Theory, no story",
+      "text": [
+        "Sound philosophy, but “tell me about a time” asks for a story. Without one, she can’t tell whether you have done it.",
+        "Use the same philosophy as the moral at the end of a real story."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "iac"
+        }
+      ]
+    },
+    {
+      "id": "perform-rb",
+      "station": "perform",
+      "title": "A real story",
+      "text": [
+        "Renata asks one follow-up question and nods at the answer.",
+        "“One engineer on the team I was building kept missing handoffs [your real situation]. I asked what was getting in the way before saying what I’d seen, and we found [the cause]. We agreed on [a specific change], and I wrote it down so we both knew what good looked like. Within [time], [the result]. What I took from it: most underperformance is unclear expectations or a blocker the manager can remove. When it isn’t, you document, involve HR early, and decide fairly.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "iac"
+        }
+      ]
+    },
+    {
+      "id": "perform-rc",
+      "station": "perform",
+      "title": "The dodge",
+      "text": [
+        "Every manager has had this problem. Saying you haven’t suggests either that you haven’t really managed, or that you aren’t self-aware.",
+        "Both hurt in a manager interview."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "iac"
+        }
+      ]
+    },
+    {
+      "id": "iac",
+      "station": "iac",
+      "title": "Infrastructure as code",
+      "text": [
+        "“We have a mix: some Bicep, some Terraform, and a lot of portal clicks from years ago. How would you get the team to a consistent practice?”",
+        "This is your home turf."
+      ],
+      "choices": [
+        {
+          "text": "Pick Terraform for everything, since it’s multi-cloud, and rewrite the Bicep.",
+          "to": "iac-ra",
+          "outcome": "iac-a"
+        },
+        {
+          "text": "Choose one primary tool with the team, build a shared module library, put state and pipelines under control, and import the portal-built estate in risk order.",
+          "to": "iac-rb",
+          "outcome": "iac-b"
+        },
+        {
+          "text": "Say it depends on the team’s skills and you’d assess before deciding.",
+          "to": "iac-rc",
+          "outcome": "iac-c"
+        }
+      ]
+    },
+    {
+      "id": "iac-ra",
+      "station": "iac",
+      "title": "Religious war",
+      "text": [
+        "A rewrite costs months and buys the hospital nothing it doesn’t already have, and multi-cloud isn’t one of their requirements.",
+        "The question was about consistency, not which tool wins."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "devsecops"
+        }
+      ]
+    },
+    {
+      "id": "iac-rb",
+      "station": "iac",
+      "title": "Consistency over purity",
+      "text": [
+        "Renata leans forward and asks two follow-ups about state files. You have answers for both.",
+        "“I’ve used both. Either works; mixing them without rules is what hurts. I’d decide with the team which is primary, probably whichever covers more of the estate today. Then: a versioned module library so nobody hand-rolls a storage account; remote state with locking and restricted access; every change through a pull request with plan output, linting and security scanning, deployed by a pipeline identity, not people; drift detection on a schedule. Import the portal-built resources in risk order, starting with networking and anything touching patient data. And measure the share of resources under code each quarter.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "devsecops"
+        }
+      ]
+    },
+    {
+      "id": "iac-rc",
+      "station": "iac",
+      "title": "Safe, vague",
+      "text": [
+        "Assessing first is right. But she asked how you’d get there, and this is where you can show real depth.",
+        "After “I’d assess first”, give her the target state."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "devsecops"
+        }
+      ]
+    },
+    {
+      "id": "devsecops",
+      "station": "devsecops",
+      "title": "DevSecOps",
+      "text": [
+        "“Security is a big part of this team’s charter. What does DevSecOps mean to you, day to day?”"
+      ],
+      "choices": [
+        {
+          "text": "“Shifting security left: scanning code and containers in the pipeline.”",
+          "to": "devsecops-ra",
+          "outcome": "devsecops-a"
+        },
+        {
+          "text": "“Security owns security. Our job is to give them access to the pipelines so they can review.”",
+          "to": "devsecops-rb",
+          "outcome": "devsecops-b"
+        },
+        {
+          "text": "Describe three layers: pipeline gates, platform policy and identity, with security as a design partner and findings tracked like any other work.",
+          "to": "devsecops-rc",
+          "outcome": "devsecops-c"
+        }
+      ]
+    },
+    {
+      "id": "devsecops-ra",
+      "station": "devsecops",
+      "title": "Half the picture",
+      "text": [
+        "Right, but only the pipeline half. In a hospital, platform guardrails and identity matter as much as scanners."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "hipaa"
+        }
+      ]
+    },
+    {
+      "id": "devsecops-rb",
+      "station": "devsecops",
+      "title": "Over the wall",
+      "text": [
+        "This is the opposite of DevSecOps, and it’s exactly what the role exists to fix."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "hipaa"
+        }
+      ]
+    },
+    {
+      "id": "devsecops-rc",
+      "station": "devsecops",
+      "title": "Three layers",
+      "text": [
+        "Renata types a note. “Good. Security will like you.”",
+        "“In the pipeline: secret scanning, infrastructure-as-code scanning, container image scanning, and a required review before production. In the platform: Azure Policy at the management-group level so non-compliant resources are denied or fixed, Defender for Cloud for posture, and logs going to the security team’s SIEM. In identity: no standing admin, Privileged Identity Management for elevation, managed identities and workload identity federation instead of secrets in pipelines. And security joins design reviews, with findings in our backlog with owners and dates.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "hipaa"
+        }
+      ]
+    },
+    {
+      "id": "hipaa",
+      "station": "hipaa",
+      "title": "Patient data in Azure",
+      "text": [
+        "“We hold protected health information. If one of your engineers stands up a new workload that touches patient data, what has to be true before it goes live?”"
+      ],
+      "choices": [
+        {
+          "text": "Walk a checklist: services covered by the BAA, private networking, encryption, least privilege, central logging, and policy evidence.",
+          "to": "hipaa-ra",
+          "outcome": "hipaa-a"
+        },
+        {
+          "text": "“Azure is HIPAA compliant, so we’re covered as long as we sign the BAA.”",
+          "to": "hipaa-rb",
+          "outcome": "hipaa-b"
+        },
+        {
+          "text": "“Encrypt the data, lock down access, and get security to review it.”",
+          "to": "hipaa-rc",
+          "outcome": "hipaa-c"
+        }
+      ]
+    },
+    {
+      "id": "hipaa-ra",
+      "station": "hipaa",
+      "title": "The go-live checklist",
+      "text": [
+        "Renata checks items off on her fingers as you go, and runs out of fingers.",
+        "“Ideally most of it is inherited from the landing zone so the engineer can’t get it wrong. The services are covered under Microsoft’s business associate agreement. Private endpoints, no public data endpoints, traffic through the hub firewall. Encryption at rest everywhere, customer-managed keys in Key Vault where policy requires them, TLS 1.2 or higher in transit. Access by group with least privilege and PIM. Diagnostic and activity logs to a central workspace with the right retention, so we can answer who accessed what. Tested backups. And evidence: a HIPAA/HITRUST policy initiative assigned, so compliance is a dashboard, not an opinion. Then security and privacy sign off.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "design"
+        }
+      ]
+    },
+    {
+      "id": "hipaa-rb",
+      "station": "hipaa",
+      "title": "The compliance myth",
+      "text": [
+        "No cloud is HIPAA compliant on its own. The agreement covers Microsoft’s side; configuration, access and logging are yours.",
+        "Saying this to a hospital’s architecture director is a serious red flag."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "design"
+        }
+      ]
+    },
+    {
+      "id": "hipaa-rc",
+      "station": "hipaa",
+      "title": "Right instincts, no detail",
+      "text": [
+        "All true, but generic. She wants to hear what that looks like in Azure: private endpoints, Key Vault, role-based access with PIM, central logging, policy initiatives."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "design"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "station": "design",
+      "title": "Design: keep the EHR up",
+      "text": [
+        "Renata shares a blank whiteboard. “Say we move part of our clinical footprint into Azure. Design it so a regional outage doesn’t take clinicians offline. Talk me through it.”",
+        "She cares about how you reason more than about SKUs."
+      ],
+      "choices": [
+        {
+          "text": "Jump in: two regions, active-active, everything replicated, a global load balancer in front.",
+          "to": "design-ra",
+          "outcome": "design-a"
+        },
+        {
+          "text": "Start with RTO, RPO and the downtime plan, then design: availability zones in-region, a pre-built DR region, access hosts in both, and rehearsed failover.",
+          "to": "design-rb",
+          "outcome": "design-b"
+        },
+        {
+          "text": "Use Azure Site Recovery to replicate the VMs to the paired region.",
+          "to": "design-rc",
+          "outcome": "design-c"
+        }
+      ]
+    },
+    {
+      "id": "design-ra",
+      "station": "design",
+      "title": "Answer before the question",
+      "text": [
+        "Active-active sounds impressive, but the EHR database doesn’t run that way; it’s a primary with mirrored shadows.",
+        "And you never asked for the recovery targets. An architect’s first move is requirements."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "incident"
+        }
+      ]
+    },
+    {
+      "id": "design-rb",
+      "station": "design",
+      "title": "Requirements first",
+      "text": [
+        "Renata draws while you talk, and the picture on the whiteboard matches yours.",
+        "“First: what RTO and RPO has the business agreed, and what’s the downtime procedure today? Then production in one region spread across availability zones, so losing a datacenter is a non-event. A disaster-recovery copy in a second region using the replication the EHR vendor supports, with the tiers around it recovered by Site Recovery or redeployed from code. The landing zone already exists in both regions: hub network, identity, firewall rules, private DNS. Clinician access hosts in both regions. And we rehearse failover on a schedule, with runbooks. A plan that’s never been tested is a hope.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "incident"
+        }
+      ]
+    },
+    {
+      "id": "design-rc",
+      "station": "design",
+      "title": "A tool, not a design",
+      "text": [
+        "Site Recovery can be a piece of it, but one service isn’t a design, and the EHR database normally uses its own mirroring.",
+        "Start from requirements and build it up in layers."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "incident"
+        }
+      ]
+    },
+    {
+      "id": "incident",
+      "station": "incident",
+      "title": "2 a.m.: clinicians can’t log in",
+      "text": [
+        "“It’s 2 a.m. The service desk says clinicians at the main hospital can’t reach the EHR. Early signs point at something in Azure. You’re the manager. What do you do?”"
+      ],
+      "choices": [
+        {
+          "text": "Run it as an incident: make sure clinical leadership knows, take or assign command, communicate on a clock, restore first, root-cause later, blameless review after.",
+          "to": "incident-ra",
+          "outcome": "incident-a"
+        },
+        {
+          "text": "Jump on the bridge and start troubleshooting the network yourself, since you know it best.",
+          "to": "incident-rb",
+          "outcome": "incident-b"
+        },
+        {
+          "text": "Page the on-call engineer and check in with them in the morning.",
+          "to": "incident-rc",
+          "outcome": "incident-c"
+        }
+      ]
+    },
+    {
+      "id": "incident-ra",
+      "station": "incident",
+      "title": "Incident command",
+      "text": [
+        "Renata: “That’s the answer I was hoping for.”",
+        "“Patient care first: clinical leadership knows, and downtime procedures start if needed. Then I take incident command or name someone, and get the right engineers and the EHR team on a bridge. One person fixes, one communicates, with updates every 15 or 30 minutes even if the update is ‘still working’. Check what changed recently, Azure service health and our monitoring. Restore first, with a rollback if that’s fastest. Root cause waits until patients are safe. Within days, a blameless review, with fixes in the backlog with owners.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "certs"
+        }
+      ]
+    },
+    {
+      "id": "incident-rb",
+      "station": "incident",
+      "title": "Hero mode",
+      "text": [
+        "Your skills would help, but if the manager is deep in a firewall log, nobody is coordinating or telling the hospital what’s happening."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "certs"
+        }
+      ]
+    },
+    {
+      "id": "incident-rc",
+      "station": "incident",
+      "title": "Asleep at the wheel",
+      "text": [
+        "Clinicians can’t reach the medical record. In a hospital that is a major incident, and the manager needs to be present for it."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "certs"
+        }
+      ]
+    },
+    {
+      "id": "certs",
+      "station": "certs",
+      "title": "Certifications",
+      "text": [
+        "“The posting mentions AZ-104 and AZ-305. Where are you on those?”",
+        "You hold the fundamentals certification and you’re studying for AZ-104 now."
+      ],
+      "choices": [
+        {
+          "text": "Say you’re basically there on both; the paper is a formality after years of doing the work.",
+          "to": "certs-ra",
+          "outcome": "certs-a"
+        },
+        {
+          "text": "Say you have the fundamentals cert and plan to do the others at some point.",
+          "to": "certs-rb",
+          "outcome": "certs-b"
+        },
+        {
+          "text": "Be straight about where you are, commit to a timeline for both, and point at the experience the exams measure.",
+          "to": "certs-rc",
+          "outcome": "certs-c"
+        }
+      ]
+    },
+    {
+      "id": "certs-ra",
+      "station": "certs",
+      "title": "Dismissive",
+      "text": [
+        "Even if the experience is real, dismissing certifications they listed suggests you won’t follow through.",
+        "And “basically there” invites “so when’s your exam?”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "why"
+        }
+      ]
+    },
+    {
+      "id": "certs-rb",
+      "station": "certs",
+      "title": "No plan",
+      "text": [
+        "Honest, but “at some point” sounds like never. Put a date on it."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "why"
+        }
+      ]
+    },
+    {
+      "id": "certs-rc",
+      "station": "certs",
+      "title": "Straight, with a date",
+      "text": [
+        "Renata writes the dates down. That means she will remember them.",
+        "“I hold the fundamentals cert and I’m studying for AZ-104 now. I plan to sit it within [your window] and AZ-305 within six months, which lines up with the contract-to-hire period. The material isn’t new: management groups, policy, networking, identity and AKS are what I’ve designed for years. But I know the certs matter for the team’s credibility, so I’ll get them.”",
+        "Only commit to a window you will keep. It will come up again at month six."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "station": "why",
+      "title": "Why this, why now",
+      "text": [
+        "“You’ve been doing contract architecture work. Why a manager role, why healthcare, and how do you feel about contract-to-hire on Eastern hours from the West Coast?”"
+      ],
+      "choices": [
+        {
+          "text": "“I’m looking for stability, and the rate works for me.”",
+          "to": "why-ra",
+          "outcome": "why-a"
+        },
+        {
+          "text": "Connect it: you want to own a platform and a team long term, healthcare gives the work stakes, and early Pacific starts are fine.",
+          "to": "why-rb",
+          "outcome": "why-b"
+        },
+        {
+          "text": "Say it’s a good bridge while you look for the next big thing in AI.",
+          "to": "why-rc",
+          "outcome": "why-c"
+        }
+      ]
+    },
+    {
+      "id": "why-ra",
+      "station": "why",
+      "title": "About you, not them",
+      "text": [
+        "Honest, and stability is a fine reason. But it answers what you get, not what you would bring.",
+        "Lead with why the work appeals, and let stability be the second sentence."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ask"
+        }
+      ]
+    },
+    {
+      "id": "why-rb",
+      "station": "why",
+      "title": "Ownership and stakes",
+      "text": [
+        "Renata: “The early starts don’t bother you?” “No. I’ve run teams across time zones before.”",
+        "“I’ve spent years building foundations and handing them over when a contract ends. I want to own one: grow a team, set the standards, and be around to see them pay off. Healthcare raises the stakes, which I like: reliability and security matter to patients, not just a dashboard. Contract-to-hire is fair to both of us; I’d expect to earn the conversion. And Eastern hours are fine. I’d start at 6 a.m. Pacific.”"
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ask"
+        }
+      ]
+    },
+    {
+      "id": "why-rc",
+      "station": "why",
+      "title": "One foot out the door",
+      "text": [
+        "Every contract-to-hire manager fears hiring someone who leaves at month six. You just confirmed that fear out loud."
+      ],
+      "choices": [
+        {
+          "text": "Next question.",
+          "to": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "station": "ask",
+      "title": "“What questions do you have for me?”",
+      "text": [
+        "Ten minutes left. Renata sits back. “What questions do you have for me?”"
+      ],
+      "choices": [
+        {
+          "text": "“I think you’ve covered everything. What are the next steps?”",
+          "to": "ask-ra",
+          "outcome": "ask-a"
+        },
+        {
+          "text": "Ask about benefits, the conversion timeline and time off.",
+          "to": "ask-rb",
+          "outcome": "ask-b"
+        },
+        {
+          "text": "Ask two or three questions about her roadmap, the team, and what success looks like at six months.",
+          "to": "ask-rc",
+          "outcome": "ask-c"
+        }
+      ]
+    },
+    {
+      "id": "ask-ra",
+      "station": "ask",
+      "title": "Nothing to ask",
+      "text": [
+        "No questions reads as no curiosity, and for a manager role that is a real ding. Always ask at least two."
+      ],
+      "choices": [
+        {
+          "text": "Wrap up the call.",
+          "to": "close"
+        }
+      ]
+    },
+    {
+      "id": "ask-rb",
+      "station": "ask",
+      "title": "Wrong audience",
+      "text": [
+        "Fair questions, but for the recruiter, not the director in a first interview.",
+        "Ask her about the work and the team. One question about how conversion is decided is fine at the very end."
+      ],
+      "choices": [
+        {
+          "text": "Wrap up the call.",
+          "to": "close"
+        }
+      ]
+    },
+    {
+      "id": "ask-rc",
+      "station": "ask",
+      "title": "Questions that show judgment",
+      "text": [
+        "Renata answers the first one for five minutes. You take notes the whole time.",
+        "Good questions, best first: “At six months, what would make converting this role an easy decision?” “Where is the EHR on the cloud roadmap, and how much would this team own versus the EHR team?” “How many engineers are on the team, employees versus contractors, and where are the skill gaps?” “What’s the biggest thing not working in the Azure environment today?” “How does the team work with security today?” “Is this role new, or am I replacing someone?”",
+        "Her answers are gold for your recruiter debrief and your thank-you note."
+      ],
+      "choices": [
+        {
+          "text": "Wrap up the call.",
+          "to": "close"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "title": "The call ends",
+      "final": true,
+      "text": [
+        "Renata thanks you for your time and says the recruiter will be in touch.",
+        "You close the laptop. Call your recruiter while it’s fresh, and send a short thank-you note that mentions one thing she said about her roadmap."
+      ]
+    },
+    {
+      "id": "end-a",
+      "title": "Offer track",
+      "ending": {
+        "min": 30
+      },
+      "text": [
+        "Renata stays on two minutes past the hour. “This was great. I’ll call your recruiter today.”",
+        "You led with proof, owned your gaps, and thought like a manager and an architect. The recruiter calls back before lunch."
+      ]
+    },
+    {
+      "id": "end-b",
+      "title": "Second round",
+      "ending": {
+        "min": 15
+      },
+      "text": [
+        "“We have a couple more conversations this week,” Renata says. Solid, but a few answers were generic or a little off.",
+        "Re-read the strong answers for every question where you scored one point or less, then play again. A second pass the night before moves the score more than anything else."
+      ]
+    },
+    {
+      "id": "end-c",
+      "title": "Thanks for your time",
+      "ending": {
+        "min": -999
+      },
+      "text": [
+        "The call ends twenty minutes early. Somewhere you stretched the truth, skipped a gap, or answered as an engineer instead of a manager.",
+        "Good news: the interview is tomorrow. Read every strong answer, fill in your specifics, and play again until you reach the offer track."
+      ]
+    }
+  ]
+}
