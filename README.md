@@ -44,7 +44,7 @@ No code changes are needed.
   "tagline": "One line under the title.",
   "blurb": "Two sentences for the shelf card.",
   "factCheck": "When and against what the facts were checked.",
-  "icon": "landing",              // optional shelf icon: book, landing, pipeline, network, shield, cluster, blueprint
+  "icon": "landing",              // optional shelf icon: book, landing, pipeline, network, shield, cluster, blueprint, pulse
   "theme": { "line": ["#0b5c73", "#3fb1c9"], "band": ["#0b5c73", "#0a3442"] },  // optional [light, dark]
   "printSeed": 20261207,          // any number; fixes the scorecard numbering in print
   "points": { "good": 3, "okay": 1, "bad": -2 },

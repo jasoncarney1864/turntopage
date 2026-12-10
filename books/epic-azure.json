@@ -1,0 +1,1593 @@
+{
+ "id": "epic-azure",
+ "exam": "Epic on Azure",
+ "vendor": "Healthcare",
+ "title": "The Chart Never Sleeps",
+ "tagline": "A branching field guide to Epic for cloud leaders. Move a health system’s Epic to Azure without taking the chart away.",
+ "blurb": "You are the new Azure cloud team manager at a seven-hospital health system that’s moving Epic out of its data center. Learn Chronicles, mirroring, Clarity, Citrix, Interconnect, HIPAA, downtime, upgrades and Epic TS by making the calls yourself.",
+ "mapLabel": "Route map of your Epic on Azure decisions",
+ "icon": "pulse",
+ "factCheck": "An original story; Narrowgate Health and everyone in it are invented. Azure points checked against Microsoft Learn and Microsoft’s Epic on Azure announcements, and Epic architecture against public material from Epic customers, InterSystems and NetApp, in December 2026. Epic’s sizing, storage targets and supported configurations come from Epic for each customer; confirm details with Epic and current documentation. Not legal or compliance advice.",
+ "printSeed": 20261211,
+ "theme": {
+  "line": [
+   "#a4262c",
+   "#f08a8f"
+  ],
+  "band": [
+   "#8b1e24",
+   "#3a0d10"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "odb",
+   "label": "Chronicles",
+   "short": "ODB",
+   "act": "Know the system"
+  },
+  {
+   "id": "protect",
+   "label": "Mirrors",
+   "short": "Mirrors",
+   "act": "Know the system"
+  },
+  {
+   "id": "reporting",
+   "label": "Reporting",
+   "short": "Reporting",
+   "act": "Know the system"
+  },
+  {
+   "id": "client",
+   "label": "Citrix",
+   "short": "Citrix",
+   "act": "Know the system"
+  },
+  {
+   "id": "hyperdrive",
+   "label": "Hyperdrive",
+   "short": "Hyperdrive",
+   "act": "Know the system"
+  },
+  {
+   "id": "interconnect",
+   "label": "Interconnect",
+   "short": "Interconnect",
+   "act": "Know the system"
+  },
+  {
+   "id": "interfaces",
+   "label": "Interfaces",
+   "short": "HL7",
+   "act": "Know the system"
+  },
+  {
+   "id": "sizing",
+   "label": "Sizing",
+   "short": "Sizing",
+   "act": "Build the landing zone"
+  },
+  {
+   "id": "storage",
+   "label": "Storage",
+   "short": "Storage",
+   "act": "Build the landing zone"
+  },
+  {
+   "id": "nonprod",
+   "label": "Test copies",
+   "short": "Copies",
+   "act": "Build the landing zone"
+  },
+  {
+   "id": "network",
+   "label": "Network",
+   "short": "Network",
+   "act": "Build the landing zone"
+  },
+  {
+   "id": "hipaa",
+   "label": "HIPAA",
+   "short": "HIPAA",
+   "act": "Build the landing zone"
+  },
+  {
+   "id": "access",
+   "label": "Privileged access",
+   "short": "Access",
+   "act": "Build the landing zone"
+  },
+  {
+   "id": "ransom",
+   "label": "Ransomware",
+   "short": "Ransomware",
+   "act": "Build the landing zone"
+  },
+  {
+   "id": "downtime",
+   "label": "Downtime",
+   "short": "BCA",
+   "act": "Run it"
+  },
+  {
+   "id": "outage",
+   "label": "Outage",
+   "short": "Outage",
+   "act": "Run it"
+  },
+  {
+   "id": "upgrade",
+   "label": "Epic upgrades",
+   "short": "Upgrade",
+   "act": "Run it"
+  },
+  {
+   "id": "drtest",
+   "label": "DR test",
+   "short": "DR test",
+   "act": "Run it"
+  },
+  {
+   "id": "ts",
+   "label": "Epic TS",
+   "short": "Epic TS",
+   "act": "Run it"
+  },
+  {
+   "id": "monitor",
+   "label": "Monitoring",
+   "short": "Monitor",
+   "act": "Run it"
+  },
+  {
+   "id": "cost",
+   "label": "Cost",
+   "short": "Cost",
+   "act": "Run it"
+  },
+  {
+   "id": "team",
+   "label": "Your team",
+   "short": "Team",
+   "act": "Run it"
+  },
+  {
+   "id": "board",
+   "label": "The board",
+   "short": "Board",
+   "act": "Run it"
+  }
+ ],
+ "outcomes": {
+  "odb-q-g": {
+   "station": "odb",
+   "grade": "good",
+   "concept": "Chronicles and the ODB",
+   "why": "Epic’s live clinical data sits in Chronicles, a hierarchical database on InterSystems IRIS (formerly Caché). The production ODB is the primary read-write server; mirrors, reporting, web services and the clients all hang off it, which is why it drives sizing, storage and recovery decisions."
+  },
+  "odb-q-b": {
+   "station": "odb",
+   "grade": "bad",
+   "concept": "Chronicles is not SQL Server",
+   "why": "SQL Server (or Oracle) is behind Clarity and Caboodle, the reporting databases. The live clinical record is in Chronicles on InterSystems IRIS. Mixing them up leads to the wrong sizing, tooling and recovery plan."
+  },
+  "odb-q-o": {
+   "station": "odb",
+   "grade": "okay",
+   "concept": "Client tier versus database",
+   "why": "Hyperspace delivered through Citrix is how most staff reach Epic, so it matters, but it’s the outside. The ODB is the heart of the system and drives the hardest infrastructure decisions."
+  },
+  "protect-q-o": {
+   "station": "protect",
+   "grade": "okay",
+   "concept": "Database-aware replication",
+   "why": "Site Recovery and backups have their place, but Epic protects Chronicles with database-level mirroring that Epic designs and supports. Treating the ODB like any other VM skips Epic’s own pattern and its sign-off."
+  },
+  "protect-q-b": {
+   "station": "protect",
+   "grade": "bad",
+   "concept": "Backups are not high availability",
+   "why": "A restore from last night’s backup loses every order and note since then and takes hours. Platform redundancy doesn’t replace a database copy that’s ready to take over."
+  },
+  "protect-q-g": {
+   "station": "protect",
+   "grade": "good",
+   "concept": "Epic mirroring in Azure",
+   "why": "Epic relies on InterSystems mirroring: a production primary, a failover mirror for high availability, an asynchronous disaster recovery copy at a geographically separate site (in Azure, another region), and read-only copies such as the reporting shadow. The Azure design should carry that pattern over, reviewed by Epic."
+  },
+  "rep-q-o": {
+   "station": "reporting",
+   "grade": "okay",
+   "concept": "The reporting shadow has a job",
+   "why": "The reporting shadow is a read-only mirror that exists so reporting extracts don’t load production. It’s better than production, but it feeds Clarity’s nightly extract, so ad-hoc load there is still a conversation with the Epic team and Epic TS."
+  },
+  "rep-q-g": {
+   "station": "reporting",
+   "grade": "good",
+   "concept": "Clarity, Caboodle and Cogito",
+   "why": "Clarity is the relational reporting database (SQL Server or Oracle), loaded by a nightly extract from the reporting shadow. Caboodle is Epic’s data warehouse built from Clarity and other sources, and Cogito is Epic’s analytics suite on top. Analysts belong there, not on the live database."
+  },
+  "rep-q-b": {
+   "station": "reporting",
+   "grade": "bad",
+   "concept": "Protect the production database",
+   "why": "A read-only query can still scan millions of records and slow the database every clinician is waiting on. In Epic, reporting and analytics run on copies built for that job."
+  },
+  "cit-q-g": {
+   "station": "client",
+   "grade": "good",
+   "concept": "Keep the client tier near the ODB",
+   "why": "Hyperspace sessions make many round trips to the database servers behind them. Putting the Citrix (or Azure Virtual Desktop) hosts in the same region as the ODB keeps that path short; what crosses the WAN is only the screen."
+  },
+  "cit-q-b": {
+   "station": "client",
+   "grade": "bad",
+   "concept": "Latency between tiers",
+   "why": "Splitting the client tier from the database across a WAN adds latency to every chatty call between them. Clinicians feel it as slow screens, and the fix is a second emergency migration."
+  },
+  "cit-q-o": {
+   "station": "client",
+   "grade": "okay",
+   "concept": "Thick clients at scale",
+   "why": "Some sites do run Epic clients on local PCs, but twenty thousand installs means more to patch and more traffic over the WAN. Virtual delivery near the database is the usual choice for a system this size."
+  },
+  "hd-q-b": {
+   "station": "hyperdrive",
+   "grade": "bad",
+   "concept": "Hyperdrive is not instant VDI retirement",
+   "why": "Hyperdrive is a dedicated client that renders Epic with web technology; it still has to be installed, tested with devices and peripherals, and supported. Many organizations keep virtual delivery for some users and sites. Promising the savings early sets up a bad budget conversation."
+  },
+  "hd-q-g": {
+   "station": "hyperdrive",
+   "grade": "good",
+   "concept": "Plan the Hyperdrive rollout",
+   "why": "Hyperdrive changes how the client is delivered, so the infrastructure plan follows the rollout. Peripherals, single sign-on and remote access drive which users stay on virtual delivery."
+  },
+  "hd-q-o": {
+   "station": "hyperdrive",
+   "grade": "okay",
+   "concept": "Infrastructure owns the delivery path",
+   "why": "The Epic application team leads the rollout, but where the client runs, how it’s packaged and how it reaches the database are infrastructure decisions. Staying out of it means finding out late."
+  },
+  "ic-q-b": {
+   "station": "interconnect",
+   "grade": "bad",
+   "concept": "Never expose web servers directly",
+   "why": "Public IPs on the servers mean no central inspection, no web application firewall and a wider attack surface on the system that holds patient records."
+  },
+  "ic-q-g": {
+   "station": "interconnect",
+   "grade": "good",
+   "concept": "Publishing Interconnect safely",
+   "why": "Interconnect and the web servers in front of it carry MyChart, mobile and API traffic. Expose only what must be public, through a WAF and TLS, keep the servers private, and send the logs to security monitoring."
+  },
+  "ic-q-o": {
+   "station": "interconnect",
+   "grade": "okay",
+   "concept": "Load balancing is not inspection",
+   "why": "A load balancer spreads traffic and NSGs filter ports, but neither inspects HTTP requests for attacks. Internet-facing patient services need a web application firewall."
+  },
+  "if-q-g": {
+   "station": "interfaces",
+   "grade": "good",
+   "concept": "Interfaces drive the cutover",
+   "why": "Moving the ODB and its interface servers changes addresses and network paths. An inventory and a rehearsal catch the lab feed or pharmacy link that silently stops."
+  },
+  "if-q-b": {
+   "station": "interfaces",
+   "grade": "bad",
+   "concept": "Silent interface failures",
+   "why": "A broken interface doesn’t always error loudly; a lab result that never arrives is a patient-safety event. They have to be found before cutover."
+  },
+  "if-q-o": {
+   "station": "interfaces",
+   "grade": "okay",
+   "concept": "Reusing addresses has limits",
+   "why": "Keeping addresses can reduce rework, but it means careful routing between on-premises and Azure during the move and doesn’t cover partners who allow-list your public addresses. It’s a tactic, not a plan."
+  },
+  "size-q-g": {
+   "station": "sizing",
+   "grade": "good",
+   "concept": "Sizing the ODB with Epic",
+   "why": "Epic sizes the database tier for each customer and reviews the result. Microsoft offers memory-optimized M-series sizes aimed at Epic’s ODB (for example, an Mbv3 size announced in November 2025 in a handful of US regions). Region availability and quota have to be confirmed early."
+  },
+  "size-q-o": {
+   "station": "sizing",
+   "grade": "okay",
+   "concept": "Resizing is not free for the ODB",
+   "why": "Resizing later means a maintenance window on the system clinicians can’t do without, and a general-purpose size may not be one Epic supports for the ODB."
+  },
+  "size-q-b": {
+   "station": "sizing",
+   "grade": "bad",
+   "concept": "Cost-first sizing",
+   "why": "Core and memory counts don’t capture what the ODB needs: processor speed, memory bandwidth, storage throughput and Epic’s support. Cheapest-that-fits is how slow charts happen."
+  },
+  "stor-q-b": {
+   "station": "storage",
+   "grade": "bad",
+   "concept": "Storage tier for the ODB",
+   "why": "Standard SSD is built for light workloads. Epic’s database needs consistently low latency at very high I/O, and missing it shows up as slow screens for every user."
+  },
+  "stor-q-o": {
+   "station": "storage",
+   "grade": "okay",
+   "concept": "Validate before you tune",
+   "why": "Premium SSD can be part of a design, but the ODB’s storage should be chosen from what Epic supports at Narrowgate’s scale and proven before go-live, not tuned once clinicians notice."
+  },
+  "stor-q-g": {
+   "station": "storage",
+   "grade": "good",
+   "concept": "Validated ODB storage",
+   "why": "On Azure, Epic database storage is commonly built on Azure NetApp Files or Ultra Disk. Epic publishes latency expectations and provides I/O testing so the storage is proven before go-live, not after."
+  },
+  "np-q-o": {
+   "station": "nonprod",
+   "grade": "okay",
+   "concept": "Refreshes with backups",
+   "why": "Backup restores work, but they’re slow for databases this size, and it’s easy to forget that the copy still holds PHI and needs the same controls."
+  },
+  "np-q-g": {
+   "station": "nonprod",
+   "grade": "good",
+   "concept": "Fast, governed copies",
+   "why": "Snapshots and clones make refreshes fast and cheap. A copy of production is still protected health information, so it lives under production-grade controls unless it’s de-identified."
+  },
+  "np-q-b": {
+   "station": "nonprod",
+   "grade": "bad",
+   "concept": "PHI in an uncontrolled copy",
+   "why": "An export of production is a copy of every patient’s record. Moving it somewhere with weaker controls, or to a vendor without a business associate agreement, is a reportable breach waiting to happen."
+  },
+  "net-q-g": {
+   "station": "network",
+   "grade": "good",
+   "concept": "Redundant ExpressRoute",
+   "why": "Highly available connectivity means no single circuit, location or provider can take Epic down. The failover only counts once it has been tested."
+  },
+  "net-q-o": {
+   "station": "network",
+   "grade": "okay",
+   "concept": "One circuit is still one location",
+   "why": "A single circuit’s two connections protect against a failed link, but not against losing the peering location or provider. For a system clinicians can’t work without, that’s a single point of failure."
+  },
+  "net-q-b": {
+   "station": "network",
+   "grade": "bad",
+   "concept": "Internet VPN for the primary path",
+   "why": "VPN over the internet has variable latency and no bandwidth guarantee. As the primary path for clinical systems it’s fragile; as a backup it’s fine."
+  },
+  "hip-q-g": {
+   "station": "hipaa",
+   "grade": "good",
+   "concept": "HIPAA on Azure",
+   "why": "There is no HIPAA certification. Microsoft signs a business associate agreement (offered through its product terms) for in-scope services, and the customer still has to configure and prove its own safeguards. Built-in policy initiatives and Defender for Cloud help show the evidence."
+  },
+  "hip-q-o": {
+   "station": "hipaa",
+   "grade": "okay",
+   "concept": "No such certification",
+   "why": "Encryption is necessary, but no government body certifies a cloud for HIPAA. The answer needs the business associate agreement, the in-scope services and your own controls."
+  },
+  "hip-q-b": {
+   "station": "hipaa",
+   "grade": "bad",
+   "concept": "Compliance before PHI",
+   "why": "Putting protected health information in a service before the agreement and controls are confirmed is exactly what the privacy officer exists to prevent."
+  },
+  "acc-q-b": {
+   "station": "access",
+   "grade": "bad",
+   "concept": "Shared admin accounts",
+   "why": "A shared account means no one can tell who did what, which HIPAA audit controls require, and contractors who leave keep the password."
+  },
+  "acc-q-g": {
+   "station": "access",
+   "grade": "good",
+   "concept": "Privileged access for the ODB",
+   "why": "Named accounts and time-limited elevation make every admin action traceable. Bastion removes public management ports, and emergency accounts keep you in if identity has an outage."
+  },
+  "acc-q-o": {
+   "station": "access",
+   "grade": "okay",
+   "concept": "Everyone gets a name",
+   "why": "Named accounts are the right start, but contractors are exactly where audit trails and quick removal matter most."
+  },
+  "rw-q-g": {
+   "station": "ransom",
+   "grade": "good",
+   "concept": "Ransomware resilience",
+   "why": "Attackers go after backups first. Immutable copies, separate admin credentials, segmentation and a rehearsed clean restore turn weeks on paper into days."
+  },
+  "rw-q-b": {
+   "station": "ransom",
+   "grade": "bad",
+   "concept": "Replication copies the damage",
+   "why": "A mirror replicates changes, including encrypted or corrupted ones, within seconds. DR protects against losing a site, not against an attacker."
+  },
+  "rw-q-o": {
+   "station": "ransom",
+   "grade": "okay",
+   "concept": "Separate is not immutable",
+   "why": "A separate subscription helps, but if the attacker holds an admin account that reaches it, the backups can still be deleted. They need immutability and separate credentials."
+  },
+  "bca-q-b": {
+   "station": "downtime",
+   "grade": "bad",
+   "concept": "Downtime still happens",
+   "why": "Upgrades, network cuts, ransomware and mistakes still take Epic away. BCA PCs exist precisely for when the network or the system is gone."
+  },
+  "bca-q-o": {
+   "station": "downtime",
+   "grade": "okay",
+   "concept": "Web access needs a network",
+   "why": "Web-based downtime viewing is useful, but if the network or Azure link is what failed, only locally stored reports still open."
+  },
+  "bca-q-g": {
+   "station": "downtime",
+   "grade": "good",
+   "concept": "Business Continuity Access",
+   "why": "BCA PCs store downtime reports locally so care continues when Epic or the network is unavailable. A stale BCA PC is a silent risk, so monitor report freshness."
+  },
+  "out-q-b": {
+   "station": "outage",
+   "grade": "bad",
+   "concept": "Declare downtime early",
+   "why": "Clinicians don’t know whether to wait or switch to downtime procedures. Twenty minutes often becomes two hours, and patient-safety decisions are made blind."
+  },
+  "out-q-g": {
+   "station": "outage",
+   "grade": "good",
+   "concept": "Running an unplanned downtime",
+   "why": "In a hospital, an outage is a clinical event. Declare it early, let clinical staff use BCA and paper, communicate on a schedule, escalate to Epic and Microsoft as needed, and learn from it."
+  },
+  "out-q-o": {
+   "station": "outage",
+   "grade": "okay",
+   "concept": "Communicate while you investigate",
+   "why": "Escalating is right, but clinicians need to hear about it now, not after the vendor answers."
+  },
+  "up-q-b": {
+   "station": "upgrade",
+   "grade": "bad",
+   "concept": "One change at a time",
+   "why": "If the upgrade weekend goes wrong with three changes in it, you can’t tell which one broke things, and rollback gets much harder. Platform changes get their own window, coordinated with Epic."
+  },
+  "up-q-g": {
+   "station": "upgrade",
+   "grade": "good",
+   "concept": "Upgrades as clinical events",
+   "why": "An Epic upgrade includes testing, a short planned downtime and a rollback plan. Clinicians switch to downtime tools while it happens, and infrastructure changes stay separate so problems can be traced."
+  },
+  "up-q-o": {
+   "station": "upgrade",
+   "grade": "okay",
+   "concept": "Infrastructure has a role",
+   "why": "Analysts own the build, but test refreshes, downtime timing, capacity and rollback are infrastructure work. Being absent makes the weekend riskier."
+  },
+  "dr-q-o": {
+   "station": "drtest",
+   "grade": "okay",
+   "concept": "DR is more than the database",
+   "why": "A healthy database in the DR region is useless if Citrix, Interconnect, interfaces, printing and DNS can’t follow it. The test has to cover the whole path a clinician uses."
+  },
+  "dr-q-g": {
+   "station": "drtest",
+   "grade": "good",
+   "concept": "Full-stack DR testing",
+   "why": "Recovery is proven only when clinicians can work in the DR region. A planned test with Epic TS, measured against recovery targets, finds the missing firewall rule while it’s cheap."
+  },
+  "dr-q-b": {
+   "station": "drtest",
+   "grade": "bad",
+   "concept": "Untested DR",
+   "why": "Azure doesn’t fail over your Epic environment for you; you do. A mirror nobody has tested is a hope, not a plan."
+  },
+  "ts-q-g": {
+   "station": "ts",
+   "grade": "good",
+   "concept": "Epic TS is a partner",
+   "why": "Epic’s Technical Services team knows how Epic behaves on each configuration and reviews changes to it. Bringing them in before a change is how a hospital keeps Epic support behind it."
+  },
+  "ts-q-b": {
+   "station": "ts",
+   "grade": "bad",
+   "concept": "Unsupported changes",
+   "why": "Changing the platform under Epic without Epic’s review can leave Narrowgate on an unsupported configuration exactly when it needs Epic’s help most."
+  },
+  "ts-q-o": {
+   "station": "ts",
+   "grade": "okay",
+   "concept": "Tell before, not after",
+   "why": "Telling Epic is good; telling them before the change is what lets them flag a problem in time."
+  },
+  "mon-q-o": {
+   "station": "monitor",
+   "grade": "okay",
+   "concept": "Platform metrics alone",
+   "why": "Platform metrics are necessary, but CPU and free space don’t tell you whether a chart takes one second or five. Storage latency and Epic’s application view matter more."
+  },
+  "mon-q-g": {
+   "station": "monitor",
+   "grade": "good",
+   "concept": "Watching Epic end to end",
+   "why": "Epic’s tools show what the application sees; Azure Monitor shows the platform under it. Alert on what clinicians feel, such as latency, logon time and stuck interfaces, and route it to people with runbooks."
+  },
+  "mon-q-b": {
+   "station": "monitor",
+   "grade": "bad",
+   "concept": "Users as monitoring",
+   "why": "By the time a nurse calls, patients are already waiting. Monitoring should see the latency climb before anyone notices."
+  },
+  "cost-q-b": {
+   "station": "cost",
+   "grade": "bad",
+   "concept": "Mirrors are not idle",
+   "why": "A mirror that’s off isn’t a mirror. When it comes back it has to catch up, and if production fails overnight there’s nothing to fail over to."
+  },
+  "cost-q-g": {
+   "station": "cost",
+   "grade": "good",
+   "concept": "Cost without risk",
+   "why": "Commitment discounts fit the always-on database and mirror tier. Elastic tiers like virtual desktops and non-production can follow the schedule. Tags make cost visible by owner."
+  },
+  "cost-q-o": {
+   "station": "cost",
+   "grade": "okay",
+   "concept": "Critical can still be efficient",
+   "why": "Reservations cost nothing in resilience for servers that run all the time anyway. Leaving everything at pay-as-you-go wastes money that could pay for the DR test."
+  },
+  "team-q-o": {
+   "station": "team",
+   "grade": "okay",
+   "concept": "Handoffs slow incidents",
+   "why": "Clear ownership helps, but every Epic incident now crosses the line between the teams. Without shared runbooks and shared on-call, the handoff becomes the outage."
+  },
+  "team-q-b": {
+   "station": "team",
+   "grade": "bad",
+   "concept": "Epic expertise still matters",
+   "why": "Epic certifications, relationships with Epic TS and years of knowing how Chronicles behaves don’t move to Azure by themselves. Losing them is a risk."
+  },
+  "team-q-g": {
+   "station": "team",
+   "grade": "good",
+   "concept": "Building one team",
+   "why": "Epic in Azure needs both skill sets in the same room. Pairing, shared runbooks, infrastructure as code and Epic training turn two teams into one platform team."
+  },
+  "board-q-o": {
+   "station": "board",
+   "grade": "okay",
+   "concept": "Know your audience",
+   "why": "It’s all true, but the board can’t judge it. Leaders translate architecture into outcomes they care about."
+  },
+  "board-q-g": {
+   "station": "board",
+   "grade": "good",
+   "concept": "Speaking to the board",
+   "why": "A board measures risk and outcomes. Translate the technical work into availability, recovery, security and patient impact, and be honest about what’s still open."
+  },
+  "board-q-b": {
+   "station": "board",
+   "grade": "bad",
+   "concept": "Never promise zero risk",
+   "why": "Nothing is risk-free, and the board knows it. Overconfidence costs credibility the first time something goes wrong."
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "station": "odb",
+   "title": "Monday at Narrowgate",
+   "text": [
+    "Narrowgate Health runs seven hospitals across two states: a big academic medical center, a children’s hospital, a psychiatric hospital, four community hospitals, and about a hundred and fifty clinics. Two of those community hospitals joined last year and are still waiting to come onto the system’s Epic. A large independent physician group also uses Narrowgate’s Epic through Community Connect, which means Narrowgate hosts it for them.",
+    "Epic has run in a leased data center since 2015. The lease ends in eighteen months, and the board has approved moving Epic to Azure. You start today as the Azure Cloud Team Manager, and the move is your team’s to deliver.",
+    "Lena, the Director of IT Architecture, hired you knowing you are strong on Azure and new to Epic. “You don’t need to be an Epic analyst,” she says. “You need to understand Epic the way an infrastructure leader does: what the pieces are, what breaks, and who to call. Marcus will walk you through it.”",
+    "Marcus has run Epic’s database for eleven years. Dee, a nurse informaticist, owns downtime planning. Priya is the system’s contact in Epic’s Technical Services team, Epic TS for short. Ravi and four other cloud engineers report to you."
+   ],
+   "choices": [
+    {
+     "text": "Find Marcus.",
+     "to": "odb-q"
+    }
+   ]
+  },
+  {
+   "id": "odb-q",
+   "station": "odb",
+   "title": "Where the chart lives",
+   "text": [
+    "Marcus draws one big box in the middle of the whiteboard and a ring of smaller boxes around it. “Everyone thinks Epic is the screen the nurses click. That’s the outside. This,” he taps the big box, “is the inside.”",
+    "Lena asks you to say back, in one sentence, what the big box is, because she’ll want the same sentence in front of the board."
+   ],
+   "choices": [
+    {
+     "text": "The operational database, or ODB: Epic’s Chronicles database running on InterSystems IRIS, the successor to Caché. It holds the live patient records every clinician reads and writes, so it’s the one server everything else depends on.",
+     "to": "protect-q",
+     "outcome": "odb-q-g"
+    },
+    {
+     "text": "A large SQL Server database that Epic’s applications query.",
+     "to": "odb-q-x",
+     "outcome": "odb-q-b"
+    },
+    {
+     "text": "Mostly Citrix: Epic is a Windows application that the hospitals reach through virtual desktops.",
+     "to": "protect-q",
+     "outcome": "odb-q-o"
+    }
+   ]
+  },
+  {
+   "id": "odb-q-x",
+   "station": "odb",
+   "title": "A different database",
+   "text": [
+    "Marcus caps the marker. “Clarity runs on SQL Server. That’s the reporting copy, a day behind. The live chart is Chronicles, on IRIS. If we size Azure for a SQL Server workload, the nurses will feel it on day one.”",
+    "You write CHRONICLES / IRIS = LIVE CHART across the top of your notebook."
+   ],
+   "choices": [
+    {
+     "text": "Next: protecting it.",
+     "to": "protect-q"
+    }
+   ]
+  },
+  {
+   "id": "protect-q",
+   "station": "protect",
+   "title": "If the big box dies",
+   "text": [
+    "“Here’s the question that keeps me up,” Marcus says. “In the data center today, the ODB has copies. When we move it to Azure, what’s our plan if the primary dies at three in the morning?”",
+    "Ravi has an Azure answer ready. Marcus is waiting to hear yours."
+   ],
+   "choices": [
+    {
+     "text": "Protect the VM itself with Azure Site Recovery, plus nightly backups. That’s how we protect every other server.",
+     "to": "rep-q",
+     "outcome": "protect-q-o"
+    },
+    {
+     "text": "Nightly backups to a storage account. Azure’s infrastructure is already redundant.",
+     "to": "protect-q-x",
+     "outcome": "protect-q-b"
+    },
+    {
+     "text": "Keep Epic’s mirroring pattern: a failover mirror of the ODB close to production for high availability, an asynchronous disaster recovery mirror in a second Azure region, and the reporting shadow, plus backups. Design it with Marcus and get Epic TS to review it.",
+     "to": "rep-q",
+     "outcome": "protect-q-g"
+    }
+   ]
+  },
+  {
+   "id": "protect-q-x",
+   "station": "protect",
+   "title": "Last night",
+   "text": [
+    "Marcus does the math out loud. “Backup finishes at two. Primary dies at three in the afternoon. Thirteen hours of orders, notes and medication records, gone. Then four hours to restore.”",
+    "You agree to keep Epic’s mirror design and build the Azure version of it with him."
+   ],
+   "choices": [
+    {
+     "text": "Next: reporting.",
+     "to": "rep-q"
+    }
+   ]
+  },
+  {
+   "id": "rep-q",
+   "station": "reporting",
+   "title": "The data science request",
+   "text": [
+    "Your first ticket as manager comes from the data science team. They’re building a model to predict which patients will be readmitted, and they want a direct read-only database connection to the ODB. “Live data is better data,” their lead writes.",
+    "Marcus reads it over your shoulder and says nothing, which you’re learning is a bad sign."
+   ],
+   "choices": [
+    {
+     "text": "Grant read-only access to the reporting shadow instead of production. It’s a mirror, so the load won’t touch clinicians.",
+     "to": "cit-q",
+     "outcome": "rep-q-o"
+    },
+    {
+     "text": "Point them at Caboodle and Clarity, Epic’s reporting databases, and loop in the Cogito analytics team. If they need fresher data, ask Epic TS what Epic supports for near-real-time.",
+     "to": "cit-q",
+     "outcome": "rep-q-g"
+    },
+    {
+     "text": "Approve it. Read-only queries can’t hurt anything.",
+     "to": "rep-q-x",
+     "outcome": "rep-q-b"
+    }
+   ]
+  },
+  {
+   "id": "rep-q-x",
+   "station": "reporting",
+   "title": "Slow Tuesday",
+   "text": [
+    "The data science job starts at 10 a.m. By 10:20 the emergency department reports that Epic is “thinking” for five seconds every time they open a chart. Marcus finds the query and kills it.",
+    "The data scientists move to Caboodle that afternoon. Their model works fine on yesterday’s data."
+   ],
+   "choices": [
+    {
+     "text": "Next: how clinicians reach Epic.",
+     "to": "cit-q"
+    }
+   ]
+  },
+  {
+   "id": "cit-q",
+   "station": "client",
+   "title": "Twenty thousand screens",
+   "text": [
+    "About twenty thousand people use Epic on a given day. Most reach Hyperspace, Epic’s desktop client, through Citrix virtual apps running in the data center next to the database.",
+    "Ravi’s migration plan moves the ODB to Azure in wave one and leaves the Citrix servers in the old data center until wave three, “to reduce risk.”"
+   ],
+   "choices": [
+    {
+     "text": "Move Citrix in the same wave as the ODB and keep it in the same Azure region, so the client tier stays close to the database. Test with real clinical workflows before cutover.",
+     "to": "hd-q",
+     "outcome": "cit-q-g"
+    },
+    {
+     "text": "Keep Ravi’s plan; the ExpressRoute link is fast enough.",
+     "to": "cit-q-x",
+     "outcome": "cit-q-b"
+    },
+    {
+     "text": "Skip Citrix in Azure and install Hyperspace directly on every hospital PC.",
+     "to": "hd-q",
+     "outcome": "cit-q-o"
+    }
+   ]
+  },
+  {
+   "id": "cit-q-x",
+   "station": "client",
+   "title": "The spinning wheel",
+   "text": [
+    "Wave one goes live on a Saturday. By Monday, nurses on 5 West say that pulling up a medication list takes three seconds instead of one. Each Hyperspace call now crosses two states.",
+    "Citrix moves to Azure three months early, in a hurry."
+   ],
+   "choices": [
+    {
+     "text": "Next: Hyperdrive.",
+     "to": "hd-q"
+    }
+   ]
+  },
+  {
+   "id": "hd-q",
+   "station": "hyperdrive",
+   "title": "The new client",
+   "text": [
+    "Dee forwards an email from Epic: Hyperdrive, Epic’s newer web-based client, is replacing the classic Hyperspace workstation client, and Narrowgate’s rollout is due next year.",
+    "Lena asks the obvious money question. “Does that mean we can turn off Citrix?”"
+   ],
+   "choices": [
+    {
+     "text": "Yes. Hyperdrive is web-based, so the Citrix farm can go once the rollout ends.",
+     "to": "hd-q-x",
+     "outcome": "hd-q-b"
+    },
+    {
+     "text": "Treat Hyperdrive as its own project: test devices, printers, scanners and badge sign-in; decide per user group whether it runs on a local PC or still through Citrix; and only then size down the farm.",
+     "to": "ic-q",
+     "outcome": "hd-q-g"
+    },
+    {
+     "text": "Keep everything as is; Hyperdrive is the Epic team’s project, not ours.",
+     "to": "ic-q",
+     "outcome": "hd-q-o"
+    }
+   ]
+  },
+  {
+   "id": "hd-q-x",
+   "station": "hyperdrive",
+   "title": "The savings that weren’t",
+   "text": [
+    "Finance books the Citrix savings into next year’s budget. In month two of the rollout, the operating rooms and the psychiatric hospital stay on virtual desktops because of shared workstations and peripherals.",
+    "You spend a budget meeting explaining why the savings are about forty percent of what was promised."
+   ],
+   "choices": [
+    {
+     "text": "Next: Interconnect.",
+     "to": "ic-q"
+    }
+   ]
+  },
+  {
+   "id": "ic-q",
+   "station": "interconnect",
+   "title": "The front door",
+   "text": [
+    "Patients use MyChart. Doctors use Epic’s mobile apps. A dozen partners pull data through FHIR and other APIs. All of it comes in through Interconnect, Epic’s web services layer, which runs on Windows web servers in front of the database.",
+    "In Azure, those servers need a way in from the internet."
+   ],
+   "choices": [
+    {
+     "text": "Give each Interconnect server a public IP with the Windows firewall locked down.",
+     "to": "ic-q-x",
+     "outcome": "ic-q-b"
+    },
+    {
+     "text": "Put the internet-facing paths behind a web application firewall, such as Application Gateway with WAF or Front Door, publish only the paths that need to be public, keep the servers on private subnets, and log everything to the SIEM.",
+     "to": "if-q",
+     "outcome": "ic-q-g"
+    },
+    {
+     "text": "An Azure load balancer in front of them, with network security groups.",
+     "to": "if-q",
+     "outcome": "ic-q-o"
+    }
+   ]
+  },
+  {
+   "id": "ic-q-x",
+   "station": "interconnect",
+   "title": "The scan",
+   "text": [
+    "Within a week, the security team sees thousands of probes a day hitting the Interconnect servers directly. Nothing gets in, but nobody can prove that until the logs are pulled from each server by hand.",
+    "You put Application Gateway with WAF in front and take the public IPs off."
+   ],
+   "choices": [
+    {
+     "text": "Next: the interfaces.",
+     "to": "if-q"
+    }
+   ]
+  },
+  {
+   "id": "if-q",
+   "station": "interfaces",
+   "title": "Two hundred conversations",
+   "text": [
+    "Epic talks to everything: lab analyzers, radiology, pharmacy robots, billing clearinghouses, the state immunization registry. Most of that runs through HL7 interfaces and an integration engine, and nearly every one of them has a firewall rule and an IP address that someone typed in years ago.",
+    "Cutover is in four months. Ravi asks how much interface work is on your team’s plate."
+   ],
+   "choices": [
+    {
+     "text": "Build a full interface inventory now with the integration team: every endpoint, port, IP and owner. Plan the Azure addressing and DNS around it, and test every interface in a rehearsal cutover.",
+     "to": "size-q",
+     "outcome": "if-q-g"
+    },
+    {
+     "text": "Have the integration team update interfaces as they break after go-live.",
+     "to": "if-q-x",
+     "outcome": "if-q-b"
+    },
+    {
+     "text": "Keep the same IP addresses in Azure, so nothing has to change.",
+     "to": "size-q",
+     "outcome": "if-q-o"
+    }
+   ]
+  },
+  {
+   "id": "if-q-x",
+   "station": "interfaces",
+   "title": "The missing results",
+   "text": [
+    "The Saturday cutover looks clean. On Sunday, a hospitalist notices that no troponin results have posted since midnight. The lab analyzers were still sending to an IP that no longer exists.",
+    "Dee runs downtime procedures for the lab for six hours while the interface is fixed."
+   ],
+   "choices": [
+    {
+     "text": "On to the landing zone.",
+     "to": "size-q"
+    }
+   ]
+  },
+  {
+   "id": "size-q",
+   "station": "sizing",
+   "title": "Picking the box",
+   "text": [
+    "Act two: building the Azure side. The ODB needs a virtual machine, and it has to be big. Narrowgate’s database does hundreds of thousands of operations a second at the 10 a.m. clinic peak.",
+    "Ravi has three options in a spreadsheet."
+   ],
+   "choices": [
+    {
+     "text": "Start from the sizing Epic gives Narrowgate for its workload, pick from the Azure VM sizes Epic supports for the ODB, such as the memory-optimized M-series sizes Microsoft has built for Epic, confirm the size and quota exist in our region, and have Epic TS sign off.",
+     "to": "stor-q",
+     "outcome": "size-q-g"
+    },
+    {
+     "text": "The largest general-purpose D-series size; we can resize later if it’s slow.",
+     "to": "stor-q",
+     "outcome": "size-q-o"
+    },
+    {
+     "text": "The cheapest size in the pricing calculator that has enough cores and memory.",
+     "to": "size-q-x",
+     "outcome": "size-q-b"
+    }
+   ]
+  },
+  {
+   "id": "size-q-x",
+   "station": "sizing",
+   "title": "Ten a.m.",
+   "text": [
+    "The load test looks fine at night. At 10 a.m. on the first Monday, clinic check-in slows to a crawl. Priya asks which Epic sizing guide the VM came from. There isn’t one.",
+    "You move to a supported M-series size in an emergency window that weekend."
+   ],
+   "choices": [
+    {
+     "text": "Next: storage.",
+     "to": "stor-q"
+    }
+   ]
+  },
+  {
+   "id": "stor-q",
+   "station": "storage",
+   "title": "Latency is the product",
+   "text": [
+    "“Here’s the thing about the ODB,” Marcus says. “It’s almost all small random reads. If storage is slow, everything is slow. Epic gives us latency targets, and Epic tests against them.”",
+    "You have three proposals for the ODB’s disks."
+   ],
+   "choices": [
+    {
+     "text": "Standard SSD managed disks; the savings pay for the migration.",
+     "to": "stor-q-x",
+     "outcome": "stor-q-b"
+    },
+    {
+     "text": "Premium SSD disks striped together, and tune it later if needed.",
+     "to": "np-q",
+     "outcome": "stor-q-o"
+    },
+    {
+     "text": "A storage design Epic supports for the ODB at our size, such as Azure NetApp Files or Ultra Disk, proven with Epic’s own I/O testing against its latency targets before go-live, and reviewed by Epic TS.",
+     "to": "np-q",
+     "outcome": "stor-q-g"
+    }
+   ]
+  },
+  {
+   "id": "stor-q-x",
+   "station": "storage",
+   "title": "The lag",
+   "text": [
+    "The I/O test that Priya asks for runs on a Friday. Average read latency is several times Epic’s target. Priya says, politely, that Epic won’t sign off on this design.",
+    "You rebuild the storage on Azure NetApp Files, and the cutover slips two weeks."
+   ],
+   "choices": [
+    {
+     "text": "Next: test and training copies.",
+     "to": "np-q"
+    }
+   ]
+  },
+  {
+   "id": "np-q",
+   "station": "nonprod",
+   "title": "Copies of everything",
+   "text": [
+    "Epic doesn’t run as one environment. Narrowgate has production, plus copies for testing builds, training new staff, playground practice and upgrade rehearsals, and several of them are refreshed from production. That means real patient data.",
+    "The training team wants their environment refreshed every two weeks."
+   ],
+   "choices": [
+    {
+     "text": "Restore from last week’s backup into the test subscription when someone asks.",
+     "to": "net-q",
+     "outcome": "np-q-o"
+    },
+    {
+     "text": "Use storage snapshots and clones, such as Azure NetApp Files snapshots, to refresh non-production copies quickly, and keep every copy that holds real patient data under the same HIPAA controls, access rules and logging as production.",
+     "to": "net-q",
+     "outcome": "np-q-g"
+    },
+    {
+     "text": "Export a copy to a storage account so the training vendor can load it.",
+     "to": "np-q-x",
+     "outcome": "np-q-b"
+    }
+   ]
+  },
+  {
+   "id": "np-q-x",
+   "station": "nonprod",
+   "title": "The audit finding",
+   "text": [
+    "The privacy officer finds a storage account holding a full copy of patient data, shared by link with a training vendor.",
+    "It becomes a risk assessment, a breach review, and a very long week. The training environment moves to snapshot clones inside the production controls."
+   ],
+   "choices": [
+    {
+     "text": "Next: the network.",
+     "to": "net-q"
+    }
+   ]
+  },
+  {
+   "id": "net-q",
+   "station": "network",
+   "title": "The road to the cloud",
+   "text": [
+    "Once Epic lives in Azure, every hospital’s connection to Azure is life-critical. If it drops, every Hyperspace session at that hospital drops with it.",
+    "The network team asks what you want."
+   ],
+   "choices": [
+    {
+     "text": "Two ExpressRoute circuits through different peering locations and providers, with diverse paths into the hospitals and a VPN as a last resort, tested by actually failing a circuit.",
+     "to": "hip-q",
+     "outcome": "net-q-g"
+    },
+    {
+     "text": "One ExpressRoute circuit. It already has two connections built in.",
+     "to": "hip-q",
+     "outcome": "net-q-o"
+    },
+    {
+     "text": "Site-to-site VPN over the internet; it’s cheaper and good enough.",
+     "to": "net-q-x",
+     "outcome": "net-q-b"
+    }
+   ]
+  },
+  {
+   "id": "net-q-x",
+   "station": "network",
+   "title": "Jitter",
+   "text": [
+    "Hyperspace works most of the time. A few times a day, screens freeze for ten seconds at the children’s hospital whenever internet traffic spikes. The help desk tickets read “Epic slow again.”",
+    "ExpressRoute goes in, and the VPN becomes the backup."
+   ],
+   "choices": [
+    {
+     "text": "Next: HIPAA.",
+     "to": "hip-q"
+    }
+   ]
+  },
+  {
+   "id": "hip-q",
+   "station": "hipaa",
+   "title": "The compliance question",
+   "text": [
+    "The privacy officer, Gloria, sends one line: “Before any patient data goes to Azure, show me how we meet HIPAA.”",
+    "Ravi starts to reply, “Azure is HIPAA certified.” You stop him."
+   ],
+   "choices": [
+    {
+     "text": "Confirm the Microsoft business associate agreement covers us and the specific services we use, keep PHI in in-scope services, apply Azure Policy’s HIPAA HITRUST initiative and Defender for Cloud, encrypt everything, use private endpoints, and send logs to the SIEM. Then show Gloria the shared responsibility split.",
+     "to": "acc-q",
+     "outcome": "hip-q-g"
+    },
+    {
+     "text": "Tell her Azure is HIPAA certified, and encrypt the disks.",
+     "to": "acc-q",
+     "outcome": "hip-q-o"
+    },
+    {
+     "text": "Start migrating now and do the compliance paperwork after go-live.",
+     "to": "hip-q-x",
+     "outcome": "hip-q-b"
+    }
+   ]
+  },
+  {
+   "id": "hip-q-x",
+   "station": "hipaa",
+   "title": "Gloria’s reply",
+   "text": [
+    "Gloria’s reply is two words: “Stop. Now.” The migration pauses for three weeks while the agreement, service list and controls are reviewed.",
+    "She is right, and you tell her so."
+   ],
+   "choices": [
+    {
+     "text": "Next: who holds the keys.",
+     "to": "acc-q"
+    }
+   ]
+  },
+  {
+   "id": "acc-q",
+   "station": "access",
+   "title": "Who holds the keys",
+   "text": [
+    "Today, eleven Epic technical staff log into the database servers with one shared administrator account whose password is on a sticky note in the data center. Some contractors also have it.",
+    "In Azure, you get to decide how that works from day one."
+   ],
+   "choices": [
+    {
+     "text": "Keep the shared account for now so nothing breaks during cutover; rotate the password monthly.",
+     "to": "acc-q-x",
+     "outcome": "acc-q-b"
+    },
+    {
+     "text": "Named admin accounts, just-in-time access with Privileged Identity Management, sign-in through Azure Bastion instead of public RDP or SSH, multifactor authentication, and logged sessions. Keep two break-glass accounts outside it, monitored.",
+     "to": "rw-q",
+     "outcome": "acc-q-g"
+    },
+    {
+     "text": "Named accounts for employees, shared one for contractors.",
+     "to": "rw-q",
+     "outcome": "acc-q-o"
+    }
+   ]
+  },
+  {
+   "id": "acc-q-x",
+   "station": "access",
+   "title": "The departed contractor",
+   "text": [
+    "Three months after go-live, a contractor who left in the spring still has the password. Nobody can say whether he used it, because every login looks the same.",
+    "You move everyone to named accounts and PIM that month."
+   ],
+   "choices": [
+    {
+     "text": "Next: ransomware.",
+     "to": "rw-q"
+    }
+   ]
+  },
+  {
+   "id": "rw-q",
+   "station": "ransom",
+   "title": "The other kind of downtime",
+   "text": [
+    "Lena forwards a news story: another health system was hit by ransomware, and its hospitals ran on paper for three weeks. “If that happens to us in Azure,” she asks, “what’s still standing?”"
+   ],
+   "choices": [
+    {
+     "text": "Immutable, isolated backups (an Azure Backup vault with immutability and soft delete, plus storage snapshots that admins can’t delete), Epic infrastructure segmented from the rest of the network, separate admin identities, and a tested plan to restore into a clean environment.",
+     "to": "bca-q",
+     "outcome": "rw-q-g"
+    },
+    {
+     "text": "The disaster recovery mirror in the other region.",
+     "to": "rw-q-x",
+     "outcome": "rw-q-b"
+    },
+    {
+     "text": "Daily backups in a separate subscription.",
+     "to": "bca-q",
+     "outcome": "rw-q-o"
+    }
+   ]
+  },
+  {
+   "id": "rw-q-x",
+   "station": "ransom",
+   "title": "Replicated",
+   "text": [
+    "In the tabletop exercise, the red team encrypts the production file shares. Thirty seconds later, the DR copies are encrypted too. The exercise ends early.",
+    "You add immutable backups and a clean-room restore plan to the design."
+   ],
+   "choices": [
+    {
+     "text": "On to running it.",
+     "to": "bca-q"
+    }
+   ]
+  },
+  {
+   "id": "bca-q",
+   "station": "downtime",
+   "title": "When Epic is down",
+   "text": [
+    "Act three: running it. Dee walks you through Narrowgate’s downtime toolkit. BCA, Epic’s Business Continuity Access, puts reports on dedicated PCs in every unit: medication schedules, recent results, patient lists, refreshed on a schedule and stored locally, with a local printer. During planned downtime, clinicians can also read charts in a read-only copy.",
+    "Ravi asks a fair question: “Once we’re in Azure with redundant everything, do we still need dedicated PCs on every floor?”"
+   ],
+   "choices": [
+    {
+     "text": "No. Cloud redundancy makes downtime rare enough to drop BCA PCs.",
+     "to": "bca-q-x",
+     "outcome": "bca-q-b"
+    },
+    {
+     "text": "Keep BCA web access, which works from any device, and retire the PCs.",
+     "to": "out-q",
+     "outcome": "bca-q-o"
+    },
+    {
+     "text": "Yes. Keep BCA PCs in every unit on emergency power with local printers, and add monitoring that alerts when a BCA PC’s reports go stale. Make sure the report jobs still reach them after the move.",
+     "to": "out-q",
+     "outcome": "bca-q-g"
+    }
+   ]
+  },
+  {
+   "id": "bca-q-x",
+   "station": "downtime",
+   "title": "The cut",
+   "text": [
+    "A backhoe cuts the fiber to one community hospital. Epic is fine in Azure; the hospital simply can’t reach it. The BCA PCs were retired last quarter.",
+    "Nurses rebuild medication schedules from memory and the pharmacy fax for four hours. The PCs come back."
+   ],
+   "choices": [
+    {
+     "text": "Next: a real outage.",
+     "to": "out-q"
+    }
+   ]
+  },
+  {
+   "id": "out-q",
+   "station": "outage",
+   "title": "Two in the morning",
+   "text": [
+    "Your phone rings at 2:07 a.m. Citrix sign-ins are failing across three hospitals. The ODB is healthy; something in the client tier isn’t.",
+    "The on-call engineer thinks he can fix it in twenty minutes."
+   ],
+   "choices": [
+    {
+     "text": "Let him fix it quietly. If it’s twenty minutes, no need to wake anyone.",
+     "to": "out-q-x",
+     "outcome": "out-q-b"
+    },
+    {
+     "text": "Follow the downtime plan: tell the command center and nursing supervisors so units switch to downtime procedures, open a bridge, open a case with Epic if needed, send updates every thirty minutes, and run a blameless review afterwards.",
+     "to": "up-q",
+     "outcome": "out-q-g"
+    },
+    {
+     "text": "Open a Microsoft support case first and wait for their read before telling clinical staff.",
+     "to": "up-q",
+     "outcome": "out-q-o"
+    }
+   ]
+  },
+  {
+   "id": "out-q-x",
+   "station": "outage",
+   "title": "Forty minutes of silence",
+   "text": [
+    "Twenty minutes becomes ninety. In the emergency department, nobody knows whether to wait or go to paper, so they wait. A pharmacist catches a dose that was about to be given twice.",
+    "The review is not blameless about the communication. You rewrite the escalation rule: declare at ten minutes."
+   ],
+   "choices": [
+    {
+     "text": "Next: upgrades.",
+     "to": "up-q"
+    }
+   ]
+  },
+  {
+   "id": "up-q",
+   "station": "upgrade",
+   "title": "The quarterly upgrade",
+   "text": [
+    "Epic ships a new version every quarter, and Narrowgate upgrades on a regular rhythm. The next one is six weeks out, the first since the move to Azure.",
+    "Priya sends the technical checklist. Ravi wants to know whether to bundle the Windows patches and an IRIS update into the same weekend, “to save a downtime.”"
+   ],
+   "choices": [
+    {
+     "text": "Yes, bundle it all into one window. Fewer downtimes is better for clinicians.",
+     "to": "up-q-x",
+     "outcome": "up-q-b"
+    },
+    {
+     "text": "Work back from Epic’s schedule: refresh the test environment from production, run the regression scripts with the clinical analysts, schedule the downtime overnight with Dee so clinicians use the read-only copy and BCA, have a rollback plan, and keep platform patches in a separate change.",
+     "to": "dr-q",
+     "outcome": "up-q-g"
+    },
+    {
+     "text": "Let the Epic application team run it. Infrastructure just keeps the servers up.",
+     "to": "dr-q",
+     "outcome": "up-q-o"
+    }
+   ]
+  },
+  {
+   "id": "up-q-x",
+   "station": "upgrade",
+   "title": "Which one was it?",
+   "text": [
+    "The upgrade weekend ends with intermittent print failures across two hospitals. Was it the Epic version, the Windows patch, or the IRIS update? It takes four days to find out it was the patch.",
+    "From now on, one change per window."
+   ],
+   "choices": [
+    {
+     "text": "Next: proving DR.",
+     "to": "dr-q"
+    }
+   ]
+  },
+  {
+   "id": "dr-q",
+   "station": "drtest",
+   "title": "Proving the second region",
+   "text": [
+    "The disaster recovery mirror has been running in the second Azure region for six months. Nobody has ever failed over to it. Lena’s auditors want proof it works."
+   ],
+   "choices": [
+    {
+     "text": "Fail over the database to the DR region in a test window and confirm the mirror comes up.",
+     "to": "ts-q",
+     "outcome": "dr-q-o"
+    },
+    {
+     "text": "Schedule a full DR test with Epic TS and the clinical teams: fail over the ODB, client tier, Interconnect, interfaces and printing, measure recovery time against the target, run downtime procedures during it, and fix what breaks before the next test.",
+     "to": "ts-q",
+     "outcome": "dr-q-g"
+    },
+    {
+     "text": "Skip it. The mirror is healthy, and Azure handles regional failover.",
+     "to": "dr-q-x",
+     "outcome": "dr-q-b"
+    }
+   ]
+  },
+  {
+   "id": "dr-q-x",
+   "station": "drtest",
+   "title": "The real thing",
+   "text": [
+    "A regional Azure incident takes production down for eight hours. The DR mirror comes up in forty minutes, but Citrix in the DR region was never built, and the interfaces point at the old addresses.",
+    "Clinicians work on BCA and paper for most of the day. The full DR test is on the calendar the following month."
+   ],
+   "choices": [
+    {
+     "text": "Next: working with Epic.",
+     "to": "ts-q"
+    }
+   ]
+  },
+  {
+   "id": "ts-q",
+   "station": "ts",
+   "title": "Priya’s call",
+   "text": [
+    "Ravi has found a newer VM generation that is twenty percent cheaper, and he wants to move the Interconnect and Clarity servers this weekend. He’ll tell Epic afterwards, “as a courtesy.”"
+   ],
+   "choices": [
+    {
+     "text": "Run it by Priya first: Epic TS reviews changes to supported configurations, sizing and storage. Bring the data, ask what Epic supports, and get the change on their radar before it’s made.",
+     "to": "mon-q",
+     "outcome": "ts-q-g"
+    },
+    {
+     "text": "Go ahead. It’s our Azure subscription.",
+     "to": "ts-q-x",
+     "outcome": "ts-q-b"
+    },
+    {
+     "text": "Make the change and send Priya an email afterwards.",
+     "to": "mon-q",
+     "outcome": "ts-q-o"
+    }
+   ]
+  },
+  {
+   "id": "ts-q-x",
+   "station": "ts",
+   "title": "Unsupported",
+   "text": [
+    "Two weeks later, Clarity’s nightly extract runs four hours long. Epic support asks for the configuration, and the new VM size isn’t one they’ve reviewed. The first hour of the call is about that, not the problem.",
+    "You roll back, then bring the proposal to Priya properly."
+   ],
+   "choices": [
+    {
+     "text": "Next: monitoring.",
+     "to": "mon-q"
+    }
+   ]
+  },
+  {
+   "id": "mon-q",
+   "station": "monitor",
+   "title": "Who notices first",
+   "text": [
+    "Right now, the way Narrowgate finds out Epic is slow is that a nurse calls the help desk.",
+    "You get to pick what monitoring looks like in Azure."
+   ],
+   "choices": [
+    {
+     "text": "Azure Monitor alerts on CPU and disk space for every VM.",
+     "to": "cost-q",
+     "outcome": "mon-q-o"
+    },
+    {
+     "text": "Combine Epic’s own monitoring, such as System Pulse, with Azure Monitor for the platform: storage latency against Epic’s targets, mirror health, Citrix logon times, interface queues, ExpressRoute. Route alerts to one on-call rotation with runbooks.",
+     "to": "cost-q",
+     "outcome": "mon-q-g"
+    },
+    {
+     "text": "Keep the help desk as the alarm. Clinicians will tell us.",
+     "to": "mon-q-x",
+     "outcome": "mon-q-b"
+    }
+   ]
+  },
+  {
+   "id": "mon-q-x",
+   "station": "monitor",
+   "title": "The phone tree",
+   "text": [
+    "ODB storage latency climbs slowly for three days. Nobody is watching it. On day four, the emergency department calls, then the clinics, then everyone.",
+    "You build the dashboards and alerts that week."
+   ],
+   "choices": [
+    {
+     "text": "Next: the bill.",
+     "to": "cost-q"
+    }
+   ]
+  },
+  {
+   "id": "cost-q",
+   "station": "cost",
+   "title": "The first bill",
+   "text": [
+    "The first full month’s Azure bill arrives. The CFO wants it down fifteen percent, and asks whether you can turn some of it off at night."
+   ],
+   "choices": [
+    {
+     "text": "Shut down the DR and failover mirrors at night; they’re idle anyway.",
+     "to": "cost-q-x",
+     "outcome": "cost-q-b"
+    },
+    {
+     "text": "Buy reservations or savings plans for the always-on Epic tier once sizing is stable, scale Citrix hosts down overnight with demand, right-size and schedule non-production, and tag everything so each cost has an owner.",
+     "to": "team-q",
+     "outcome": "cost-q-g"
+    },
+    {
+     "text": "Leave it at pay-as-you-go; Epic is too critical to optimize.",
+     "to": "team-q",
+     "outcome": "cost-q-o"
+    }
+   ]
+  },
+  {
+   "id": "cost-q-x",
+   "station": "cost",
+   "title": "Three in the morning, again",
+   "text": [
+    "The failover mirror is powered off at 1 a.m. to save money. At 3 a.m. the primary VM is restarted for host maintenance. There’s nothing to fail over to.",
+    "Twenty-five minutes of downtime saves about forty dollars. The mirrors stay on."
+   ],
+   "choices": [
+    {
+     "text": "Next: your team.",
+     "to": "team-q"
+    }
+   ]
+  },
+  {
+   "id": "team-q",
+   "station": "team",
+   "title": "Two teams, one system",
+   "text": [
+    "Your cloud engineers know Azure. Marcus’s Epic technical team knows Epic. They sit on different floors and blame each other in every incident review.",
+    "Lena asks how you’ll run it."
+   ],
+   "choices": [
+    {
+     "text": "Keep the teams separate with a clear handoff: cloud owns Azure, Epic tech owns Epic.",
+     "to": "board-q",
+     "outcome": "team-q-o"
+    },
+    {
+     "text": "Replace the Epic technical team with cloud generalists now that it’s all in Azure.",
+     "to": "team-q-x",
+     "outcome": "team-q-b"
+    },
+    {
+     "text": "One platform for Epic: pair cloud engineers with Epic technical staff, write shared runbooks, put Epic infrastructure in infrastructure-as-code with baselines Epic TS has reviewed, and share one on-call rotation. Fund Epic training for the cloud engineers.",
+     "to": "board-q",
+     "outcome": "team-q-g"
+    }
+   ]
+  },
+  {
+   "id": "team-q-x",
+   "station": "team",
+   "title": "Who knows IRIS?",
+   "text": [
+    "Two Epic technical staff leave within a month. Then the IRIS mirror throws a warning nobody on the cloud team recognizes.",
+    "You call Marcus, who still answers. You start the pairing program the next day."
+   ],
+   "choices": [
+    {
+     "text": "One last meeting.",
+     "to": "board-q"
+    }
+   ]
+  },
+  {
+   "id": "board-q",
+   "station": "board",
+   "title": "Five minutes with the board",
+   "text": [
+    "A year in, Lena gives you five minutes at the board meeting. The board members are physicians, a banker and a retired school principal. One asks, “Was moving the medical record to the cloud safe?”"
+   ],
+   "choices": [
+    {
+     "text": "Walk through the architecture: M-series VMs, Azure NetApp Files, IRIS mirroring and ExpressRoute.",
+     "to": "close",
+     "outcome": "board-q-o"
+    },
+    {
+     "text": "Answer in patient terms: how quickly clinicians get to the chart, how many minutes of unplanned downtime there were, the DR test that proved we could recover, what we did about ransomware, and what we’d still improve, with one slide of numbers.",
+     "to": "close",
+     "outcome": "board-q-g"
+    },
+    {
+     "text": "Tell them it was completely safe, and there’s nothing to worry about.",
+     "to": "board-q-x",
+     "outcome": "board-q-b"
+    }
+   ]
+  },
+  {
+   "id": "board-q-x",
+   "station": "board",
+   "title": "The follow-up",
+   "text": [
+    "Three months later, a fiber cut takes one hospital offline for an hour, and the same board member asks what “completely safe” meant.",
+    "Honest numbers and open risks would have aged better."
+   ],
+   "choices": [
+    {
+     "text": "Finish the year.",
+     "to": "close"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "title": "One year on",
+   "text": [
+    "Epic has been running in Azure for a year. The old data center lease is ended, the two new hospitals are live on Epic, and the DR test is on the calendar again.",
+    "Marcus stops by your desk. “You know more about Chronicles than most people who’ve never logged into it,” he says. From Marcus, that’s a medal."
+   ],
+   "final": true
+  },
+  {
+   "id": "end-a",
+   "title": "Trusted with the chart",
+   "text": [
+    "Lena asks you to lead the next big program: bringing the physician group’s new clinics onto Epic. Priya tells Epic’s team that Narrowgate is one of the smoother cloud moves she has seen.",
+    "You thought like an infrastructure leader in a hospital: protect the live database, prove the recovery, plan for downtime, and bring Epic in early."
+   ],
+   "ending": {
+    "min": 57
+   }
+  },
+  {
+   "id": "end-b",
+   "title": "Solid, with scars",
+   "text": [
+    "Epic is in Azure and working, but a few of your calls cost a weekend or a hard meeting. Nobody was hurt, and the lessons are in the runbooks.",
+    "Read the debrief for every choice that scored one point or less, then play again. A second pass is the fastest way to make these instincts automatic."
+   ],
+   "ending": {
+    "min": 34
+   }
+  },
+  {
+   "id": "end-c",
+   "title": "A hard first year",
+   "text": [
+    "Epic made it to Azure, but the year had too many surprises: slow screens, a long outage, an audit finding. Lena is supportive, but the next big program goes to someone else.",
+    "Go through the debrief. Most of the misses come down to a few habits: treat the ODB as special, prove things before go-live, plan for downtime, and talk to Epic first."
+   ],
+   "ending": {
+    "min": 11
+   }
+  },
+  {
+   "id": "end-d",
+   "title": "Back to paper",
+   "text": [
+    "By the end of the year, the clinicians have worked on paper more often than anyone can remember, and the board has asked for an outside review of the move.",
+    "Start over and take it slowly. Every choice in this book has a reason in the debrief, and each one is a question an interviewer could ask you."
+   ],
+   "ending": {
+    "min": -999
+   }
+  }
+ ]
+}
