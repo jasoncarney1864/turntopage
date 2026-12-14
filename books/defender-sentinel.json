@@ -1,0 +1,1539 @@
+{
+ "id": "defender-sentinel",
+ "exam": "Defender + Sentinel",
+ "vendor": "Microsoft",
+ "title": "The Night Watch",
+ "tagline": "A branching field guide to Microsoft Defender and Sentinel. Wire up the signals, hunt with KQL, and contain an attack at 2 AM.",
+ "blurb": "You’re the new SRE who owns security monitoring for a port logistics platform on AKS. Learn Defender for Cloud, Defender for Containers and Endpoint, Defender XDR, Sentinel in the Defender portal, KQL, analytics rules, automation and incident response by making the calls yourself.",
+ "mapLabel": "Route map of your security operations decisions",
+ "icon": "radar",
+ "factCheck": "An original story; Harbor Nine Logistics and everyone in it are invented. Product names and features checked in December 2026 against Microsoft Learn (Defender for Cloud, Defender for Containers, Defender XDR attack disruption, Microsoft Sentinel) and Microsoft’s Sentinel blog posts on the Defender portal transition (Azure portal experience ends 31 March 2027), the Sentinel data lake, and detection and automation in the unified portal. Microsoft renames and changes these products often; confirm details against current documentation. Useful alongside SC-200 study, but not built from it.",
+ "printSeed": 20261214,
+ "theme": {
+  "line": [
+   "#b35c00",
+   "#f5a34a"
+  ],
+  "band": [
+   "#8a4500",
+   "#2e1800"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "plans",
+   "label": "Plans",
+   "short": "Plans",
+   "act": "Wire it up"
+  },
+  {
+   "id": "containers",
+   "label": "Containers",
+   "short": "Containers",
+   "act": "Wire it up"
+  },
+  {
+   "id": "servers",
+   "label": "Servers",
+   "short": "Servers",
+   "act": "Wire it up"
+  },
+  {
+   "id": "portal",
+   "label": "Portal",
+   "short": "Portal",
+   "act": "Wire it up"
+  },
+  {
+   "id": "connectors",
+   "label": "Connectors",
+   "short": "Data",
+   "act": "Wire it up"
+  },
+  {
+   "id": "tiers",
+   "label": "Data lake",
+   "short": "Lake",
+   "act": "Wire it up"
+  },
+  {
+   "id": "access",
+   "label": "Access",
+   "short": "Access",
+   "act": "Wire it up"
+  },
+  {
+   "id": "kql",
+   "label": "KQL",
+   "short": "KQL",
+   "act": "Find it"
+  },
+  {
+   "id": "rule",
+   "label": "Rules",
+   "short": "Rules",
+   "act": "Find it"
+  },
+  {
+   "id": "custom",
+   "label": "Detections",
+   "short": "Detections",
+   "act": "Find it"
+  },
+  {
+   "id": "tuning",
+   "label": "Tuning",
+   "short": "Tuning",
+   "act": "Find it"
+  },
+  {
+   "id": "ueba",
+   "label": "UEBA",
+   "short": "UEBA",
+   "act": "Find it"
+  },
+  {
+   "id": "triage",
+   "label": "Triage",
+   "short": "Triage",
+   "act": "Stop it"
+  },
+  {
+   "id": "disruption",
+   "label": "Disruption",
+   "short": "Disruption",
+   "act": "Stop it"
+  },
+  {
+   "id": "isolate",
+   "label": "Endpoint",
+   "short": "Isolate",
+   "act": "Stop it"
+  },
+  {
+   "id": "pod",
+   "label": "Pods",
+   "short": "Pods",
+   "act": "Stop it"
+  },
+  {
+   "id": "playbook",
+   "label": "Automation",
+   "short": "Playbooks",
+   "act": "Stop it"
+  },
+  {
+   "id": "lessons",
+   "label": "Lessons",
+   "short": "Lessons",
+   "act": "Stop it"
+  }
+ ],
+ "outcomes": {
+  "plans-b": {
+   "station": "plans",
+   "grade": "bad",
+   "concept": "Coverage without a plan",
+   "why": "Turning every plan on everywhere protects sandboxes nobody cares about and produces a surprise bill. Enable plans deliberately, per subscription and workload, and use the cost estimate before you commit."
+  },
+  "plans-g": {
+   "station": "plans",
+   "grade": "good",
+   "concept": "Pick Defender plans per workload",
+   "why": "Defender for Cloud is priced per plan and per resource. Matching plans to what runs in each subscription (Defender CSPM for posture and attack paths, Defender for Containers for AKS, Defender for Servers for VMs, plus resource plans such as Key Vault, SQL and Storage) gives real threat detection where it matters, and Azure Policy keeps new subscriptions consistent."
+  },
+  "plans-o": {
+   "station": "plans",
+   "grade": "okay",
+   "concept": "Foundational CSPM is posture only",
+   "why": "The free tier gives recommendations and Secure Score, but no threat detection, no runtime alerts and no attack path analysis. It’s a fine start, not a security monitoring capability."
+  },
+  "path-o": {
+   "station": "plans",
+   "grade": "okay",
+   "concept": "Patching is one link",
+   "why": "Rebuilding the image fixes the vulnerability, but the next CVE reopens the same path because the exposure and the broad Key Vault access are still there. Least privilege and exposure are the durable fixes."
+  },
+  "path-b": {
+   "station": "plans",
+   "grade": "bad",
+   "concept": "Exemptions hide risk",
+   "why": "An exemption removes a recommendation from Secure Score but leaves the risk in place. Exempt only with a real compensating control and an expiry date, never to make a number look better."
+  },
+  "path-g": {
+   "station": "plans",
+   "grade": "good",
+   "concept": "Break attack paths at the choke point",
+   "why": "An attack path chains exposure, a vulnerability and a permission. You only need to break one link to stop the chain, so remove the cheapest one first (exposure or excessive permission), then fix the rest. Defender CSPM re-evaluates the path so you can prove it’s closed."
+  },
+  "cont-g": {
+   "station": "containers",
+   "grade": "good",
+   "concept": "Defender sensor for runtime",
+   "why": "Defender for Containers combines agentless pieces (discovery, vulnerability assessment of images and running containers) with the Defender sensor, an eBPF-based DaemonSet on each node that detects runtime threats such as unexpected shells, binary drift, crypto mining and suspicious network calls. The Azure Policy add-on adds Kubernetes admission control."
+  },
+  "cont-b": {
+   "station": "containers",
+   "grade": "bad",
+   "concept": "It’s not a log reader",
+   "why": "Defender for Containers doesn’t detect threats by reading your application logs from Log Analytics. Runtime detection comes from the Defender sensor on each node; control plane detection comes from Kubernetes audit data that Defender collects itself."
+  },
+  "cont-o": {
+   "station": "containers",
+   "grade": "okay",
+   "concept": "No sensor, no runtime",
+   "why": "Without the sensor you keep posture and vulnerability findings but lose node and pod runtime detection, which is the part that catches an attacker who is already inside a container."
+  },
+  "srv-b": {
+   "station": "servers",
+   "grade": "bad",
+   "concept": "Log shipping isn’t EDR",
+   "why": "The Azure Monitor Agent collects logs; it doesn’t detect, block or contain anything on the machine. Endpoint detection and response comes from Defender for Endpoint, which Defender for Servers onboards."
+  },
+  "srv-o": {
+   "station": "servers",
+   "grade": "okay",
+   "concept": "Plan 1 is a valid choice",
+   "why": "Plan 1 does include Defender for Endpoint, so you get EDR. You give up Plan 2 extras such as just-in-time VM access, agentless scanning and file integrity monitoring, which matter on admin jump boxes."
+  },
+  "srv-g": {
+   "station": "servers",
+   "grade": "good",
+   "concept": "Defender for Servers onboards MDE",
+   "why": "Both Defender for Servers plans integrate Microsoft Defender for Endpoint, which provides EDR, response actions and advanced hunting data. Plan 2 adds features such as agentless scanning, just-in-time access and file integrity monitoring. Always verify onboarding in the device inventory rather than assuming it."
+  },
+  "portal-g": {
+   "station": "portal",
+   "grade": "good",
+   "concept": "Sentinel lives in the Defender portal",
+   "why": "Microsoft is moving Sentinel management into the Microsoft Defender portal as part of its unified security operations platform; the Azure portal experience is scheduled to end on 31 March 2027. Onboarding the workspace gives one incident queue, unified advanced hunting across XDR and Sentinel data, and the Defender correlation engine."
+  },
+  "portal-o": {
+   "station": "portal",
+   "grade": "okay",
+   "concept": "A deadline is not a plan",
+   "why": "Waiting works until it doesn’t: every workbook, rule and habit built in the old console has to be relearned later, under a deadline. Pilot the Defender portal early, with a period of running both."
+  },
+  "portal-b": {
+   "station": "portal",
+   "grade": "bad",
+   "concept": "Two consoles, split incidents",
+   "why": "Keeping Sentinel and Defender XDR apart means analysts correlate by hand and the Azure portal experience goes away in 2027 anyway. The unified portal correlates Sentinel and XDR alerts into the same incidents."
+  },
+  "conn-o": {
+   "station": "connectors",
+   "grade": "okay",
+   "concept": "Cluster audit is a gap",
+   "why": "Defender for Containers raises alerts, but you’ll want the AKS audit log yourself to answer questions such as who ran kubectl exec into a production pod. Without it, hunting and investigations on the clusters stop at the alert."
+  },
+  "conn-g": {
+   "station": "connectors",
+   "grade": "good",
+   "concept": "Connect what you will detect on",
+   "why": "Start with sources that feed detections: Defender XDR (incidents, alerts and raw hunting tables), Entra ID sign-in and audit logs, Azure Activity, and AKS audit logs. The kube-audit-admin category drops get and list requests, which cuts volume sharply while keeping the changes attackers make."
+  },
+  "conn-b": {
+   "station": "connectors",
+   "grade": "bad",
+   "concept": "Ingest everything, pay for everything",
+   "why": "Full kube-audit and container stdout are very high volume and mostly reads and noise. Pouring them into the analytics tier burns budget that would be better spent on retention for the sources you actually detect on."
+  },
+  "tier-b": {
+   "station": "tiers",
+   "grade": "bad",
+   "concept": "Premium storage for bulk logs",
+   "why": "Two years of 200 GB a day in the analytics tier is one of the most expensive ways to keep firewall logs. Analytics retention beyond 90 days costs extra; the data lake exists for this volume."
+  },
+  "tier-g": {
+   "station": "tiers",
+   "grade": "good",
+   "concept": "Analytics tier versus data lake tier",
+   "why": "The analytics tier is for high-value data used in real-time detections and investigations. The Sentinel data lake tier stores high-volume, lower-fidelity logs such as firewall and flow data cheaply for long periods; you query it with KQL and use KQL jobs to promote summaries into the analytics tier. Analytics-tier data is mirrored into the lake."
+  },
+  "tier-o": {
+   "station": "tiers",
+   "grade": "okay",
+   "concept": "No logs, no history",
+   "why": "Logs you didn’t collect can’t be searched after the fact. Network evidence is often what scopes an incident, which is exactly what the low-cost lake tier is for."
+  },
+  "rbac-o": {
+   "station": "access",
+   "grade": "okay",
+   "concept": "Contributor for everyone is too much",
+   "why": "Sentinel Contributor lets anyone edit or delete analytics rules and automation. An analyst on a bad night can disable a rule by accident; an attacker with that account can do it on purpose."
+  },
+  "rbac-b": {
+   "station": "access",
+   "grade": "bad",
+   "concept": "Owner is the opposite of least privilege",
+   "why": "Owner on the subscription lets an outside party change anything, including deleting the workspace or granting themselves more access. Responders need to work incidents, not own the platform."
+  },
+  "rbac-g": {
+   "station": "access",
+   "grade": "good",
+   "concept": "Sentinel roles and least privilege",
+   "why": "Sentinel has built-in roles for different jobs: Reader, Responder (manage incidents), Contributor (create and edit content), Playbook Operator and Automation Contributor. The Defender portal adds unified RBAC for XDR data. Assign through groups, use PIM for elevated access, and scope reads to the data people need."
+  },
+  "kql1-g": {
+   "station": "kql",
+   "grade": "good",
+   "concept": "Filter early, summarize by the attacker",
+   "why": "Good KQL narrows by time first, filters to the rows you need, then summarizes. Password spraying is many users from one source, so the useful shape is a distinct count of users per IP address. ResultType 0 means a successful sign-in in SigninLogs."
+  },
+  "kql1-o": {
+   "station": "kql",
+   "grade": "okay",
+   "concept": "Right table, wrong shape",
+   "why": "Counting failures per user finds brute force against one account, not spraying across many. With no time filter it also scans the whole retention period, which is slow and noisy."
+  },
+  "kql1-b": {
+   "station": "kql",
+   "grade": "bad",
+   "concept": "search is a last resort",
+   "why": "The search operator scans every column of every table for a string. It’s slow, it returns whatever happens to contain the word, and take 1000 gives you an arbitrary sample instead of an answer."
+  },
+  "kql2-o": {
+   "station": "kql",
+   "grade": "okay",
+   "concept": "Ask, but verify",
+   "why": "Asking is fine and often quickest, but an investigation can’t rest on people’s memories. The audit log is the record, and it will also show you exec sessions nobody mentions."
+  },
+  "kql2-g": {
+   "station": "kql",
+   "grade": "good",
+   "concept": "Kubernetes audit answers who did what",
+   "why": "kubectl exec is recorded in the Kubernetes audit log as a create request on the pods exec subresource, with the user and source IP. AKS sends it through the kube-audit or kube-audit-admin diagnostic categories. Joining that identity to Entra sign-in logs turns “someone” into a person and a device."
+  },
+  "kql2-b": {
+   "station": "kql",
+   "grade": "bad",
+   "concept": "The app doesn’t see exec",
+   "why": "An interactive shell opened with kubectl exec runs beside the application, not through it, so container stdout won’t show it. That evidence lives in the Kubernetes audit log."
+  },
+  "rule-b": {
+   "station": "rule",
+   "grade": "bad",
+   "concept": "A lookback shorter than the schedule",
+   "why": "Looking back 30 minutes every hour leaves a 30-minute gap that the rule never sees. Attacks in the gap are never detected, and nothing tells you."
+  },
+  "rule-o": {
+   "station": "rule",
+   "grade": "okay",
+   "concept": "Works, but noisy and blind",
+   "why": "A one-hour lookback can miss events that arrive late, and with no grouping each run creates a fresh incident. Without entities, investigators can’t pivot from the IP or the user to everything else."
+  },
+  "rule-g": {
+   "station": "rule",
+   "grade": "good",
+   "concept": "A rule that misses nothing and groups well",
+   "why": "A scheduled rule’s lookback should be at least as long as its frequency, with a little overlap for late-arriving data. Entity mapping makes incidents searchable and links them to UEBA, threat intelligence and other incidents. Alert grouping and MITRE mapping keep the queue readable."
+  },
+  "cust-g": {
+   "station": "custom",
+   "grade": "good",
+   "concept": "Custom detections for Defender data",
+   "why": "In the unified Defender portal, custom detections built on advanced hunting are the recommended way to detect on Defender data: they can run in near real time and trigger response actions. Analytics rules remain the tool for non-Defender sources. After onboarding, Fusion is replaced by the Defender XDR correlation engine."
+  },
+  "cust-o": {
+   "station": "custom",
+   "grade": "okay",
+   "concept": "It works, at a price",
+   "why": "A scheduled analytics rule on ingested Defender tables is valid, but it adds ingestion cost, runs on a schedule, and can’t take endpoint response actions directly."
+  },
+  "cust-b": {
+   "station": "custom",
+   "grade": "bad",
+   "concept": "Fusion is retired after onboarding",
+   "why": "When a Sentinel workspace is onboarded to the Defender portal, Fusion is turned off and the Defender correlation engine groups alerts into multi-stage incidents. Rebuilding Fusion isn’t possible and isn’t needed."
+  },
+  "tune-g": {
+   "station": "tuning",
+   "grade": "good",
+   "concept": "Tune precisely, not broadly",
+   "why": "A watchlist makes the exclusion visible, reusable and easy to update. Excluding by exact IP inside the query removes the known benign source without blinding the rule. Automation rules can close specific incidents with a classification and an expiration, and regular review stops exclusions from becoming permanent blind spots."
+  },
+  "tune-o": {
+   "station": "tuning",
+   "grade": "okay",
+   "concept": "Thresholds hide real attacks too",
+   "why": "A higher threshold cuts the noise but also lets a slower, quieter real scan through. Tune out the known source, not the behavior."
+  },
+  "tune-b": {
+   "station": "tuning",
+   "grade": "bad",
+   "concept": "A disabled rule detects nothing",
+   "why": "Turning off a noisy rule removes the noise and the coverage. The first real internal scan after that goes unseen."
+  },
+  "ueba-b": {
+   "station": "ueba",
+   "grade": "bad",
+   "concept": "Manual baselines go stale",
+   "why": "A spreadsheet baseline is out of date by the time it’s finished and can’t keep up with two thousand people. This is the job UEBA does continuously."
+  },
+  "ueba-g": {
+   "station": "ueba",
+   "grade": "good",
+   "concept": "UEBA builds the baselines",
+   "why": "Sentinel’s User and Entity Behavior Analytics profiles users and devices against their own history and their peers, scoring unusual activity and storing it in tables such as BehaviorAnalytics. Investigators see that context on entity pages and in incidents, which speeds triage."
+  },
+  "ueba-o": {
+   "station": "ueba",
+   "grade": "okay",
+   "concept": "Rules catch only what you imagined",
+   "why": "Handwritten rules work for the few cases you thought of. UEBA finds deviations you didn’t anticipate and adds per-user context to every investigation."
+  },
+  "tri-o": {
+   "station": "triage",
+   "grade": "okay",
+   "concept": "Containment without scope",
+   "why": "A password reset and session revoke are good steps, but done blind they can miss the persistence the attacker left behind, such as the inbox rule or a token on another device, and the attacker comes back."
+  },
+  "tri-b": {
+   "station": "triage",
+   "grade": "bad",
+   "concept": "Similar is not the same",
+   "why": "Closing an incident because an earlier one looked similar is how real attacks get dismissed. Each incident needs its own evidence, and this one has sign-in, mailbox and endpoint activity together."
+  },
+  "tri-g": {
+   "station": "triage",
+   "grade": "good",
+   "concept": "Own it, then scope it",
+   "why": "Taking ownership stops two people working the same incident. The attack story and incident graph show how the alerts connect and which assets are involved, and the Action center shows what automated investigation or attack disruption has already done. Scoping before acting stops you missing the second device or the forwarding rule."
+  },
+  "dis-g": {
+   "station": "disruption",
+   "grade": "good",
+   "concept": "Trust disruption, then release deliberately",
+   "why": "Automatic attack disruption contains users and devices when Defender XDR has high confidence that an attack such as ransomware, business email compromise or adversary-in-the-middle phishing is in progress. Its actions show in the Action center and can be undone, but release only after the attacker’s access and persistence are removed."
+  },
+  "dis-b": {
+   "station": "disruption",
+   "grade": "bad",
+   "concept": "Exclusions create permanent blind spots",
+   "why": "Excluding a finance user from disruption makes the most valuable business email compromise target the one account Defender won’t protect automatically. Exclusions are for genuine service accounts and must be rare and reviewed."
+  },
+  "dis-o": {
+   "station": "disruption",
+   "grade": "okay",
+   "concept": "Release too early, invite them back",
+   "why": "Releasing straight away undoes the protection before you know the attacker is out. A password reset alone doesn’t remove a forwarding rule, a registered MFA method or a stolen refresh token."
+  },
+  "iso-o": {
+   "station": "isolate",
+   "grade": "okay",
+   "concept": "A clean scan isn’t a clean device",
+   "why": "Hands-on-keyboard attackers often use built-in tools and fileless techniques that a scan won’t flag. Leaving the device connected gives them time to move to the next machine."
+  },
+  "iso-g": {
+   "station": "isolate",
+   "grade": "good",
+   "concept": "Contain, collect, then clean",
+   "why": "Device isolation stops the attacker using the machine while Defender for Endpoint stays connected for investigation. An investigation package and live response preserve evidence, indicators block the file and address across the fleet, and advanced hunting finds other affected devices. Reimaging comes last."
+  },
+  "iso-b": {
+   "station": "isolate",
+   "grade": "bad",
+   "concept": "Reimaging destroys the evidence",
+   "why": "Wiping first removes the file, the persistence and the timeline, so you can’t tell what was taken or whether other devices were touched. Collect evidence and hunt first."
+  },
+  "pod-b": {
+   "station": "pod",
+   "grade": "bad",
+   "concept": "Deleting the pod deletes the evidence",
+   "why": "A new pod starts from the image, but the attacker’s way in (the pipeline credentials and whatever they changed) is still there, so the miner comes back. Deleting the pod also throws away its file system and processes."
+  },
+  "pod-g": {
+   "station": "pod",
+   "grade": "good",
+   "concept": "Respond in the cluster without losing evidence",
+   "why": "Binary drift means an executable that wasn’t in the image ran in the container, a strong sign of compromise. Isolate with network policy, take the pod out of service so a clean replica replaces it, keep the compromised one for evidence, close the entry point, and use Defender for Containers drift rules to block, not just alert."
+  },
+  "pod-o": {
+   "station": "pod",
+   "grade": "okay",
+   "concept": "Safe but costly",
+   "why": "Scaling to zero does stop the miner, but it also stops payments in the middle of the night, and you still haven’t found how the attacker got in. Contain the one pod; keep the service running."
+  },
+  "pb-g": {
+   "station": "playbook",
+   "grade": "good",
+   "concept": "Automation rules trigger, playbooks act",
+   "why": "Automation rules are the lightweight trigger and triage layer: assign, tag, change status and run playbooks on incident or alert conditions. Playbooks are Logic Apps that do the work: enrichment, notifications and response actions. Use a managed identity with least privilege and keep a human approval on disruptive actions."
+  },
+  "pb-b": {
+   "station": "playbook",
+   "grade": "bad",
+   "concept": "Stored admin credentials are a target",
+   "why": "A playbook holding a Global Administrator password is a gift to any attacker who reaches the Logic App, and automatic disabling on any alert will lock out the CEO on the first false positive. Use managed identities, least privilege and approvals."
+  },
+  "pb-o": {
+   "station": "playbook",
+   "grade": "okay",
+   "concept": "Notification isn’t automation",
+   "why": "Emailing everyone about everything trains people to ignore the email. Route by severity to the people who act, and automate the enrichment they’d do by hand."
+  },
+  "cls-o": {
+   "station": "lessons",
+   "grade": "okay",
+   "concept": "Future you won’t remember",
+   "why": "“Fixed” tells nobody what happened. Six months later, when the same attacker returns or an auditor asks, the incident record is all you have."
+  },
+  "cls-g": {
+   "station": "lessons",
+   "grade": "good",
+   "concept": "Classification is data",
+   "why": "Classification and determination drive reporting, tuning and the detection engines’ feedback. A clear summary, linked incidents and a timeline make the incident useful to the post-incident review, auditors and the next analyst who meets the same attacker."
+  },
+  "cls-b": {
+   "station": "lessons",
+   "grade": "bad",
+   "concept": "A false classification poisons the data",
+   "why": "Marking a real attack as a false positive corrupts your metrics, misleads anyone tuning rules and feeds wrong signals back to Defender. It also looks very bad in an audit."
+  },
+  "post-b": {
+   "station": "lessons",
+   "grade": "bad",
+   "concept": "Another tool, same gap",
+   "why": "A second email product doesn’t fix the exclusion that let a stolen password become a working sign-in. Fix the control that failed before buying new ones."
+  },
+  "post-g": {
+   "station": "lessons",
+   "grade": "good",
+   "concept": "Fix the control that failed",
+   "why": "Post-incident reviews should fix the control that let the attack succeed (here, the MFA gap) and add a detection so the same weakness can’t come back quietly. A process change for finance (verifying bank detail changes) addresses the business impact."
+  },
+  "post-o": {
+   "station": "lessons",
+   "grade": "okay",
+   "concept": "Training helps, alone it doesn’t",
+   "why": "Awareness training and simulations reduce clicks, but someone always clicks. Phishing-resistant MFA makes a stolen password far less useful."
+  },
+  "rep-g": {
+   "station": "lessons",
+   "grade": "good",
+   "concept": "Measure response, not activity",
+   "why": "Time to acknowledge and resolve (from incident timestamps in the SecurityIncident table), automated containment and coverage show whether security operations work. SOC optimization in the Defender portal recommends data and detection changes and is a source of measurable cost and coverage wins."
+  },
+  "rep-o": {
+   "station": "lessons",
+   "grade": "okay",
+   "concept": "Volume isn’t a result",
+   "why": "Incident counts go up when detection improves and down when a rule breaks. On their own, they don’t say whether you’re getting better or worse."
+  },
+  "rep-b": {
+   "station": "lessons",
+   "grade": "bad",
+   "concept": "Secure Score is posture, not safety",
+   "why": "Secure Score measures how many recommendations are implemented. It’s useful for posture work, but a high score doesn’t mean attacks are being detected or stopped, and boards hear “78 percent secure” as a promise."
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "station": "plans",
+   "title": "Night shift at Harbor Nine",
+   "text": [
+    "Harbor Nine Logistics moves containers through three ports in the Gulf. Its booking, customs and payments platform runs on two Azure Kubernetes Service clusters in UAE North, with a disaster recovery copy in UAE Central.",
+    "You joined last month as a senior site reliability engineer. About a quarter of the job, the posting said, is security monitoring with Microsoft Defender and Microsoft Sentinel. Last week a competitor lost four days to ransomware, and the board has asked one question: would we have seen it coming?",
+    "Noor, the Head of Platform Engineering, is your manager. Farah runs a two-person security team. Kai leads the payments developers, Ravi is on your platform team, and Hana administers identity.",
+    "“You own making Defender and Sentinel actually work,” Noor says. “Start with what we’ve got switched on.”"
+   ],
+   "choices": [
+    {
+     "text": "Open Defender for Cloud.",
+     "to": "plans-q"
+    }
+   ]
+  },
+  {
+   "id": "plans-q",
+   "station": "plans",
+   "title": "What to switch on",
+   "text": [
+    "Noor opens the Defender for Cloud page for the production subscription. Right now only the free tier is on: Foundational CSPM, a Secure Score of 41 percent, and a long list of recommendations nobody has read.",
+    "“Production is two AKS clusters, a few jump-box VMs, Azure SQL, Key Vault and storage,” she says. “I have budget for real protection, not for everything. What do we turn on?”"
+   ],
+   "choices": [
+    {
+     "text": "Every Defender plan on every subscription, including dev and the sandbox. More coverage is always better, and we can sort out the bill later.",
+     "to": "plans-q-x",
+     "outcome": "plans-b"
+    },
+    {
+     "text": "On production: Defender CSPM for attack paths and agentless scanning, Defender for Containers for the clusters, Defender for Servers Plan 2 for the VMs, and the Key Vault, SQL and Storage plans for what we actually run there. Enforce it per subscription with Azure Policy and check the cost estimate first.",
+     "to": "path-q",
+     "outcome": "plans-g"
+    },
+    {
+     "text": "Stay on Foundational CSPM for now and work the recommendation list. It’s free and it already gives us a Secure Score.",
+     "to": "path-q",
+     "outcome": "plans-o"
+    }
+   ]
+  },
+  {
+   "id": "plans-q-x",
+   "station": "plans",
+   "title": "The invoice meeting",
+   "text": [
+    "Three weeks later the finance team flags a Defender line item that is four times the estimate. Most of it is the sandbox subscription, where a developer has forty idle VMs and a storage account full of test uploads being malware-scanned.",
+    "Noor turns the sandbox plans off and asks you to send her a plan-by-plan list for production instead. You write it on the train home."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "path-q"
+    }
+   ]
+  },
+  {
+   "id": "path-q",
+   "station": "plans",
+   "title": "The attack path",
+   "text": [
+    "With Defender CSPM on, a new tab fills up overnight: Attack path analysis. The top path is marked critical.",
+    "An internet-exposed AKS service runs a container image with a remotely exploitable vulnerability. The pod uses a workload identity that has the Key Vault Secrets User role on the production vault. Kai, the payments dev lead, reads it over your shoulder. “That’s the old reporting API. It’s on our list.”"
+   ],
+   "choices": [
+    {
+     "text": "Ask Kai to rebuild the image on a patched base this sprint. Once the vulnerability is gone, the path closes.",
+     "to": "cont-q",
+     "outcome": "path-o"
+    },
+    {
+     "text": "Exempt the recommendation with a note that it’s on the backlog. Secure Score goes up and the path stops shouting at us.",
+     "to": "path-q-x",
+     "outcome": "path-b"
+    },
+    {
+     "text": "Break the path at its cheapest point today: take the service off the public load balancer or put it behind the WAF, and scope the identity down to the one secret it needs. Then patch the image and confirm the path disappears.",
+     "to": "cont-q",
+     "outcome": "path-g"
+    }
+   ]
+  },
+  {
+   "id": "path-q-x",
+   "station": "plans",
+   "title": "The score went up",
+   "text": [
+    "Secure Score climbs four points. Two weeks later a scanner from the internet finds the old reporting API, and Defender raises an alert for a suspicious process inside the pod. The workload identity was used to list secrets in the vault.",
+    "Nothing important leaked, but you spend a Saturday rotating every secret in the production vault. On Monday the exemption is gone and the service is off the public load balancer."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "cont-q"
+    }
+   ]
+  },
+  {
+   "id": "cont-q",
+   "station": "containers",
+   "title": "How it sees inside a pod",
+   "text": [
+    "Ravi, from the platform team, is enabling Defender for Containers on the production clusters. The plan’s settings page lists several components with on and off switches.",
+    "“I want the cheap version,” he says. “Which parts do we actually need for runtime alerts?”"
+   ],
+   "choices": [
+    {
+     "text": "The Defender sensor, deployed to every node as a DaemonSet, which uses eBPF to watch processes, network and files. Add the Azure Policy add-on for Kubernetes for admission checks, and keep agentless discovery and registry vulnerability scanning on. Runtime alerts come from the sensor.",
+     "to": "srv-q",
+     "outcome": "cont-g"
+    },
+    {
+     "text": "None of it. Defender for Containers reads the container logs we already send to Log Analytics and finds threats there.",
+     "to": "cont-q-x",
+     "outcome": "cont-b"
+    },
+    {
+     "text": "Turn the plan on but leave sensor auto-provisioning off for now. We’ll still get the posture findings and image scanning, and add the sensor next quarter.",
+     "to": "srv-q",
+     "outcome": "cont-o"
+    }
+   ]
+  },
+  {
+   "id": "cont-q-x",
+   "station": "containers",
+   "title": "Blind inside the pods",
+   "text": [
+    "A month later, a red-team exercise drops a crypto miner into a test pod. Nothing fires. The only clue is a CPU graph that Ravi notices by luck.",
+    "You turn on the Defender sensor that afternoon. When the red team runs it again, the alert lands within minutes, naming the pod, the node and the process."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "srv-q"
+    }
+   ]
+  },
+  {
+   "id": "srv-q",
+   "station": "servers",
+   "title": "The jump boxes",
+   "text": [
+    "Four Windows jump boxes and two Linux build agents sit outside the clusters. Noor wants to know they’d catch hands-on-keyboard attackers, not just malware with a famous name.",
+    "Defender for Servers is now on for the subscription. What do you do with these six machines?"
+   ],
+   "choices": [
+    {
+     "text": "Install the Azure Monitor Agent so their logs reach the workspace. With logs in Sentinel, that’s our endpoint detection.",
+     "to": "srv-q-x",
+     "outcome": "srv-b"
+    },
+    {
+     "text": "Use Plan 1. It onboards Microsoft Defender for Endpoint, which is the EDR part we care about, and it’s cheaper.",
+     "to": "portal-q",
+     "outcome": "srv-o"
+    },
+    {
+     "text": "Use Plan 2, which onboards Microsoft Defender for Endpoint automatically and adds agentless scanning, just-in-time VM access and file integrity monitoring. Confirm each machine shows up in the Defender portal device inventory with tamper protection on and EDR in block mode.",
+     "to": "portal-q",
+     "outcome": "srv-g"
+    }
+   ]
+  },
+  {
+   "id": "srv-q-x",
+   "station": "servers",
+   "title": "Logs are not a sensor",
+   "text": [
+    "When the incident review asks how quickly you could have isolated a jump box, the honest answer is “we couldn’t”: there was no endpoint agent to send the command to.",
+    "You switch the subscription to Plan 2 and watch the six machines appear in the device inventory over the next hour."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "portal-q"
+    }
+   ]
+  },
+  {
+   "id": "portal-q",
+   "station": "portal",
+   "title": "Which console",
+   "text": [
+    "Farah runs the company’s two-person security team. She has used Sentinel in the Azure portal for years and is a little suspicious of change.",
+    "“I read that Microsoft is moving Sentinel into the Defender portal,” she says. “Do we build our new SOC in the old place we know, or the new one?”"
+   ],
+   "choices": [
+    {
+     "text": "Onboard the Sentinel workspace to the Defender portal now and build there. That’s the unified security operations platform: Sentinel and Defender XDR incidents, advanced hunting and automation in one place. The Azure portal experience for Sentinel goes away on 31 March 2027, so anything we build there we’d move again.",
+     "to": "conn-q",
+     "outcome": "portal-g"
+    },
+    {
+     "text": "Keep using the Azure portal until closer to the 2027 cutoff, then move everything in one go.",
+     "to": "conn-q",
+     "outcome": "portal-o"
+    },
+    {
+     "text": "Run Sentinel in the Azure portal and Defender XDR in the Defender portal, separately, forever. Two consoles keep the teams independent.",
+     "to": "portal-q-x",
+     "outcome": "portal-b"
+    }
+   ]
+  },
+  {
+   "id": "portal-q-x",
+   "station": "portal",
+   "title": "Two queues at 2 AM",
+   "text": [
+    "In a tabletop exercise, the same attack shows up as three incidents in two consoles. Farah’s analyst works one while the other two age quietly.",
+    "Farah books a day to onboard the workspace to the Defender portal. “Fine,” she says. “One queue.”"
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "conn-q"
+    }
+   ]
+  },
+  {
+   "id": "conn-q",
+   "station": "connectors",
+   "title": "What to bring in",
+   "text": [
+    "The Sentinel workspace is empty. The Content hub offers hundreds of solutions, each with data connectors, analytics rules and workbooks.",
+    "Farah asks you to pick the first data sources. “We care about identity, the clusters and the cloud control plane. Budget is real.”"
+   ],
+   "choices": [
+    {
+     "text": "Microsoft Entra ID sign-in and audit logs, plus Azure Activity. Skip the clusters for now; Defender for Containers already watches them.",
+     "to": "tier-q",
+     "outcome": "conn-o"
+    },
+    {
+     "text": "Install the Defender XDR, Microsoft Entra ID and Azure Activity solutions from the Content hub. Stream Entra sign-in and audit logs and Azure Activity, and send each AKS cluster’s kube-audit-admin category through a diagnostic setting. Defender alerts and incidents arrive through the Defender XDR connector.",
+     "to": "tier-q",
+     "outcome": "conn-g"
+    },
+    {
+     "text": "Turn on every connector, and on the clusters enable every diagnostic category, including the full kube-audit and all container stdout logs, all into the analytics tier.",
+     "to": "conn-q-x",
+     "outcome": "conn-b"
+    }
+   ]
+  },
+  {
+   "id": "conn-q-x",
+   "station": "connectors",
+   "title": "The ingestion graph",
+   "text": [
+    "By Friday the workspace is ingesting 600 GB a day, and 70 percent of it is Kubernetes get and list calls and debug output from one chatty service. The cost alert fires before any security alert does.",
+    "You switch the clusters to the kube-audit-admin category, drop stdout, and the line on the graph falls to something Farah can defend."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "tier-q"
+    }
+   ]
+  },
+  {
+   "id": "tier-q",
+   "station": "tiers",
+   "title": "The firewall logs",
+   "text": [
+    "The Azure Firewall and network flow logs come to about 200 GB a day. Farah wants them for investigations: “When something happens, I need to see who talked to what, sometimes a year back.”",
+    "Microsoft Sentinel now has two tiers: the analytics tier and the data lake tier. Where do the firewall logs go?"
+   ],
+   "choices": [
+    {
+     "text": "Analytics tier with two years of retention. Everything should be instantly queryable by every rule.",
+     "to": "tier-q-x",
+     "outcome": "tier-b"
+    },
+    {
+     "text": "Send them to the data lake tier: cheap long retention, queried with KQL in the lake or summarized by KQL jobs into small analytics tables when we need them in detections. Keep the sources our rules run on, like Entra and Defender data, in the analytics tier, which is mirrored to the lake automatically.",
+     "to": "rbac-q",
+     "outcome": "tier-g"
+    },
+    {
+     "text": "Don’t collect them. If we ever need flow data, we’ll turn the logs on then.",
+     "to": "rbac-q",
+     "outcome": "tier-o"
+    }
+   ]
+  },
+  {
+   "id": "tier-q-x",
+   "station": "tiers",
+   "title": "The retention bill",
+   "text": [
+    "Six weeks in, the firewall logs are the largest line on the Sentinel bill and the only rule that touches them runs once a day.",
+    "You move the table to the data lake tier and write a KQL job that rolls up hourly connection counts into a small analytics table. The rule runs on the rollup; the raw data waits in the lake for investigations."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "rbac-q"
+    }
+   ]
+  },
+  {
+   "id": "rbac-q",
+   "station": "access",
+   "title": "Who can do what",
+   "text": [
+    "An outside managed SOC will cover nights and weekends. Farah also wants Kai’s team to see alerts on their own services, and you need to write automation.",
+    "Hana, the identity admin, asks for the access model before she creates anything."
+   ],
+   "choices": [
+    {
+     "text": "Give everyone Microsoft Sentinel Contributor on the workspace. It’s simpler than juggling roles.",
+     "to": "find",
+     "outcome": "rbac-o"
+    },
+    {
+     "text": "Give the managed SOC Owner on the production subscription. They’re the security experts, and it saves tickets.",
+     "to": "rbac-q-x",
+     "outcome": "rbac-b"
+    },
+    {
+     "text": "Least privilege, through groups and PIM: the night SOC gets Microsoft Sentinel Responder so they can work incidents, Farah’s engineers get Sentinel Contributor for content, playbook authors get Logic App Contributor plus Microsoft Sentinel Automation Contributor where needed, and Kai’s team gets read access scoped to their own data. In the Defender portal, map the same people into unified RBAC roles.",
+     "to": "find",
+     "outcome": "rbac-g"
+    }
+   ]
+  },
+  {
+   "id": "rbac-q-x",
+   "station": "access",
+   "title": "The disappearing rule",
+   "text": [
+    "One Sunday an analytics rule for impossible-travel sign-ins goes missing. The audit trail shows a contractor’s account deleted it while “cleaning up duplicates”.",
+    "Hana rebuilds the access model on Monday with groups, PIM and the narrowest role for each job. The rule comes back from the repository where you now keep all your content."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "find"
+    }
+   ]
+  },
+  {
+   "id": "find",
+   "station": "kql",
+   "title": "Week three: hunting",
+   "text": [
+    "The platform is wired: Defender plans in place, the workspace onboarded to the Defender portal, data flowing into the right tiers, and access that Hana can explain on one slide.",
+    "Farah has a different job for you now. “Tools don’t find attackers,” she says. “Questions do. Let’s write some.”"
+   ],
+   "choices": [
+    {
+     "text": "Keep going.",
+     "to": "kql1-q"
+    }
+   ]
+  },
+  {
+   "id": "kql1-q",
+   "station": "kql",
+   "title": "The first hunt",
+   "text": [
+    "Farah suspects password spraying against the staff accounts: lots of accounts, a few tries each, from the same few addresses. She asks you to hunt for it in the last day of Entra sign-in logs.",
+    "You open advanced hunting in the Defender portal. Which query do you run?"
+   ],
+   "choices": [
+    {
+     "text": "SigninLogs | where TimeGenerated > ago(1d) | where ResultType != \"0\" | summarize FailedUsers = dcount(UserPrincipalName), Attempts = count() by IPAddress | where FailedUsers > 20 | order by FailedUsers desc",
+     "to": "kql2-q",
+     "outcome": "kql1-g"
+    },
+    {
+     "text": "SigninLogs | where ResultType != \"0\" | summarize Attempts = count() by UserPrincipalName | order by Attempts desc",
+     "to": "kql2-q",
+     "outcome": "kql1-o"
+    },
+    {
+     "text": "search \"failed\" | take 1000",
+     "to": "kql1-q-x",
+     "outcome": "kql1-b"
+    }
+   ]
+  },
+  {
+   "id": "kql1-q-x",
+   "station": "kql",
+   "title": "A thousand random rows",
+   "text": [
+    "The query runs for a long time and returns a thousand rows from six tables, most of them debug messages that happen to contain the word “failed”.",
+    "Farah slides her laptop over and rewrites it: SigninLogs, last day, failures only, distinct users per IP. Three addresses light up, each with more than two hundred accounts."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "kql2-q"
+    }
+   ]
+  },
+  {
+   "id": "kql2-q",
+   "station": "kql",
+   "title": "Who opened a shell",
+   "text": [
+    "Kai mentions that someone may have used kubectl exec to open a shell inside a production payments pod last week. “Probably one of us debugging, but I’d like to know.”",
+    "The AKS audit log is flowing into the workspace now. How do you approach it?"
+   ],
+   "choices": [
+    {
+     "text": "Ask Kai’s team in chat who did it. If nobody owns up, then search the logs.",
+     "to": "rule-q",
+     "outcome": "kql2-o"
+    },
+    {
+     "text": "Query the AKS audit admin log for create requests on the pods exec subresource in the payments namespace over the last week, project the user, source IP, pod and time, and join the user to Entra sign-in data to see where they signed in from.",
+     "to": "rule-q",
+     "outcome": "kql2-g"
+    },
+    {
+     "text": "Check the pod’s container logs. If someone opened a shell, the application will have logged it.",
+     "to": "kql2-q-x",
+     "outcome": "kql2-b"
+    }
+   ]
+  },
+  {
+   "id": "kql2-q-x",
+   "station": "kql",
+   "title": "Nothing in the app logs",
+   "text": [
+    "The payments pod’s logs show health checks and orders, nothing else. You tell Kai there’s no sign of a shell.",
+    "Farah reruns it against the AKS audit table and finds two exec sessions: one from Kai’s engineer, and one from a service account token that nobody can explain. That one becomes a ticket, and a lesson about where evidence lives."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "rule-q"
+    }
+   ]
+  },
+  {
+   "id": "rule-q",
+   "station": "rule",
+   "title": "From hunt to rule",
+   "text": [
+    "The spraying query works. Farah asks you to turn it into a scheduled analytics rule so it runs without anyone remembering to.",
+    "The rule wizard asks for a schedule, a lookback period, entity mapping and incident settings."
+   ],
+   "choices": [
+    {
+     "text": "Run it every hour, look back 30 minutes so the query is fast, and skip entity mapping. The IP address is in the results anyway.",
+     "to": "rule-q-x",
+     "outcome": "rule-b"
+    },
+    {
+     "text": "Run every hour, look back one hour, and create an incident for every alert without grouping. Entities can wait.",
+     "to": "cust-q",
+     "outcome": "rule-o"
+    },
+    {
+     "text": "Run every hour with a lookback slightly longer than an hour to cover ingestion delay, map the IP address and account entities, tag the MITRE ATT&CK technique, and group alerts with the same IP into one incident within a few hours.",
+     "to": "cust-q",
+     "outcome": "rule-g"
+    }
+   ]
+  },
+  {
+   "id": "rule-q-x",
+   "station": "rule",
+   "title": "The half-hour gap",
+   "text": [
+    "The red team sprays the tenant at quarter past the hour, three times in a week. The rule never fires. When Farah checks, the schedule runs every hour but only looks back thirty minutes.",
+    "You fix the lookback, add a five-minute overlap and map the entities. The next spray becomes one tidy incident with the IP address linked to two others."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "cust-q"
+    }
+   ]
+  },
+  {
+   "id": "cust-q",
+   "station": "custom",
+   "title": "Defender data, which detection",
+   "text": [
+    "Farah wants an alert whenever a jump box runs an encoded PowerShell command launched by an Office app. The data is in Defender for Endpoint’s DeviceProcessEvents table.",
+    "In the Defender portal you can create a Sentinel analytics rule or a custom detection. Since the workspace was onboarded, the old Fusion rule has also vanished from the list."
+   ],
+   "choices": [
+    {
+     "text": "Build it as a custom detection in the Defender portal on the advanced hunting tables. It can run in near real time and take response actions such as isolating the device. Keep Sentinel analytics rules for third-party and non-Defender data. Fusion is gone because the Defender correlation engine now does multi-stage correlation.",
+     "to": "tune-q",
+     "outcome": "cust-g"
+    },
+    {
+     "text": "Ingest DeviceProcessEvents into the Sentinel workspace and write a scheduled analytics rule on it, the way we’ve always done.",
+     "to": "tune-q",
+     "outcome": "cust-o"
+    },
+    {
+     "text": "Recreate the Fusion rule by hand first. Without it, nothing correlates multi-stage attacks.",
+     "to": "cust-q-x",
+     "outcome": "cust-b"
+    }
+   ]
+  },
+  {
+   "id": "cust-q-x",
+   "station": "custom",
+   "title": "Chasing a ghost",
+   "text": [
+    "You spend two days trying to rebuild Fusion from scratch. Farah finally points at the incident queue: a test attack has already been stitched into one multi-stage incident across endpoint, identity and cloud alerts.",
+    "“The correlation engine does that now,” she says. You build the PowerShell detection as a custom detection instead, with isolate device as its response action."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "tune-q"
+    }
+   ]
+  },
+  {
+   "id": "tune-q",
+   "station": "tuning",
+   "title": "Forty incidents a day",
+   "text": [
+    "The new port-scanning rule is creating forty incidents a day. Almost all come from the company’s own vulnerability scanner, which runs from three known addresses every night.",
+    "The night SOC has started closing them in bulk without reading them. Farah asks you to fix it."
+   ],
+   "choices": [
+    {
+     "text": "Put the scanner’s three addresses in a watchlist and exclude them inside the rule’s query. Add an automation rule that closes any remaining scanner incidents as benign positive, with an expiry date, and review the exclusion each quarter.",
+     "to": "ueba-q",
+     "outcome": "tune-g"
+    },
+    {
+     "text": "Raise the rule’s threshold so it only fires above a much higher count of ports.",
+     "to": "ueba-q",
+     "outcome": "tune-o"
+    },
+    {
+     "text": "Disable the rule. It’s only ever caught our own scanner.",
+     "to": "tune-q-x",
+     "outcome": "tune-b"
+    }
+   ]
+  },
+  {
+   "id": "tune-q-x",
+   "station": "tuning",
+   "title": "The quiet scanner",
+   "text": [
+    "Two months later an attacker on a compromised build agent scans the internal network for an hour. The rule that would have caught it is still switched off.",
+    "You turn it back on with the watchlist exclusion. The queue stays calm, and the next real scan becomes an incident within minutes."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "ueba-q"
+    }
+   ]
+  },
+  {
+   "id": "ueba-q",
+   "station": "ueba",
+   "title": "What normal looks like",
+   "text": [
+    "Farah wants to know when a user does something unusual for them: a first-time country, a sudden spike in file access, an admin action they have never done before.",
+    "“I don’t have time to baseline two thousand people by hand,” she says."
+   ],
+   "choices": [
+    {
+     "text": "Export a month of sign-ins to a spreadsheet and build per-user baselines ourselves, then compare each week by hand.",
+     "to": "ueba-q-x",
+     "outcome": "ueba-b"
+    },
+    {
+     "text": "Turn on User and Entity Behavior Analytics in Sentinel for the Entra and Azure Activity sources. It builds baselines and peer groups, fills the BehaviorAnalytics and Anomalies tables, and adds context to user entity pages and incidents.",
+     "to": "stop",
+     "outcome": "ueba-g"
+    },
+    {
+     "text": "Write a few rules for the obvious cases, like sign-ins from new countries, and leave the rest.",
+     "to": "stop",
+     "outcome": "ueba-o"
+    }
+   ]
+  },
+  {
+   "id": "ueba-q-x",
+   "station": "ueba",
+   "title": "The spreadsheet",
+   "text": [
+    "The spreadsheet takes a week and covers one team. By the time it’s finished, half the team has new laptops and the baseline is wrong.",
+    "You turn on UEBA instead. Within a few days, the user pages in the Defender portal show a timeline of each person’s normal, and the first anomaly shows up on its own."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "stop"
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "station": "triage",
+   "title": "A quiet month",
+   "text": [
+    "For a month the queue is calm. Rules fire on real things, noisy sources are tuned, and UEBA notes the odd unusual sign-in.",
+    "Then, on a Tuesday night, your phone goes off."
+   ],
+   "choices": [
+    {
+     "text": "Keep going.",
+     "to": "tri-q"
+    }
+   ]
+  },
+  {
+   "id": "tri-q",
+   "station": "triage",
+   "title": "2:14 AM",
+   "text": [
+    "Your phone buzzes at 2:14 AM. You’re the on-call escalation tonight. The Defender portal shows a high-severity multi-stage incident: a phishing email delivered to Ana in accounts payable, a sign-in to her account from an unfamiliar IP, an inbox forwarding rule created, and a suspicious PowerShell process on her laptop.",
+    "The night SOC analyst has tagged you and gone quiet. What’s your first move?"
+   ],
+   "choices": [
+    {
+     "text": "Reset Ana’s password and revoke her sessions straight away, then go back to sleep and look properly in the morning.",
+     "to": "dis-q",
+     "outcome": "tri-o"
+    },
+    {
+     "text": "Close it. A very similar phishing incident was closed as a false positive last week.",
+     "to": "tri-q-x",
+     "outcome": "tri-b"
+    },
+    {
+     "text": "Assign it to yourself and set it to Active, then read the attack story: the incident graph, the alert timeline, every user, device, mailbox and IP involved, and what Defender has already done automatically. Scope first, then act.",
+     "to": "dis-q",
+     "outcome": "tri-g"
+    }
+   ]
+  },
+  {
+   "id": "tri-q-x",
+   "station": "triage",
+   "title": "Closed too soon",
+   "text": [
+    "At 7 AM, Ana’s inbox rule is still forwarding every invoice email to an outside address. A supplier calls about a changed bank account they were told about by email.",
+    "You reopen the incident, and this time you read it end to end. Finance stops one payment just in time."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "dis-q"
+    }
+   ]
+  },
+  {
+   "id": "dis-q",
+   "station": "disruption",
+   "title": "The account is already contained",
+   "text": [
+    "The Action center shows that automatic attack disruption has already acted: Ana’s user account is contained and her laptop is contained, because Defender judged the attack to be high-confidence.",
+    "At 7:30 AM, Ana’s manager calls Noor. Month-end close is today and Ana can’t work. Noor asks you what to do."
+   ],
+   "choices": [
+    {
+     "text": "Explain that disruption acted on high-confidence signals to stop the attack mid-flight. Finish scoping first: confirm the forwarding rule is gone, revoke sessions, reset credentials, check MFA methods, then release the containment from the incident and give Ana a clean device.",
+     "to": "iso-q",
+     "outcome": "dis-g"
+    },
+    {
+     "text": "Add Ana’s account and laptop to the attack disruption exclusions so this never interrupts finance again.",
+     "to": "dis-q-x",
+     "outcome": "dis-b"
+    },
+    {
+     "text": "Release the containment straight away and reset her password. Month-end close can’t wait.",
+     "to": "iso-q",
+     "outcome": "dis-o"
+    }
+   ]
+  },
+  {
+   "id": "dis-q-x",
+   "station": "disruption",
+   "title": "The excluded account",
+   "text": [
+    "Three months later, the same group phishes Ana again. This time disruption doesn’t act, because her account is excluded, and the attacker has eleven hours in her mailbox before anyone notices.",
+    "You remove the exclusion and write a one-page note for managers explaining why containment sometimes interrupts a day’s work."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "iso-q"
+    }
+   ]
+  },
+  {
+   "id": "iso-q",
+   "station": "isolate",
+   "title": "Ana’s laptop",
+   "text": [
+    "The PowerShell alert on Ana’s laptop shows an encoded command that downloaded a small file and tried to reach an outside address. Defender for Endpoint gives you a menu of response actions.",
+    "Ravi suggests the fast option: “Just reimage it. Fresh laptop, problem gone.”"
+   ],
+   "choices": [
+    {
+     "text": "Run a full antivirus scan, and if it comes back clean, leave the laptop on the network.",
+     "to": "pod-q",
+     "outcome": "iso-o"
+    },
+    {
+     "text": "Isolate the device, which cuts it off from the network but keeps its connection to Defender. Collect an investigation package, use live response to pull the file, add the file hash and outside address as indicators, and hunt for them across every device. Reimage after the evidence is safe.",
+     "to": "pod-q",
+     "outcome": "iso-g"
+    },
+    {
+     "text": "Reimage the laptop right away. Speed is what matters.",
+     "to": "iso-q-x",
+     "outcome": "iso-b"
+    }
+   ]
+  },
+  {
+   "id": "iso-q-x",
+   "station": "isolate",
+   "title": "No evidence left",
+   "text": [
+    "Ana’s laptop comes back clean and fresh by 9 AM. At noon, a second laptop in finance reaches the same outside address. Nobody kept the file hash or the address.",
+    "You isolate the second laptop and collect the package before anyone touches it. This time the hunt finds the hash on a third device too."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "pod-q"
+    }
+   ]
+  },
+  {
+   "id": "pod-q",
+   "station": "pod",
+   "title": "Drift in payments",
+   "text": [
+    "At 4:40 AM a second alert lands from Defender for Containers: binary drift detected in a payments-api pod, followed by an outbound connection to a known crypto mining pool. Ana’s stolen credentials had access to a build pipeline that can push to the cluster.",
+    "Kai is awake now. “Delete the pod,” he says. “Kubernetes will make a new one.”"
+   ],
+   "choices": [
+    {
+     "text": "Delete the pod and move on. The replacement starts from the image, so it’s clean.",
+     "to": "pod-q-x",
+     "outcome": "pod-b"
+    },
+    {
+     "text": "Contain first: apply a network policy that cuts the pod’s outbound traffic, label it out of the service so the Deployment starts a clean replacement, and capture what you need from the quarantined pod. Then find the way in through the pipeline and the audit log, rotate the workload identity’s access, and set a binary drift rule to block on that namespace.",
+     "to": "pb-q",
+     "outcome": "pod-g"
+    },
+    {
+     "text": "Scale the whole payments Deployment to zero until we understand what happened.",
+     "to": "pb-q",
+     "outcome": "pod-o"
+    }
+   ]
+  },
+  {
+   "id": "pod-q-x",
+   "station": "pod",
+   "title": "It came back",
+   "text": [
+    "The new pod is clean for forty minutes. Then the same drift alert fires again: the attacker had added a step to the build pipeline, so every new image includes their file.",
+    "You quarantine the next pod instead of deleting it, find the pipeline change, and roll back to a signed image. The drift rule for payments goes from alert to block."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "pb-q"
+    }
+   ]
+  },
+  {
+   "id": "pb-q",
+   "station": "playbook",
+   "title": "Never again at 2 AM",
+   "text": [
+    "After the night, Farah wants the next phishing-to-endpoint incident to be faster: enrichment before a human looks, a Teams message to the right people, and containment that a human approves in one click.",
+    "You have automation rules and playbooks to work with."
+   ],
+   "choices": [
+    {
+     "text": "An automation rule that triggers when a high-severity incident is created, assigns an owner and runs a playbook. The playbook is a Logic App with a managed identity that enriches IPs and users, posts to the SOC Teams channel, and waits for an approval before it calls containment actions.",
+     "to": "cls-q",
+     "outcome": "pb-g"
+    },
+    {
+     "text": "A playbook that uses a stored Global Administrator password to disable any user on any alert automatically, no approval needed.",
+     "to": "pb-q-x",
+     "outcome": "pb-b"
+    },
+    {
+     "text": "An automation rule that emails the whole IT team about every new incident, whatever the severity.",
+     "to": "cls-q",
+     "outcome": "pb-o"
+    }
+   ]
+  },
+  {
+   "id": "pb-q-x",
+   "station": "playbook",
+   "title": "The CEO is locked out",
+   "text": [
+    "On Tuesday a false positive on the CEO’s travel sign-in triggers the playbook, which disables her account in the middle of a board meeting abroad. On Wednesday an internal audit finds a Global Administrator password in a Logic App’s configuration.",
+    "You rebuild the playbook with a managed identity scoped to the actions it needs and an approval step in Teams. Nobody is disabled without a human click again."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "cls-q"
+    }
+   ]
+  },
+  {
+   "id": "cls-q",
+   "station": "lessons",
+   "title": "Closing the incident",
+   "text": [
+    "By Thursday the attack is over: the phishing email was removed from every mailbox, the forwarding rule is gone, two laptops are reimaged, the pipeline is fixed, and the stolen credentials are useless.",
+    "The incident is still open in the queue. Farah asks you to close it properly."
+   ],
+   "choices": [
+    {
+     "text": "Resolve it with the comment “fixed”. Everyone knows what happened.",
+     "to": "post-q",
+     "outcome": "cls-o"
+    },
+    {
+     "text": "Classify it as a true positive with the right determination, link the related incidents, write a summary in the comments of what happened, what was affected and what was done, and attach the timeline so the post-incident review starts from facts.",
+     "to": "post-q",
+     "outcome": "cls-g"
+    },
+    {
+     "text": "Classify it as a false positive so it doesn’t count against our monthly numbers.",
+     "to": "cls-q-x",
+     "outcome": "cls-b"
+    }
+   ]
+  },
+  {
+   "id": "cls-q-x",
+   "station": "lessons",
+   "title": "The audit question",
+   "text": [
+    "In the yearly audit, the auditor asks about the business email compromise that finance reported to the bank. The incident record says false positive.",
+    "It takes Farah two uncomfortable days to rebuild the timeline. You reclassify it and add the summary that should have been there from the start."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "post-q"
+    }
+   ]
+  },
+  {
+   "id": "post-q",
+   "station": "lessons",
+   "title": "Why it worked",
+   "text": [
+    "In the post-incident review, the root cause is plain: Ana’s account wasn’t covered by the Conditional Access policy that requires phishing-resistant MFA, because finance had been excluded “temporarily” during a migration two years ago.",
+    "Noor asks what you’re changing so this can’t happen the same way again."
+   ],
+   "choices": [
+    {
+     "text": "Buy another email security product. The phishing email got through, so the email layer is what failed.",
+     "to": "post-q-x",
+     "outcome": "post-b"
+    },
+    {
+     "text": "Close the gap at the root: remove the old exclusion, move finance onto phishing-resistant MFA through Conditional Access, block legacy protocols, and add a detection for new Conditional Access exclusions. Then run a tabletop with finance on how to verify changed bank details.",
+     "to": "rep-q",
+     "outcome": "post-g"
+    },
+    {
+     "text": "Send finance a phishing awareness course and run a simulation next month.",
+     "to": "rep-q",
+     "outcome": "post-o"
+    }
+   ]
+  },
+  {
+   "id": "post-q-x",
+   "station": "lessons",
+   "title": "Same door, new attacker",
+   "text": [
+    "The new email product arrives in eight weeks. In week six, a different attacker phishes someone else in finance and signs in the same way, through the same exclusion.",
+    "Hana removes the exclusion that afternoon. You add a detection for any change to Conditional Access exclusions, and it fires once a month, every time with a good reason."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "rep-q"
+    }
+   ]
+  },
+  {
+   "id": "rep-q",
+   "station": "lessons",
+   "title": "What the board hears",
+   "text": [
+    "Noor has five minutes at the next board meeting to report on security operations. She wants two or three numbers that mean something.",
+    "“What do we show them?”"
+   ],
+   "choices": [
+    {
+     "text": "Mean time to acknowledge and to resolve, by severity, calculated from the SecurityIncident table; how many incidents attack disruption contained automatically; and the cost we removed by acting on SOC optimization recommendations. Show the trend, not one month.",
+     "to": "close",
+     "outcome": "rep-g"
+    },
+    {
+     "text": "The number of incidents we closed this quarter. Bigger means we’re busy.",
+     "to": "close",
+     "outcome": "rep-o"
+    },
+    {
+     "text": "Secure Score. It went from 41 to 78 percent, so we’re secure.",
+     "to": "rep-q-x",
+     "outcome": "rep-b"
+    }
+   ]
+  },
+  {
+   "id": "rep-q-x",
+   "station": "lessons",
+   "title": "Seventy-eight percent secure",
+   "text": [
+    "A board member repeats “seventy-eight percent secure” to the insurer, who asks for the detection and response figures behind it. Nobody has them ready.",
+    "You build a workbook from the SecurityIncident table: time to acknowledge, time to resolve, and incidents disrupted automatically. Next quarter, Noor shows the trend."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "close"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "title": "Morning shift",
+   "text": [
+    "Six months after you started, the board asks its question again: would we have seen it coming? This time Noor has an answer with numbers in it, and a story about a Tuesday night when Defender contained an attack before most of the company woke up.",
+    "Farah leaves a note on your desk: “Want to do the night shift rota with me?” From Farah, that’s a promotion."
+   ],
+   "final": true
+  },
+  {
+   "id": "end-a",
+   "title": "The watch you can trust",
+   "text": [
+    "The managed SOC asks to reuse your playbooks with their other customers, and Noor puts your name on the security roadmap for next year.",
+    "You thought like an engineer who runs security operations: switch on the right signals, ask sharp questions in KQL, tune precisely, and contain before you clean."
+   ],
+   "ending": {
+    "min": 55
+   }
+  },
+  {
+   "id": "end-b",
+   "title": "Caught it, with bruises",
+   "text": [
+    "The attack was stopped, but a few calls cost a weekend, a budget meeting or an awkward call with finance. The lessons are in the runbooks now.",
+    "Read the debrief for every choice that scored one point or less, then play again. A second pass makes these instincts automatic."
+   ],
+   "ending": {
+    "min": 33
+   }
+  },
+  {
+   "id": "end-c",
+   "title": "Seen too late",
+   "text": [
+    "Defender saw most of it, but the team saw it late. The attacker had hours in a mailbox and a pod, and the post-incident review has a long list.",
+    "Work through the debrief. Most misses come down to a few habits: collect the right data, keep detections honest, scope before acting, and never destroy evidence first."
+   ],
+   "ending": {
+    "min": 11
+   }
+  },
+  {
+   "id": "end-d",
+   "title": "The board’s question, unanswered",
+   "text": [
+    "By the end of the year, the honest answer to the board is no. The insurer has questions, and an outside firm is reviewing the security program.",
+    "Start over and take it slowly. Every choice in this book has a reason in the debrief, and each one is a question an interviewer could ask you."
+   ],
+   "ending": {
+    "min": -999
+   }
+  }
+ ]
+}

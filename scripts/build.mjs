@@ -60,6 +60,7 @@ const ICONS = {
   shield: '<path d="M12 3.500l7 2.500v5.500c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.200L15 10.5"/>',
   blueprint: '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 11h9M13 4v9M13 16v4M16 11h4"/>',
   pulse: '<path d="M3 12.500h4l2.200-5.500 4 11 2.300-5.500H21"/>',
+  radar: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5" opacity=".6"/><path d="M12 12l6-6"/><circle cx="15.5" cy="15" r="1.2" fill="currentColor"/>',
   cluster: '<path d="M12 3l7.8 4.500v9L12 21l-7.8-4.500v-9z"/><path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9" opacity=".6"/>',
 };
 const icon = name => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICONS[name] || ICONS.book).replace(/(\d)00\b/g, '$1').replace(/\.(\d)0\b/g, '.$1')}</svg>`;
