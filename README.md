@@ -86,5 +86,9 @@ Azure Static Web Apps. `.github/workflows/site.yml` checks, builds and deploys `
 every push to `main`, and gives each pull request its own preview address. The deploy step
 is skipped until the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret is set.
 
+While Actions cannot run, `scripts/cloud-shell-deploy.sh <book-id>` does the same from Azure Cloud
+Shell: it narrates the book, builds, checks that no live book would vanish, and deploys. A new book's
+print PDF goes in `print/`, because Cloud Shell cannot render it.
+
 The fonts in `src/fonts/` (Figtree, Literata) are under the SIL Open Font License; the
 licence texts sit next to them.
