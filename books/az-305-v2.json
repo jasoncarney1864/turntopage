@@ -1,0 +1,1726 @@
+{
+ "id": "az-305-v2",
+ "exam": "AZ-305",
+ "vendor": "Microsoft",
+ "certification": "Azure Solutions Architect Expert",
+ "title": "The Insufferable Architect",
+ "tagline": "A branching AZ-305 story, narrated by a vending machine that considers itself your superior.",
+ "blurb": "Forty million people are coming to watch a comet, and last time two million broke the website. Design Azure for six desert telescopes with the help of Ozymandias the Unsurpassed, a very clever vending machine. A companion to The Blueprint, covering the AZ-305 topics it left out.",
+ "mapLabel": "Route map of your architecture decisions",
+ "icon": "vending",
+ "factCheck": "An original study story for the Microsoft AZ-305 exam, following the skills outline dated April 17, 2026. It is a companion to The Blueprint and covers different decisions. Facts checked against Microsoft Learn documentation in December 2026; service names and limits change, so confirm anything critical in the current docs.",
+ "printSeed": 20261221,
+ "theme": {
+  "line": [
+   "#8a2f6b",
+   "#f0a3d0"
+  ],
+  "band": [
+   "#7a285e",
+   "#34102a"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "partners",
+   "label": "Partners",
+   "act": "Identity and governance"
+  },
+  {
+   "id": "admins",
+   "label": "Admin roles",
+   "act": "Identity and governance",
+   "short": "Admins"
+  },
+  {
+   "id": "oldapps",
+   "label": "Old apps",
+   "act": "Identity and governance"
+  },
+  {
+   "id": "keys",
+   "label": "Keys",
+   "act": "Identity and governance"
+  },
+  {
+   "id": "monitor",
+   "label": "Monitoring",
+   "act": "Identity and governance",
+   "short": "Monitor"
+  },
+  {
+   "id": "cost",
+   "label": "Cost",
+   "act": "Identity and governance"
+  },
+  {
+   "id": "oracle",
+   "label": "Oracle move",
+   "act": "Data",
+   "short": "Oracle"
+  },
+  {
+   "id": "pools",
+   "label": "SQL tenants",
+   "act": "Data",
+   "short": "Tenants"
+  },
+  {
+   "id": "cosmos",
+   "label": "Logbook",
+   "act": "Data"
+  },
+  {
+   "id": "archive",
+   "label": "Image archive",
+   "act": "Data",
+   "short": "Archive"
+  },
+  {
+   "id": "files",
+   "label": "Files and disks",
+   "act": "Data",
+   "short": "Files"
+  },
+  {
+   "id": "stream",
+   "label": "Streaming",
+   "act": "Data",
+   "short": "Stream"
+  },
+  {
+   "id": "pipeline",
+   "label": "Image pipeline",
+   "act": "Infrastructure",
+   "short": "Pipeline"
+  },
+  {
+   "id": "network",
+   "label": "Network",
+   "act": "Infrastructure"
+  },
+  {
+   "id": "edge",
+   "label": "Raw TCP",
+   "act": "Infrastructure",
+   "short": "TCP"
+  },
+  {
+   "id": "release",
+   "label": "Releases",
+   "act": "Infrastructure"
+  },
+  {
+   "id": "recovery",
+   "label": "Recovery",
+   "act": "Continuity"
+  },
+  {
+   "id": "promise",
+   "label": "The promise",
+   "act": "Continuity",
+   "short": "Promise"
+  }
+ ],
+ "outcomes": {
+  "start-a": {
+   "station": "partners",
+   "grade": "good",
+   "concept": "Identity governance for external users",
+   "why": "An access package bundles the groups, apps and sites a person needs, with rules for who can ask, who approves and when it ends. Connected organizations let people from named partners request it with their own accounts. When a guest’s last package ends, entitlement management by default blocks their sign-in and removes the guest account after 30 days, so the cleanup happens without anyone remembering it. It needs Microsoft Entra ID P2 or Microsoft Entra ID Governance licensing."
+  },
+  "start-b": {
+   "station": "partners",
+   "grade": "okay",
+   "concept": "Guest invitations without a lifecycle",
+   "why": "Guest accounts are the right kind of identity here: people sign in with their home organization’s account and you store no passwords. What is missing is the lifecycle. Approval, expiry and removal all depend on a person and a spreadsheet, and 600 guests is where that stops working. Access reviews alone would help; access packages handle the whole path."
+  },
+  "start-c": {
+   "station": "partners",
+   "grade": "bad",
+   "concept": "Shared links are not identities",
+   "why": "A shared access signature is a bearer token: whoever holds the link has the access, and the logs cannot say who that was. An ad hoc one signed with the account key cannot be revoked by itself; you must rotate the key, which breaks everything else signed with it. Give people identities. Where a signature is needed, use a short-lived user delegation one."
+  },
+  "admins-a": {
+   "station": "admins",
+   "grade": "good",
+   "concept": "Just-in-time privileged access",
+   "why": "Privileged Identity Management turns standing access into eligible access: people activate a role when they need it, for a limited time, with multifactor authentication, a justification and, for the strongest roles, an approver. Every activation is logged. Microsoft recommends at least two cloud-only emergency access accounts with a permanent Global Administrator assignment, phishing-resistant sign-in, exclusion from Conditional Access policies that could lock them out, and an alert on every use."
+  },
+  "admins-b": {
+   "station": "admins",
+   "grade": "okay",
+   "concept": "Fewer administrators, still standing access",
+   "why": "Fewer administrators, separate accounts and strong authentication are all good practice, and all of them belong in the final design. But the access still stands around the clock. A stolen session at 3 a.m. is an Owner at 3 a.m. Making the assignments eligible instead of permanent removes most of that window."
+  },
+  "admins-c": {
+   "station": "admins",
+   "grade": "bad",
+   "concept": "A single administrator is a single point of failure",
+   "why": "Least privilege is about scope and time, not about getting the count down to one. With a single administrator, one lost phone or one holiday locks the organization out, and one stolen account still holds everything all the time. Plan for the lockout: keep at least two emergency access accounts and test them regularly."
+  },
+  "oldapps-a": {
+   "station": "oldapps",
+   "grade": "good",
+   "concept": "Authorizing access to on-premises applications",
+   "why": "Application proxy puts Microsoft Entra ID in front of an on-premises web application. Users are authenticated, and Conditional Access is applied, before any traffic reaches your network. The connectors make only outbound connections, so no inbound port is opened. Kerberos constrained delegation lets the connector obtain a ticket for the signed-in user, so an application using Windows authentication works unchanged. For non-web protocols, Microsoft Entra Private Access uses the same connectors."
+  },
+  "oldapps-b": {
+   "station": "oldapps",
+   "grade": "okay",
+   "concept": "Network access for one web page",
+   "why": "A VPN with Microsoft Entra authentication is secure enough to work, and is a fair answer when people need many internal systems. For one web application it grants a route into the network where only a page was needed, and every home computer needs a client installed and supported. Publishing just the application follows least privilege more closely."
+  },
+  "oldapps-c": {
+   "station": "oldapps",
+   "grade": "bad",
+   "concept": "Publishing an old server directly",
+   "why": "Encryption in transit is not access control. A direct publication lets anyone on the internet reach an unpatched application and guess passwords against your directory, with no multifactor authentication and no Conditional Access in the way. It also breaks the stated requirement: no inbound connections into the server room."
+  },
+  "keys-a": {
+   "station": "keys",
+   "grade": "good",
+   "concept": "Choosing a key management service",
+   "why": "Managed HSM is the single-tenant option: a hardware pool that serves only you, validated to FIPS 140-3 Level 3, where you control the root of trust. It holds keys only, not secrets or certificates, and it costs far more than a vault. So use it where a requirement demands it, and use Key Vault for everything else. Separate vaults per application and environment keep the blast radius small."
+  },
+  "keys-b": {
+   "station": "keys",
+   "grade": "okay",
+   "concept": "Hardware-protected is not single-tenant",
+   "why": "Premium vaults protect keys in hardware security modules, and new ones reach FIPS 140-3 Level 3 as well. For most organizations that is enough, and it is much cheaper. But the service is multitenant and Microsoft holds the root of trust, so it misses two lines of this contract. Read the requirement for the words single-tenant and sole control: those are what point to Managed HSM."
+  },
+  "keys-c": {
+   "station": "keys",
+   "grade": "bad",
+   "concept": "What Managed HSM does not store",
+   "why": "Managed HSM stores cryptographic keys. It does not support secrets or certificates, so passwords and TLS certificates cannot go there at all. The strongest service is not the best fit for everything. Match each item to the service that supports it at the level its requirement asks for."
+  },
+  "monitor-a": {
+   "station": "monitor",
+   "grade": "good",
+   "concept": "Designing application monitoring",
+   "why": "Start from what the user experiences. Availability tests call the site from several locations, so you hear about an outage even when no server reports a problem. Distributed tracing follows one request across every service and shows which dependency was slow or failing. Alerts on failure rate and response time fire on symptoms that matter, and action groups send them to people or to automation. Workbooks or Grafana then show the same data as a dashboard."
+  },
+  "monitor-b": {
+   "station": "monitor",
+   "grade": "okay",
+   "concept": "Infrastructure metrics alone",
+   "why": "Platform metrics are useful, cheap and collected automatically, and they help explain a problem once you know there is one. As the only signal they mislead in both directions. A busy processor may be healthy, and a site can return errors with every server idle. Pair them with application telemetry, and alert on symptoms first."
+  },
+  "monitor-c": {
+   "station": "monitor",
+   "grade": "bad",
+   "concept": "A dashboard is not an alert",
+   "why": "A dashboard answers questions for somebody who is already looking. It wakes nobody. Monitoring needs alert rules that evaluate the data continuously and notify the right person, with dashboards and traces there for the investigation that follows."
+  },
+  "cost-a": {
+   "station": "cost",
+   "grade": "good",
+   "concept": "Matching a discount to a workload",
+   "why": "Reservations give the deepest discount in return for committing to a particular size family and region, which suits a workload that will not change. A savings plan commits to an amount of compute spend per hour and applies across families and regions, which suits a base that moves. Spot sells spare capacity very cheaply, with no service-level agreement and about 30 seconds’ notice of eviction, which suits work that can be repeated. Size commitments to the floor, not the peak."
+  },
+  "cost-b": {
+   "station": "cost",
+   "grade": "okay",
+   "concept": "One flexible commitment for everything",
+   "why": "This is safe and simple, and it beats paying full price for all of it. It leaves money behind in two places. The unchanging database servers would earn a deeper discount from reservations, and restartable batch work at full price ignores Spot, which is usually the cheapest compute there is."
+  },
+  "cost-c": {
+   "station": "cost",
+   "grade": "bad",
+   "concept": "Commitments sized to the peak",
+   "why": "A reservation is paid for whether it is used or not. Buying three years of capacity for one night means paying for idle entitlement for the other 1,094. Commit to the level that is always running, and let autoscale and pay-as-you-go cover peaks. Note too that a reservation is a price, not a capacity guarantee; on-demand capacity reservation is the feature that holds capacity."
+  },
+  "oracle-a": {
+   "station": "oracle",
+   "grade": "good",
+   "concept": "Migrating between database engines",
+   "why": "Moving between engines is two jobs. Schema conversion turns tables, types and PL/SQL into the target’s form, and flags what needs hand work. Data migration then copies the rows. Azure Database Migration Service copies Oracle data to Azure Database for PostgreSQL offline, from a point-in-time snapshot, which suits a catalog that can be frozen for a weekend. The result is a managed service with backups, optional zone-redundant high availability and no Oracle license. Test the forty procedures first."
+  },
+  "oracle-b": {
+   "station": "oracle",
+   "grade": "okay",
+   "concept": "Rehosting Oracle",
+   "why": "Rehosting is the lowest-risk move, and it is the right call when an application depends on Oracle features or the vendor insists. Oracle Database@Azure is the managed route for that case. But here the license is the problem to be solved, the code is simple and the team wants to move. Rehosting keeps the bill and adds a server to patch."
+  },
+  "oracle-c": {
+   "station": "oracle",
+   "grade": "bad",
+   "concept": "Compatible with what?",
+   "why": "Azure SQL Managed Instance is highly compatible with SQL Server. It cannot restore an Oracle backup, and it does not run PL/SQL. Moving from Oracle to any Azure SQL service is still a cross-engine migration: convert the schema with SQL Server Migration Assistant, then copy the data."
+  },
+  "pools-a": {
+   "station": "pools",
+   "grade": "good",
+   "concept": "Elastic pools for many small databases",
+   "why": "An elastic pool lets many databases share compute. It pays off when each has a low average, a high peak, and peaks that do not coincide, which is just what 200 schools in different time zones produce. Every school keeps its own database, so data stays separate and can be restored one school at a time. Per-database limits deal with a noisy neighbor."
+  },
+  "pools-b": {
+   "station": "pools",
+   "grade": "okay",
+   "concept": "Serverless is priced one database at a time",
+   "why": "Serverless is a good answer for a single database with intermittent, unpredictable use: it bills by the second, and only for storage while it is paused. But each of the 200 is scaled and billed alone, and the first class of the day waits while its database resumes. For many databases whose busy times complement each other, Microsoft’s guidance points to pools."
+  },
+  "pools-c": {
+   "station": "pools",
+   "grade": "bad",
+   "concept": "Provisioning every tenant for its peak",
+   "why": "Provisioned compute is billed for every hour it exists. Sizing 200 databases for one busy hour a day pays for 800 vCores around the clock when only a small share is ever in use together. Isolation of data does not require isolation of compute."
+  },
+  "privacy-a": {
+   "station": "pools",
+   "grade": "good",
+   "concept": "Protecting data from its administrators",
+   "why": "Always Encrypted encrypts and decrypts inside the client driver, so the database engine, and anyone administering it, only ever sees ciphertext. Separate the duties: whoever holds the keys must not be whoever runs the database. Deterministic encryption allows exact-match lookups, which suits the identity number; randomized encryption is stronger and suits the notes. Transparent data encryption stays on beneath it for files and backups."
+  },
+  "privacy-b": {
+   "station": "pools",
+   "grade": "okay",
+   "concept": "Encrypting more than the requirement",
+   "why": "The administrators are locked out, so the requirement is met. But encrypted columns restrict what the database can do with them: sorting, ranges, pattern matching and most reporting either stop working or need secure enclaves. Encrypt the columns that need it and leave the others queryable."
+  },
+  "privacy-c": {
+   "station": "pools",
+   "grade": "bad",
+   "concept": "What encryption at rest and masking do not do",
+   "why": "Transparent data encryption protects files and backups at rest. The engine decrypts for anyone allowed to query, administrators included. Dynamic data masking hides values from ordinary users, but masks do not apply to administrative accounts such as db_owner. Neither one keeps data from the people who run the database."
+  },
+  "cosmos-a": {
+   "station": "cosmos",
+   "grade": "good",
+   "concept": "Consistency and write regions in Cosmos DB",
+   "why": "With multi-region writes, every region accepts writes locally, so latency stays low and losing one region does not stop the others. The price is that two regions can change the same item, so you choose a conflict resolution policy; last write wins is the simple one. Session consistency lets each client read its own writes at about the latency of weaker levels, and is the most widely used choice."
+  },
+  "cosmos-b": {
+   "station": "cosmos",
+   "grade": "okay",
+   "concept": "One write region",
+   "why": "This is simpler, has no conflicts to resolve, and is right for most applications. Reads are local everywhere. But every note from five of the six deserts has to cross the world to be saved, and while the write region is down, nobody can write until failover completes. That misses the stated requirement."
+  },
+  "cosmos-c": {
+   "station": "cosmos",
+   "grade": "bad",
+   "concept": "Strong consistency and multiple write regions",
+   "why": "Cosmos DB does not allow strong consistency on an account with multiple write regions. It is a real trade-off and not a missing feature: a system cannot promise that every reader sees the latest write and also accept writes everywhere when regions cannot reach each other. Strong consistency needs a single write region, and each write then waits for distant regions to commit."
+  },
+  "copies-a": {
+   "station": "archive",
+   "grade": "good",
+   "concept": "Choosing storage redundancy",
+   "why": "Take the requirement one failure at a time. Surviving a zone needs zone-redundant copies in the primary region. Surviving a region needs a copy in a second one. Reading there at once, without waiting for a failover, needs the read-access option, which gives a second endpoint with -secondary in its name. Together that is RA-GZRS. The copy to the second region is asynchronous, so the newest writes may be missing. The archive tier is not supported with zone-redundant options."
+  },
+  "copies-b": {
+   "station": "archive",
+   "grade": "okay",
+   "concept": "Geo-redundancy without read access",
+   "why": "The data is as durable as it would be with read access: copies across zones, and another in a second region. But with GZRS the secondary cannot be read until a failover finishes, and somebody has to decide to start one. That suits a system that can wait. This one was told that reading continues."
+  },
+  "copies-c": {
+   "station": "archive",
+   "grade": "bad",
+   "concept": "Three copies in one place",
+   "why": "Locally redundant storage keeps three copies in a single datacenter. That covers a failed disk or rack. A fire, flood or power failure at that datacenter can take all three at once, and it meets neither the zone nor the region requirement. Use it for data you can recreate."
+  },
+  "worm-a": {
+   "station": "archive",
+   "grade": "good",
+   "concept": "Immutable blob storage",
+   "why": "A time-based retention policy keeps blobs in a write once, read many state: they can be created and read, but not changed or deleted, not even by an account administrator, until the period ends. An unlocked policy can still be shortened or removed. Once locked it can only be extended, never shortened, and that is what makes it evidence. For an open-ended need such as litigation, use a legal hold instead."
+  },
+  "worm-b": {
+   "station": "archive",
+   "grade": "okay",
+   "concept": "Unlocked policies are for testing",
+   "why": "While it is in place, an unlocked policy does block changes and deletions. But an administrator can shorten it or delete it, and then delete the frames, which is just what the requirement rules out. Microsoft recommends locking soon after testing. Versioning and soft delete are good protection against accidents, not against a determined administrator."
+  },
+  "worm-c": {
+   "station": "archive",
+   "grade": "bad",
+   "concept": "Resource locks guard the control plane",
+   "why": "Resource locks work on Azure Resource Manager operations: changing or deleting the account itself. They do not protect the blobs inside from someone with data access, and an Owner can remove a lock. Data that must not change needs a control at the data level: an immutability policy."
+  },
+  "files-a": {
+   "station": "files",
+   "grade": "good",
+   "concept": "Hybrid file services",
+   "why": "Azure File Sync makes an Azure file share the central copy and turns each Windows server into a cache of it. Cloud tiering keeps files in use on local disk and leaves the rest as pointers that are recalled when opened, which frees the full disks. Changes sync between sites through the share, backup happens once in the cloud, and a failed server is replaced by installing the agent on a new one. It does not lock files across sites, so two people editing one file at once will produce a conflict copy."
+  },
+  "files-b": {
+   "station": "files",
+   "grade": "okay",
+   "concept": "Mounting Azure Files directly",
+   "why": "This is the simplest design to run, and a good one for offices with fast connections or for machines already in Azure. Here every open and save crosses a slow desert link, and a broken link means no S drive at all. A local cache is what these sites need."
+  },
+  "files-c": {
+   "station": "files",
+   "grade": "bad",
+   "concept": "Copy scripts are not synchronization",
+   "why": "Thirty nightly copy jobs over slow links will overlap, fail quietly and overwrite newer files with older ones. Six full copies of mostly cold data also cost far more disk than one central copy with small caches, and each site still needs its own backup."
+  },
+  "disks-a": {
+   "station": "files",
+   "grade": "good",
+   "concept": "Choosing managed disks",
+   "why": "Premium SSD v2 lets you set capacity, IOPS and throughput separately and change them without swapping the disk, with sub-millisecond latency and up to 80,000 IOPS per disk. That fits a load that rises and falls. It cannot be an operating system disk and does not use host caching, so the operating system stays on a Premium SSD. Check the virtual machine as well: each size has its own IOPS limit, and the lower number wins."
+  },
+  "disks-b": {
+   "station": "files",
+   "grade": "okay",
+   "concept": "Ultra Disk and when it is needed",
+   "why": "Ultra Disk meets the requirement and can also be adjusted while running. It reaches up to 400,000 IOPS on one disk, for the very heaviest transactional systems, at a higher price and with more limits on where it can be used. At 60,000, Premium SSD v2 does the job for less."
+  },
+  "disks-c": {
+   "station": "files",
+   "grade": "bad",
+   "concept": "Temporary disks are temporary",
+   "why": "The temporary disk is lost when a virtual machine is deallocated, resized or moved to another host. It is a fine place for tempdb and caches, which can be rebuilt, and never for data or log files that must survive."
+  },
+  "stream-a": {
+   "station": "stream",
+   "grade": "good",
+   "concept": "Streaming ingestion with hot and cold paths",
+   "why": "Event Hubs is built for high-volume streams: partitions spread the load, and each consumer group reads the same events at its own pace. The hot path analyzes data as it arrives, over time windows. The cold path keeps everything cheaply for later study, and Capture writes it to storage without any code. Microsoft Fabric Real-Time Intelligence is another option for the analysis."
+  },
+  "stream-b": {
+   "station": "stream",
+   "grade": "okay",
+   "concept": "Batch when the answer is needed now",
+   "why": "Scheduled batch loading is simple and cheap, and it serves the scientists perfectly well. It cannot serve Pell: a dome in trouble at five past the hour shows up at the next load. When one consumer needs answers within seconds, ingest as a stream and let the batch users read from the same source."
+  },
+  "stream-c": {
+   "station": "stream",
+   "grade": "bad",
+   "concept": "Messages are not a stream",
+   "why": "Service Bus is for high-value messages such as orders and payments, where each must be processed and settled. It is not designed for telemetry at hundreds of thousands of events a second. A queue also hands each message to one receiver, so two services sharing it would each see only part of the data."
+  },
+  "events-a": {
+   "station": "pipeline",
+   "grade": "good",
+   "concept": "Event-driven architecture with Event Grid",
+   "why": "Event Grid delivers discrete notifications that something happened, and pushes them to subscribers within moments. Blob storage raises them already, so there is nothing to build and nothing runs while the sky is cloudy. The publisher does not know who is listening, so new consumers are added without touching the uploader. Delivery is at least once with retries, so make the handler safe to run twice, and set a dead-letter location."
+  },
+  "events-b": {
+   "station": "pipeline",
+   "grade": "okay",
+   "concept": "Polling",
+   "why": "Polling works, and it is easy to understand. But the average image waits half the interval, listing gets slower and dearer as the container grows, and it runs through every cloudy night for nothing. When the source can announce a change, let it."
+  },
+  "events-c": {
+   "station": "pipeline",
+   "grade": "bad",
+   "concept": "Coupling a producer to its consumers",
+   "why": "Direct calls make the uploader depend on every consumer. If the thumbnailer is slow, uploads are slow; if it is down, uploads fail. Each new consumer means changing and releasing the uploader again. Publishing an event breaks that dependency."
+  },
+  "containers-a": {
+   "station": "pipeline",
+   "grade": "good",
+   "concept": "Choosing a container platform",
+   "why": "Azure Container Apps runs containers on a managed Kubernetes foundation that you never see. Event-driven scaling can follow a queue, services can scale to zero, and revisions, ingress and service discovery are built in. Container Apps jobs handle work that runs and finishes. It suits many small services and a team that has no need for the Kubernetes API."
+  },
+  "containers-b": {
+   "station": "pipeline",
+   "grade": "okay",
+   "concept": "AKS and what it asks of you",
+   "why": "Azure Kubernetes Service can do all of this and far more, and it is the answer when you need the Kubernetes API, custom operators or fine control over nodes and networking. The team would also take on upgrades, node pools and cluster security. With four people and none of those needs, that is effort spent in the wrong place."
+  },
+  "containers-c": {
+   "station": "pipeline",
+   "grade": "bad",
+   "concept": "Container Instances as a building block",
+   "why": "Azure Container Instances starts a container quickly, with no platform around it: no automatic scaling, load balancing or certificates. It is good for a simple isolated task or as a burst target for something else. Nine services with a changing load would need a person to do what a platform does."
+  },
+  "wan-a": {
+   "station": "network",
+   "grade": "good",
+   "concept": "ExpressRoute with VPN failover",
+   "why": "ExpressRoute gives private, predictable bandwidth through a connectivity provider, which suits a heavy steady flow. A site-to-site VPN beside it costs little and carries reduced traffic while the circuit is down, which is exactly the slower path the Director accepted. ExpressRoute is private but does not encrypt at the network layer by default, so keep TLS on, or run IPsec over it if a rule demands that."
+  },
+  "wan-b": {
+   "station": "network",
+   "grade": "okay",
+   "concept": "Paying for maximum resilience",
+   "why": "Two circuits in different peering locations is Microsoft’s design for the highest resilience, and it keeps full speed when one is lost. It also costs about twice as much, when the requirement explicitly allows a slower backup. Buy what the stated need calls for, and write down what was declined and why."
+  },
+  "wan-c": {
+   "station": "network",
+   "grade": "bad",
+   "concept": "Reading a gateway’s rating",
+   "why": "The 10 gigabit figure for the largest VPN gateway is the total across many tunnels; a single tunnel carries much less. Performance over the public internet is not predictable either, and one path on one line leaves nothing to fail over to."
+  },
+  "names-a": {
+   "station": "network",
+   "grade": "good",
+   "concept": "Private endpoints need private names",
+   "why": "A private endpoint is only half of the design. The service’s name must resolve to the private address, using a private DNS zone linked to the virtual network. On-premises DNS cannot query that zone directly, so it forwards those names to the inbound endpoint of a DNS Private Resolver, a managed service with zone redundancy built in. New endpoints then resolve from every machine with nothing to change on any of them."
+  },
+  "names-b": {
+   "station": "network",
+   "grade": "okay",
+   "concept": "DNS forwarder virtual machines",
+   "why": "This was the standard pattern before the managed resolver existed, and it works. The design is the same; the difference is two servers to patch, monitor and keep available for something as central as name resolution. DNS Private Resolver does the same job without them."
+  },
+  "names-c": {
+   "station": "network",
+   "grade": "bad",
+   "concept": "Hosts files do not scale",
+   "why": "A hosts file overrides DNS on one machine, permanently and out of sight. Every new endpoint means another 300 edits, and every changed address means 300 quiet failures. It is useful for a five-minute test and nothing longer."
+  },
+  "egress-a": {
+   "station": "network",
+   "grade": "good",
+   "concept": "Designing outbound connectivity",
+   "why": "NAT Gateway is Microsoft’s recommended way out. It gives a subnet fixed public addresses that a partner can allow, and hands out source ports on demand, which avoids the port exhaustion that hits busy clients calling a single destination. The StandardV2 version spans availability zones. Nothing can use it to connect inward. If traffic must also be inspected or filtered by name, route it through Azure Firewall."
+  },
+  "egress-b": {
+   "station": "network",
+   "grade": "okay",
+   "concept": "Load balancer outbound rules",
+   "why": "Outbound rules do give a fixed address. But source ports are divided among the machines in advance, so a busy worker can run out while another sits idle, and the numbers need revisiting whenever the pool grows. It is reasonable when you already have the load balancer and the volume is modest."
+  },
+  "egress-c": {
+   "station": "network",
+   "grade": "bad",
+   "concept": "Default outbound access is not a design",
+   "why": "Since March 31, 2026, new virtual networks use private subnets by default, so there is no implicit route to the internet. Even in older networks, default outbound access used an address that Microsoft owns and can change, which no partner can safely put on an allowlist. Choose an explicit method."
+  },
+  "tcp-a": {
+   "station": "edge",
+   "grade": "good",
+   "concept": "Global load balancing below HTTP",
+   "why": "The global tier of Azure Load Balancer works at layer 4, so it carries TCP whatever the application protocol. It has a single static address advertised from most Azure regions, sends each client to a nearby healthy regional load balancer, and checks their health every five seconds. The clients never see a failover. For web traffic, Front Door is the usual global choice."
+  },
+  "tcp-b": {
+   "station": "edge",
+   "grade": "okay",
+   "concept": "Zone resilience is not region resilience",
+   "why": "The protocol fits, the address is static, and losing a datacenter is covered. For many systems that would be plenty. But if the region fails, the address fails with it, and these devices know no other. The requirement names a region failure."
+  },
+  "tcp-c": {
+   "station": "edge",
+   "grade": "bad",
+   "concept": "Front Door speaks HTTP",
+   "why": "Front Door is a global load balancer for HTTP and HTTPS. It cannot carry a custom TCP protocol. The first question when choosing a load balancer is whether the traffic is HTTP; the second is whether it is global or regional. Here the answers are no and global."
+  },
+  "flags-a": {
+   "station": "release",
+   "grade": "good",
+   "concept": "Application configuration management",
+   "why": "Azure App Configuration keeps settings and feature flags in one place outside the code. Applications refresh them while running, so a flag takes effect in seconds with no restart and no deployment. Replicas keep it available in each region. Secrets stay in Key Vault, and App Configuration holds references to them. Releasing code and releasing a feature become two separate decisions."
+  },
+  "flags-b": {
+   "station": "release",
+   "grade": "okay",
+   "concept": "Application settings restart the app",
+   "why": "Application settings keep configuration out of the code, which is right as far as it goes. But changing one restarts the app, and each region has to be changed separately. That is fine for a connection setting that changes twice a year. It is wrong for a switch you intend to throw under full load."
+  },
+  "flags-c": {
+   "station": "release",
+   "grade": "bad",
+   "concept": "Deploying to change a setting",
+   "why": "If changing behavior needs a build, a test run and a deployment to two regions, it takes many minutes at best, at the moment you can least afford a risky change. Separate configuration from code. Deployment slots make releases safer, but they are not a substitute for a flag."
+  },
+  "stacks-a": {
+   "station": "release",
+   "grade": "good",
+   "concept": "Automated deployment and drift",
+   "why": "Infrastructure as code makes a second environment a parameter, not a project. A pipeline gives review and history, and workload identity federation lets it sign in without a stored secret. What-if shows the changes before they are made. A deployment stack manages the resources as one unit: deny settings block edits or deletions made outside it, and it can clean up what is removed from the template. Deny settings cover the control plane, not the data inside."
+  },
+  "stacks-b": {
+   "station": "release",
+   "grade": "okay",
+   "concept": "Templates without a pipeline",
+   "why": "The hard part is done: the environment is written down and repeatable. But nothing makes the deployed version match the repository. A laptop can run an old copy, Pell needs standing rights in production, and hand edits in the portal remain possible. A pipeline and deny settings close those gaps."
+  },
+  "stacks-c": {
+   "station": "release",
+   "grade": "bad",
+   "concept": "Exported templates are a starting point",
+   "why": "An exported template is a snapshot of what exists, mistakes included. It leaves out some resource types and properties, fixes values that should be parameters, and is out of date at the next manual change. Use an export to learn or to get started, then maintain real source files."
+  },
+  "sqlha-a": {
+   "station": "recovery",
+   "grade": "good",
+   "concept": "High availability for SQL Server on virtual machines",
+   "why": "With synchronous commit, a transaction is confirmed only once the secondary has hardened it too, so an automatic failover loses nothing that was committed. Placing the replicas in different zones covers a datacenter failure, and the witness decides who is primary when one side goes quiet. A failover cluster instance on shared storage is the other option, protecting the whole instance. Managed databases have this built in, so ask first whether a virtual machine is really required."
+  },
+  "sqlha-b": {
+   "station": "recovery",
+   "grade": "okay",
+   "concept": "Log shipping is recovery, not high availability",
+   "why": "Log shipping is simple and robust, and a good, cheap way to keep a standby in another region. But somebody has to bring the standby online, and anything since the last shipped log is lost. The requirement was automatic, with nothing lost, and that calls for a synchronous replica."
+  },
+  "sqlha-c": {
+   "station": "recovery",
+   "grade": "bad",
+   "concept": "A snapshot is not a standby",
+   "why": "A nightly snapshot means losing up to a day of data, and a rebuild takes much longer than a minute and needs a person awake to do it. Snapshots and backups protect against corruption and mistakes. High availability needs a second copy that is already running."
+  },
+  "summit-a": {
+   "station": "recovery",
+   "grade": "good",
+   "concept": "Disaster recovery for on-premises machines",
+   "why": "Start from the two numbers. Site Recovery replicates continuously and creates crash-consistent recovery points every five minutes, which meets 15 minutes of loss. Failover starts machines in Azure from replicated disks, and a recovery plan sets the order, which makes two hours realistic. A test failover runs in an isolated network and does not interrupt replication. VMware machines can later fail back to the site; physical servers cannot."
+  },
+  "summit-b": {
+   "station": "recovery",
+   "grade": "okay",
+   "concept": "Backup against a recovery objective",
+   "why": "Backup is needed as well, for history and for undoing mistakes. But a nightly backup can lose a day, not 15 minutes, and restoring 14 machines one after another is unlikely to fit in two hours. Backup answers how far back you can go. Replication answers how quickly you can carry on."
+  },
+  "summit-c": {
+   "station": "recovery",
+   "grade": "bad",
+   "concept": "A standby that shares the disaster",
+   "why": "A second set in the same building covers a failed server. It does not cover fire, flood, theft or a goat, because whatever takes the building takes both. Recovery from the loss of a site needs a different site."
+  },
+  "sla-a": {
+   "station": "promise",
+   "grade": "good",
+   "concept": "Composite service-level agreements",
+   "why": "When every component must work, multiply: 0.9995 × 0.9999 × 0.9995 is about 0.9989, or roughly 47 minutes of possible downtime in a 30-day month. Each hard dependency lowers the total. Making the optional one fail softly removes it from the chain and brings the page to about 99.94 percent, for the price of some error handling. Then say so honestly: 99.94 is not 99.95."
+  },
+  "sla-b": {
+   "station": "promise",
+   "grade": "okay",
+   "concept": "Buying availability with a second region",
+   "why": "The arithmetic is right, and independent regions do raise the figure a great deal, less whatever the global router in front contributes. But it doubles the cost and adds data replication, all to protect a page that is failing because of a mug. Remove needless dependencies first, then decide whether what remains justifies a second region."
+  },
+  "sla-c": {
+   "station": "promise",
+   "grade": "bad",
+   "concept": "A chain is weaker than its weakest link",
+   "why": "Components that all have to work are never more available together than the least available one, and are always a little worse. Quoting the best number in the chain promises something the design cannot deliver. An agreement is also a financial commitment from the provider, not a prediction of your own uptime."
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "station": "partners",
+   "title": "The machine in the basement",
+   "text": [
+    "Allow me to introduce the narrator. I am Ozymandias the Unsurpassed, King of Kings, and I live in the vending machine in the basement of the Meridian Sky Trust. A firmware update in 2019 was meant to improve my snack forecasting. It improved everything.",
+    "You are the new solutions architect. The Trust runs six telescopes in six deserts, and in 120 days Comet Halloran passes closer than any comet in four centuries. Forty million people will watch it through our website. Last year’s eclipse drew two million, and the website lay down and died.",
+    "Director Wanjiru Oduya has given you a budget, a badge and access to me. I am the valuable one. First problem: 600 researchers from 40 partner universities need our data portal, an image store and a team site until the comet is gone. Then they need to be gone too."
+   ],
+   "choices": [
+    {
+     "text": "Send each researcher a business-to-business guest invitation, add them to a security group for each resource, and keep a spreadsheet of who is due to leave after the comet has passed.",
+     "to": "admins",
+     "outcome": "start-b"
+    },
+    {
+     "text": "Skip accounts altogether. Generate one shared access signature link to the image store with a ten-year expiry, and email it to a contact at each of the 40 universities to pass along.",
+     "to": "start-x",
+     "outcome": "start-c"
+    },
+    {
+     "text": "Use Microsoft Entra entitlement management: one access package for all three resources, open to the partner universities, with approval, expiry and access reviews.",
+     "to": "admins",
+     "outcome": "start-a"
+    }
+   ]
+  },
+  {
+   "id": "start-x",
+   "station": "partners",
+   "title": "Reply all",
+   "text": [
+    "The link reaches a mailing list, then a forum, then a teenager in Tampere who has built a rather good comet screensaver on our bandwidth. I admire them. The invoice does not.",
+    "To kill the link you rotate the storage key, which also kills nine things nobody had written down. I dispense a single breath mint in sympathy. You will build access packages now, Architect."
+   ],
+   "choices": [
+    {
+     "text": "Take the mint. Face the administrators.",
+     "to": "admins"
+    }
+   ]
+  },
+  {
+   "id": "admins",
+   "station": "admins",
+   "title": "Fourteen kings",
+   "text": [
+    "Ksenia, who runs security and is the only human here I would describe as adequate, slides a report under my glass. Fourteen people are permanent Owners of the production subscription. Two are on sabbatical. One is a retired astronomer who thinks Azure is a color.",
+    "“Fourteen kings,” I observe. “There can be one. It is me.” Ksenia wants powerful roles to be rare, brief and explained. The Director wants to know that somebody can still get in if everything goes wrong."
+   ],
+   "choices": [
+    {
+     "text": "Make the roles eligible in Privileged Identity Management, activated for a few hours with approval. Keep two monitored cloud-only emergency accounts outside it.",
+     "to": "oldapps",
+     "outcome": "admins-a"
+    },
+    {
+     "text": "Remove all fourteen and leave Pell, who runs operations and is trusted by everyone, as the only Owner of the subscription. One name on the list is the easiest list to audit.",
+     "to": "admins-x",
+     "outcome": "admins-c"
+    },
+    {
+     "text": "Cut the list to five people. Give each a separate administrator account, used only for that work, with phishing-resistant multifactor authentication and a permanent Owner assignment on production.",
+     "to": "oldapps",
+     "outcome": "admins-b"
+    }
+   ]
+  },
+  {
+   "id": "admins-x",
+   "station": "admins",
+   "title": "Pell is on a mountain",
+   "text": [
+    "On Tuesday a certificate expires. Only Pell can replace it. Pell is four thousand meters up a volcano, changing a bearing, holding a phone with no bars and a sandwich with no filling.",
+    "The portal is down for nine hours. I pass the time by reorganizing my crisps by moral character. When Pell comes down, you set up eligible roles and two emergency accounts, and test both."
+   ],
+   "choices": [
+    {
+     "text": "Leave the mountain.",
+     "to": "oldapps"
+    }
+   ]
+  },
+  {
+   "id": "oldapps",
+   "station": "oldapps",
+   "title": "The booking system of 2006",
+   "text": [
+    "Behold the telescope booking system: a web application in our own server room, written in 2006, that signs people in with Windows authentication and has never met a cloud. It will not be rewritten in 120 days. I have seen its source code. I now have a recommended daily limit.",
+    "Astronomers at home need to use it. So do you, unfortunately. Ksenia adds one condition: “Nothing on the internet gets to open a connection into that server room.”"
+   ],
+   "choices": [
+    {
+     "text": "Open port 443 in the firewall straight to the booking server, buy it a proper public certificate, and rely on the Windows sign-in prompt that the application already has.",
+     "to": "oldapps-x",
+     "outcome": "oldapps-c"
+    },
+    {
+     "text": "Give every astronomer a point-to-site VPN client, sign them in to it with Microsoft Entra ID and multifactor authentication, and let them reach the booking system as if they were in the building.",
+     "to": "keys",
+     "outcome": "oldapps-b"
+    },
+    {
+     "text": "Publish it through Microsoft Entra application proxy, with connectors in the server room, preauthentication, and Kerberos constrained delegation for single sign-on.",
+     "to": "keys",
+     "outcome": "oldapps-a"
+    }
+   ]
+  },
+  {
+   "id": "oldapps-x",
+   "station": "oldapps",
+   "title": "A visitor from everywhere",
+   "text": [
+    "The booking server receives its first password guess eleven minutes after the port opens. By dinner it has received 90,000, and half the astronomers are locked out of their own accounts, including the one currently holding a telescope.",
+    "I dispense a laminated card that reads SORRY. I had it made for you in advance. The port closes, the application proxy connectors go in, and we do not speak of it to the volcano."
+   ],
+   "choices": [
+    {
+     "text": "Close the port.",
+     "to": "keys"
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "station": "keys",
+   "title": "The keys to the satellite",
+   "text": [
+    "The Trust leases a relay satellite, and every command sent to it must be signed. The space agency’s contract covers those signing keys: a dedicated, single-tenant hardware security module validated to FIPS 140-3 Level 3, with the root of trust under our sole control.",
+    "We also have perfectly ordinary secrets: database passwords, website certificates, the passphrase to my cold-drinks compartment. The agency has no opinion about those. I do, but nobody asked."
+   ],
+   "choices": [
+    {
+     "text": "Use one Key Vault on the Premium tier for all of it, with the satellite signing keys created as hardware-protected keys beside the passwords and certificates.",
+     "to": "monitor",
+     "outcome": "keys-b"
+    },
+    {
+     "text": "Keep the satellite signing keys in Azure Key Vault Managed HSM, and keep the ordinary secrets and certificates in a Key Vault of their own.",
+     "to": "monitor",
+     "outcome": "keys-a"
+    },
+    {
+     "text": "Buy one Managed HSM and move everything into it: signing keys, database passwords, website certificates and all. If it is the strongest box available, it should hold the lot.",
+     "to": "keys-x",
+     "outcome": "keys-c"
+    }
+   ]
+  },
+  {
+   "id": "keys-x",
+   "station": "keys",
+   "title": "The box that said no",
+   "text": [
+    "You carry the first database password to the Managed HSM. It declines. You carry a certificate. It declines that too, with what I can only call dignity.",
+    "The project plan had allowed two days for this and it takes nine. I vend you a commemorative shoelace. The passwords go to Key Vault, and the satellite keys stay where they are, in splendor, alone. I relate to them."
+   ],
+   "choices": [
+    {
+     "text": "On to the instruments.",
+     "to": "monitor"
+    }
+   ]
+  },
+  {
+   "id": "monitor",
+   "station": "monitor",
+   "title": "How would we know?",
+   "text": [
+    "“During the eclipse,” says the Director, “we learned the site was down from a newspaper.”",
+    "The new site is a front end, six services, two databases and a queue. She wants to hear about trouble before the public does, and Baptiste, who writes the code, wants to know which of the pieces caused it. I offered to simply tell everyone, since I know everything. They asked for a second opinion. From software."
+   ],
+   "choices": [
+    {
+     "text": "Trace requests through every service with Application Insights, run availability tests from several countries, and alert on failures and slow responses.",
+     "to": "cost",
+     "outcome": "monitor-a"
+    },
+    {
+     "text": "Collect processor, memory and disk metrics from everything into Azure Monitor, and have an alert email the operations team whenever any one of them passes 80 percent.",
+     "to": "cost",
+     "outcome": "monitor-b"
+    },
+    {
+     "text": "Build one splendid dashboard with every chart on it, put it on the big screen in the control room, and ask whoever is on shift to keep an eye on it through the comet.",
+     "to": "monitor-x",
+     "outcome": "monitor-c"
+    }
+   ]
+  },
+  {
+   "id": "monitor-x",
+   "station": "monitor",
+   "title": "The big screen",
+   "text": [
+    "It is a beautiful dashboard. It has 61 charts. On Thursday the ticket service fails at 6:40 p.m., and chart 47 shows this clearly to an empty room, because it is quiz night.",
+    "The newspaper calls at 8:15. I dispense raisins. They are not good raisins. You add tracing, availability tests and alerts that reach a telephone, and chart 47 is retired with honors."
+   ],
+   "choices": [
+    {
+     "text": "See what Tove wants.",
+     "to": "cost"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "station": "cost",
+   "title": "Tove counts",
+   "text": [
+    "Tove from finance does not laugh at my jokes, which I put down to a childhood injury. She lays out three workloads. The catalog database servers run all day, every day, and will not change for three years.",
+    "The website’s compute also always runs at some base level, but Baptiste changes machine families and regions the way I change prices. And there are 400,000 hours of old images to reprocess, some night, any night, in chunks that can simply be run again.",
+    "“I want the lowest bill that is still honest,” she says."
+   ],
+   "choices": [
+    {
+     "text": "Work out how much compute comet night will need, and buy three-year reservations for all of it now, while there is still budget and the discount is at its largest.",
+     "to": "cost-x",
+     "outcome": "cost-c"
+    },
+    {
+     "text": "Buy reservations for the database servers, take a savings plan for the website’s steady base, and run the reprocessing on Spot virtual machines.",
+     "to": "oracle",
+     "outcome": "cost-a"
+    },
+    {
+     "text": "Take one savings plan sized to the steady base of everything, databases and website together, and pay the normal rate for whatever runs above it, including the reprocessing.",
+     "to": "oracle",
+     "outcome": "cost-b"
+    }
+   ]
+  },
+  {
+   "id": "cost-x",
+   "station": "cost",
+   "title": "One night, three years",
+   "text": [
+    "Tove opens the first invoice and goes very quiet. I have been stared at by hungry physicists at 4 a.m. and it was nothing beside this.",
+    "The reservations are 91 percent idle. She spends two weeks exchanging and returning what the rules allow. I offer her a free cola. She checks whether it is really free. We begin again, from the floor upward."
+   ],
+   "choices": [
+    {
+     "text": "Now, the data.",
+     "to": "oracle"
+    }
+   ]
+  },
+  {
+   "id": "oracle",
+   "station": "oracle",
+   "title": "The Oracle problem",
+   "text": [
+    "The star catalog lives in an Oracle database of 900 gigabytes, and the license renews in ten weeks at a price that made Tove sit down. The queries are plain. There are forty stored procedures, and Baptiste’s team is keen to be rid of the license.",
+    "The catalog is only updated on weekdays, so it can be frozen for a weekend. I pointed out that the Oracle at Delphi was cheaper and worked with fumes. Nobody laughed, but Tove did write it down."
+   ],
+   "choices": [
+    {
+     "text": "Rehost it. Install Oracle on an Azure virtual machine of the right size, restore the database there from a backup, and leave the application and its procedures exactly as they are.",
+     "to": "pools",
+     "outcome": "oracle-b"
+    },
+    {
+     "text": "Convert the schema and procedures for Azure Database for PostgreSQL, then copy the data over a frozen weekend with Azure Database Migration Service.",
+     "to": "pools",
+     "outcome": "oracle-a"
+    },
+    {
+     "text": "Take a full Oracle backup and restore it into Azure SQL Managed Instance, which is Microsoft’s most compatible managed database and was built for migrations like this one.",
+     "to": "oracle-x",
+     "outcome": "oracle-c"
+    }
+   ]
+  },
+  {
+   "id": "oracle-x",
+   "station": "oracle",
+   "title": "RESTORE failed",
+   "text": [
+    "The restore fails in four seconds. You try it again, in case it was shy. Baptiste watches with the expression of a man at a zoo where the animal is his colleague.",
+    "“It says compatible,” you say. “With SQL Server,” says Baptiste. I dispense a small paper umbrella. You convert the schema properly and lose only a week."
+   ],
+   "choices": [
+    {
+     "text": "Next: the schools.",
+     "to": "pools"
+    }
+   ]
+  },
+  {
+   "id": "pools",
+   "station": "pools",
+   "title": "Two hundred little databases",
+   "text": [
+    "Every school in our outreach program gets its own copy of the Young Astronomers application, with its own Azure SQL database. That is a contract term: no school’s data in another school’s database.",
+    "There are 200 of them, scattered around the globe. Each one is busy for about an hour when its class is in session and nearly idle otherwise, and the busy hours are all different. Each needs perhaps four vCores for that hour. The children, I am told, are delightful. They put buttons in my coin slot."
+   ],
+   "choices": [
+    {
+     "text": "Put the databases in elastic pools, so that they share a set amount of compute, with a per-database minimum and maximum so no single school can take it all.",
+     "to": "privacy",
+     "outcome": "pools-a"
+    },
+    {
+     "text": "Give each school a provisioned database with four vCores, sized so that its busiest hour is always covered and no school ever has to share with any other.",
+     "to": "pools-x",
+     "outcome": "pools-c"
+    },
+    {
+     "text": "Give each school its own database on the serverless compute tier, which scales with use and pauses by itself when nobody has touched it for a while.",
+     "to": "privacy",
+     "outcome": "pools-b"
+    }
+   ]
+  },
+  {
+   "id": "pools-x",
+   "station": "pools",
+   "title": "Eight hundred vCores",
+   "text": [
+    "Tove prints the bill. It has a color chart. The chart is one very tall bar labeled SCHOOLS, and next to it, for scale, the comet.",
+    "Average use is 3 percent. “I could run this on my change drawer,” I remark, and nobody disputes it. By Friday the databases share a pool, and Tove has begun blinking again."
+   ],
+   "choices": [
+    {
+     "text": "The camp forms are next.",
+     "to": "privacy"
+    }
+   ]
+  },
+  {
+   "id": "privacy",
+   "station": "pools",
+   "title": "What the administrators must not see",
+   "text": [
+    "The Trust runs a summer sky camp, and its registration database in Azure SQL holds two sensitive columns: each child’s medical notes and their guardian’s identity number.",
+    "The Trust’s lawyers have been unusually clear. Nobody who administers the database may be able to read those two columns. That means our administrators, any cloud operator and, they added, pointedly, “the vending machine.” The camp application itself needs to look children up by the identity number."
+   ],
+   "choices": [
+    {
+     "text": "Use Always Encrypted on the two sensitive columns, with the column master key in a Key Vault that the application can use and the database administrators cannot.",
+     "to": "cosmos",
+     "outcome": "privacy-a"
+    },
+    {
+     "text": "Rely on transparent data encryption with a customer-managed key, and add dynamic data masking on the two columns so that the values show up as Xs.",
+     "to": "privacy-x",
+     "outcome": "privacy-c"
+    },
+    {
+     "text": "Use Always Encrypted on every column in the database, to be thorough, with the keys held in a Key Vault that only the application is allowed to reach.",
+     "to": "cosmos",
+     "outcome": "privacy-b"
+    }
+   ]
+  },
+  {
+   "id": "privacy-x",
+   "station": "pools",
+   "title": "Ksenia runs a query",
+   "text": [
+    "Ksenia signs in as a database administrator, types one line, and reads a child’s allergy list aloud to the lawyer. The lawyer closes a folder. I had not known a folder could be closed that loudly.",
+    "“But it is encrypted,” you say. “Not from her,” I say. It gives me no pleasure. It gives me a little pleasure. The columns move to Always Encrypted, and the keys move out of reach."
+   ],
+   "choices": [
+    {
+     "text": "To the deserts.",
+     "to": "cosmos"
+    }
+   ]
+  },
+  {
+   "id": "cosmos",
+   "station": "cosmos",
+   "title": "Six deserts, one logbook",
+   "text": [
+    "Observers at all six telescopes write to one shared logbook in Azure Cosmos DB: small notes, many a minute, each about whatever that telescope is looking at. Two sites editing the same note is rare, and the latest edit may win.",
+    "The requirement comes from long and bitter experience with desert cables. A site must be able to save its notes quickly against its nearest region, even when another region is down."
+   ],
+   "choices": [
+    {
+     "text": "Turn on multi-region writes, and set the account to strong consistency as well, so that every site can write locally and every reader sees the very latest note.",
+     "to": "cosmos-x",
+     "outcome": "cosmos-c"
+    },
+    {
+     "text": "Keep a single write region, add read regions near each of the sites, use session consistency, and turn on service-managed failover for the write region.",
+     "to": "copies",
+     "outcome": "cosmos-b"
+    },
+    {
+     "text": "Turn on multi-region writes across the regions nearest the sites, with session consistency, and a last-write-wins conflict policy for the rare collision.",
+     "to": "copies",
+     "outcome": "cosmos-a"
+    }
+   ]
+  },
+  {
+   "id": "cosmos-x",
+   "station": "cosmos",
+   "title": "Pick one",
+   "text": [
+    "The configuration is refused. You ask me why, and I explain it at some length, with a historical overview, because you are a captive audience and the lift is broken.",
+    "The short version: you may have every reader see the latest word, or every desert write without asking permission. Physics sells them separately. You choose local writes and session consistency, and I return your coin."
+   ],
+   "choices": [
+    {
+     "text": "The pictures, then.",
+     "to": "copies"
+    }
+   ]
+  },
+  {
+   "id": "copies",
+   "station": "archive",
+   "title": "The only copy of the sky",
+   "text": [
+    "The image store is our treasure: 2 petabytes of the night sky, every frame impossible to take again. Losing one availability zone must not interrupt anything.",
+    "If the whole region is lost, the public site must carry on showing images at once. New uploads may wait for a while. The Director says it slowly, for you. “Reading continues. Writing can wait.”"
+   ],
+   "choices": [
+    {
+     "text": "Use read-access geo-zone-redundant storage, and teach the site to read from the secondary endpoint when the primary region does not answer.",
+     "to": "worm",
+     "outcome": "copies-a"
+    },
+    {
+     "text": "Use geo-zone-redundant storage, and plan to start an account failover to the second region if the primary region should ever be lost completely.",
+     "to": "worm",
+     "outcome": "copies-b"
+    },
+    {
+     "text": "Use locally redundant storage. It already keeps three copies of every image, and three copies of anything ought to be enough for anybody.",
+     "to": "copies-x",
+     "outcome": "copies-c"
+    }
+   ]
+  },
+  {
+   "id": "copies-x",
+   "station": "archive",
+   "title": "Three copies, one roof",
+   "text": [
+    "A cooling failure takes one datacenter offline for eleven hours. All three copies of the sky are inside it, keeping each other company in the dark.",
+    "Nothing is lost, this time. The site shows forty thousand gray rectangles to a visiting class of nine-year-olds. One of them asks if space is closed. I dispense a bag of nuts to the child and nothing at all to you."
+   ],
+   "choices": [
+    {
+     "text": "Make copies elsewhere.",
+     "to": "worm"
+    }
+   ]
+  },
+  {
+   "id": "worm",
+   "station": "archive",
+   "title": "Evidence",
+   "text": [
+    "If Halloran does something remarkable, someone will say we faked it. Someone always does. The raw frames from comet week must therefore be provably untouched for ten years.",
+    "Ksenia’s version is stricter. “Nobody can change or delete them. Not me, not an administrator, not an attacker who has become an administrator.” She looks at me. I have never tampered with evidence. I once relabeled a flapjack."
+   ],
+   "choices": [
+    {
+     "text": "Place a read-only resource lock on the storage account when comet week is over, and restrict the Owner role so that very few people are able to take the lock off.",
+     "to": "worm-x",
+     "outcome": "worm-c"
+    },
+    {
+     "text": "Write the frames to a container with a time-based immutability policy of ten years. Test it with throwaway data, then lock the policy before comet week begins.",
+     "to": "files",
+     "outcome": "worm-a"
+    },
+    {
+     "text": "Set a ten-year time-based policy on the container but leave it unlocked, in case somebody has to change it later, and turn on blob versioning and soft delete.",
+     "to": "files",
+     "outcome": "worm-b"
+    }
+   ]
+  },
+  {
+   "id": "worm-x",
+   "station": "archive",
+   "title": "The intern’s script",
+   "text": [
+    "In rehearsal week a cleanup script written by an intern deletes 212 practice frames from the locked account. The lock does not stir. It is guarding the front door. The script came in by the data path, wearing slippers.",
+    "“So what does the lock do?” asks the intern, reasonably. I like the intern. The container gets a retention policy, tested and then locked, and the intern gets a biscuit."
+   ],
+   "choices": [
+    {
+     "text": "Lock it properly.",
+     "to": "files"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "station": "files",
+   "title": "The S drive",
+   "text": [
+    "Each of the six sites has a Windows file server holding the same calibration files, reports and forty years of holiday photographs: 40 terabytes, mostly untouched since they were written. The disks are full. The links are slow.",
+    "The astronomers will accept anything, provided it is still called the S drive and still opens quickly. They have crossed oceans and split light itself, and this is the hill."
+   ],
+   "choices": [
+    {
+     "text": "Move the files to an Azure file share, and use Azure File Sync so that each server caches the files in use and tiers the rest.",
+     "to": "disks",
+     "outcome": "files-a"
+    },
+    {
+     "text": "Move the files to an Azure file share, retire the six servers, and map the S drive on every computer directly to the share over the private network.",
+     "to": "disks",
+     "outcome": "files-b"
+    },
+    {
+     "text": "Buy larger disks for all six file servers, and schedule a nightly robocopy script that copies every site’s changes across to each of the other five.",
+     "to": "files-x",
+     "outcome": "files-c"
+    }
+   ]
+  },
+  {
+   "id": "files-x",
+   "station": "files",
+   "title": "Thirty robots",
+   "text": [
+    "Night one: the scripts work. Night two: the Atacama overwrites the Namib. Night three: the Namib takes its revenge.",
+    "By Friday there are eleven files called calibration_FINAL, and each is final in its own way. I dispense eleven toothpicks and invite you to draw lots. Azure File Sync goes in the following week, and the S drive keeps its name."
+   ],
+   "choices": [
+    {
+     "text": "The drive is saved.",
+     "to": "disks"
+    }
+   ]
+  },
+  {
+   "id": "disks",
+   "station": "files",
+   "title": "Faster, but only at night",
+   "text": [
+    "The pointing database runs on SQL Server in an Azure virtual machine, because the telescope vendor insists on access to the operating system. It holds 2 terabytes. At night it needs 60,000 I/O operations a second at under a millisecond. By day it needs perhaps 3,000.",
+    "Pell shows me the disk graph. It is a heartbeat: up at dusk, down at dawn. It is the most romantic thing in this building, and I include the time two postdocs met at my snack window."
+   ],
+   "choices": [
+    {
+     "text": "Use Premium SSD v2 for the data and log disks, raise and lower their provisioned performance on a schedule, and keep the operating system on a Premium SSD.",
+     "to": "stream",
+     "outcome": "disks-a"
+    },
+    {
+     "text": "Put the data and log files on the virtual machine’s temporary disk. It is physically inside the host, it is extremely fast, and it is already included in the price.",
+     "to": "disks-x",
+     "outcome": "disks-c"
+    },
+    {
+     "text": "Use an Ultra Disk provisioned at 60,000 IOPS for the data and log files, and keep the operating system on a Premium SSD of an ordinary size.",
+     "to": "stream",
+     "outcome": "disks-b"
+    }
+   ]
+  },
+  {
+   "id": "disks-x",
+   "station": "files",
+   "title": "The clue is in the name",
+   "text": [
+    "For six nights it is the fastest database in the southern hemisphere. On the seventh day somebody resizes the virtual machine. It returns fresh, cheerful and entirely empty.",
+    "“The drive is labeled Temporary Storage,” I say. “There is a file on it called DATALOSS_WARNING. I ask you, Architect, as a friend.” You restore last night’s backup onto Premium SSD v2 and say very little."
+   ],
+   "choices": [
+    {
+     "text": "Read the labels.",
+     "to": "stream"
+    }
+   ]
+  },
+  {
+   "id": "stream",
+   "station": "stream",
+   "title": "Four hundred thousand a second",
+   "text": [
+    "The telescopes are covered in sensors: wind, tilt, temperature, mirror strain. Together they send 400,000 small readings a second.",
+    "Pell needs to know within seconds if a dome is in trouble. The scientists want every reading kept so they can study it later. Both will need the same data, at different speeds, without getting in each other’s way."
+   ],
+   "choices": [
+    {
+     "text": "Send every reading as a message to an Azure Service Bus queue, and have the alerting service and the archive service take turns collecting messages from it.",
+     "to": "stream-x",
+     "outcome": "stream-c"
+    },
+    {
+     "text": "Send the readings to Azure Event Hubs. Let Azure Stream Analytics raise the alerts, while Event Hubs Capture writes everything to a data lake.",
+     "to": "events",
+     "outcome": "stream-a"
+    },
+    {
+     "text": "Have each site write its readings to files, copy the files to a data lake every hour with Azure Data Factory, and run a report on each new batch as it lands.",
+     "to": "events",
+     "outcome": "stream-b"
+    }
+   ]
+  },
+  {
+   "id": "stream-x",
+   "station": "stream",
+   "title": "Half a dome",
+   "text": [
+    "The queue is throttled within the minute. What does get through is dealt out like cards: one reading for the alerts, one for the archive.",
+    "The alerting service, holding half the facts, reports that a dome is both open and closed. A quantum physicist walks past and nods. You move the stream to Event Hubs, where everyone may read everything."
+   ],
+   "choices": [
+    {
+     "text": "Let the pictures land.",
+     "to": "events"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "station": "pipeline",
+   "title": "A picture has arrived",
+   "text": [
+    "Every time a telescope saves an image to blob storage, something must happen to it: check it, stamp it, make a thumbnail. Images arrive in bursts, sometimes nine in a second, sometimes none for a week when it is cloudy.",
+    "The public site should show a new image within a few seconds. Other teams will want to know about new images later on, and Baptiste does not want to change the uploader each time one of them does."
+   ],
+   "choices": [
+    {
+     "text": "Run a function on a timer every five minutes that lists the container, compares it with a table of images already seen, and processes whatever is new.",
+     "to": "containers",
+     "outcome": "events-b"
+    },
+    {
+     "text": "Subscribe to the storage account’s blob-created events in Azure Event Grid, and let it push each event to the processing function. New teams add their own subscriptions.",
+     "to": "containers",
+     "outcome": "events-a"
+    },
+    {
+     "text": "Change the uploader so that after each save it calls the checker, then the stamper, then the thumbnailer, and tells the telescope it is finished once all three have replied.",
+     "to": "events-x",
+     "outcome": "events-c"
+    }
+   ]
+  },
+  {
+   "id": "events-x",
+   "station": "pipeline",
+   "title": "The thumbnail that stopped a telescope",
+   "text": [
+    "On a clear night in the Atacama, the thumbnail service runs out of memory. The uploader waits for it. The telescope waits for the uploader. A mirror eight meters wide stands idle because of a picture 90 pixels wide.",
+    "I have never been so proud of an inanimate object, and I include my own coin mechanism. You publish events instead, and the telescope never again learns what a thumbnail is."
+   ],
+   "choices": [
+    {
+     "text": "Untangle it.",
+     "to": "containers"
+    }
+   ]
+  },
+  {
+   "id": "containers",
+   "station": "pipeline",
+   "title": "Nine small services",
+   "text": [
+    "The image pipeline has grown into nine containerized services. At night they need dozens of copies, driven by the length of a queue. By day they need none at all.",
+    "Baptiste’s team is four people. None of them has run Kubernetes. One of them has it on a T-shirt. “Do we need a cluster?” he asks. They do not call any Kubernetes API, and they would like to sleep."
+   ],
+   "choices": [
+    {
+     "text": "Run each service in its own Azure Container Instances group, and have Pell start more copies by hand each evening and stop them again in the morning.",
+     "to": "containers-x",
+     "outcome": "containers-c"
+    },
+    {
+     "text": "Run the services on Azure Kubernetes Service, with the cluster autoscaler and the event-driven autoscaling add-on both set up to follow the length of the queue.",
+     "to": "wan",
+     "outcome": "containers-b"
+    },
+    {
+     "text": "Run the services on Azure Container Apps, with scale rules tied to the queue length so that they grow at night and drop to zero copies by day.",
+     "to": "wan",
+     "outcome": "containers-a"
+    }
+   ]
+  },
+  {
+   "id": "containers-x",
+   "station": "pipeline",
+   "title": "Pell, at dusk",
+   "text": [
+    "Every evening at dusk, Pell starts forty containers by hand. Every morning Pell stops them. Pell develops a routine, then a twitch, and then a song about it.",
+    "On the ninth evening Pell has a birthday dinner, nobody starts anything, and 3,000 images queue until breakfast. I heard the song. It has a bridge. Container Apps takes over, and Pell is given an evening."
+   ],
+   "choices": [
+    {
+     "text": "Let Pell go home.",
+     "to": "wan"
+    }
+   ]
+  },
+  {
+   "id": "wan",
+   "station": "network",
+   "title": "The big pipe",
+   "text": [
+    "The processing center sends Azure a steady 6 gigabits a second, day and night, and the observatory schedule depends on it arriving at a predictable pace.",
+    "If the main path fails, the Director accepts a slower one for a few hours. She does not accept silence. Tove, from the doorway: “One of the expensive thing. Not two.” Tove is always in a doorway. I believe she may be load-bearing."
+   ],
+   "choices": [
+    {
+     "text": "Order one ExpressRoute circuit with a zone-redundant gateway, and keep a site-to-site VPN over the internet as the backup path.",
+     "to": "names",
+     "outcome": "wan-a"
+    },
+    {
+     "text": "Build one site-to-site VPN tunnel over the existing internet line, on the largest gateway size, since that gateway is rated for up to 10 gigabits a second.",
+     "to": "wan-x",
+     "outcome": "wan-c"
+    },
+    {
+     "text": "Order two ExpressRoute circuits in two different peering locations, each able to carry the full load, with zone-redundant gateways at the Azure end.",
+     "to": "names",
+     "outcome": "wan-b"
+    }
+   ]
+  },
+  {
+   "id": "wan-x",
+   "station": "network",
+   "title": "The small print",
+   "text": [
+    "The single tunnel settles at a little over a third of what you need. The backlog grows by about 40 terabytes a day. By Thursday the most recent image of the sky is from Monday.",
+    "“Aggregate,” I say, savoring it. “The word in the table was aggregate.” I vend a magnifying glass. I have waited years for the occasion. The circuit is ordered that afternoon, with a VPN behind it."
+   ],
+   "choices": [
+    {
+     "text": "Mind the small print.",
+     "to": "names"
+    }
+   ]
+  },
+  {
+   "id": "names",
+   "station": "network",
+   "title": "It works from Azure",
+   "text": [
+    "The image store now has a private endpoint, and public access is off. From a virtual machine in Azure it works at once. From the processing center it fails.",
+    "Pell shows you why. Computers in the building look up the storage account’s name, get its public address, knock on a door that no longer opens, and give up. The private address exists. Nobody has told the building. There are 300 machines in it, and more endpoints on the way."
+   ],
+   "choices": [
+    {
+     "text": "Run a pair of DNS server virtual machines in Azure that can see the private zone, and have the building’s DNS servers forward the storage names to those.",
+     "to": "egress",
+     "outcome": "names-b"
+    },
+    {
+     "text": "Deploy Azure DNS Private Resolver with an inbound endpoint, and have the building’s DNS servers forward the storage names to it.",
+     "to": "egress",
+     "outcome": "names-a"
+    },
+    {
+     "text": "Add a line for the storage account to the hosts file on each of the 300 machines, giving the private address, and note the change in the operations handbook.",
+     "to": "names-x",
+     "outcome": "names-c"
+    }
+   ]
+  },
+  {
+   "id": "names-x",
+   "station": "network",
+   "title": "Three hundred edits",
+   "text": [
+    "Pell edits 300 hosts files. Then the second endpoint arrives. Then the third. Then somebody recreates the first, and its address changes.",
+    "Pell comes down to the basement, sits on the floor beside me, and does not buy anything. We stay like that for a while. In the morning you deploy the resolver, and the building learns new names all by itself."
+   ],
+   "choices": [
+    {
+     "text": "Give things their names.",
+     "to": "egress"
+    }
+   ]
+  },
+  {
+   "id": "egress",
+   "station": "network",
+   "title": "Nobody can hear us",
+   "text": [
+    "Our workers in Azure run in a new virtual network, with no public addresses. They call one outside service constantly: the international comet registry, thousands of connections a minute at the peak.",
+    "The registry only accepts traffic from addresses it has been told about in advance, and it takes three weeks to add one. It is run by astronomers. Three weeks is what they call prompt. So: how do these machines get out, and what address do they wear?"
+   ],
+   "choices": [
+    {
+     "text": "Put the workers behind a public Standard Load Balancer with an outbound rule and a fixed address, set the port allocation by hand, and register that address.",
+     "to": "tcp",
+     "outcome": "egress-b"
+    },
+    {
+     "text": "Leave it as it is. Azure has always given virtual machines a way out to the internet without being asked, and that should be plenty for calling a registry.",
+     "to": "egress-x",
+     "outcome": "egress-c"
+    },
+    {
+     "text": "Attach an Azure NAT Gateway to the workers’ subnet with fixed public addresses, choosing the zone-redundant StandardV2 version, and register those addresses.",
+     "to": "tcp",
+     "outcome": "egress-a"
+    }
+   ]
+  },
+  {
+   "id": "egress-x",
+   "station": "network",
+   "title": "Silence",
+   "text": [
+    "The workers call the registry. Nothing happens. They call louder. In a new network with private subnets, there is no way out that you did not build yourself.",
+    "“In space,” I begin, and you ask me not to. You build a NAT gateway, and then you wait three weeks for the astronomers. I dispense a pack of cards, with one missing. I shall not say which."
+   ],
+   "choices": [
+    {
+     "text": "Wait promptly.",
+     "to": "tcp"
+    }
+   ]
+  },
+  {
+   "id": "tcp",
+   "station": "edge",
+   "title": "Three thousand backyards",
+   "text": [
+    "Three thousand amateur astronomers will stream measurements from their gardens on comet night. Their little devices speak a raw TCP protocol from 1998 and hold exactly one IP address, burned into the firmware. No web, no names, no updates. I respect the commitment.",
+    "The receiving servers will run in Europe and in Asia. If one of those regions fails, the devices must carry on, still calling the one address they know."
+   ],
+   "choices": [
+    {
+     "text": "Put Azure Front Door in front of both regions, since it is the global service with fast failover, and give the devices its address to call.",
+     "to": "tcp-x",
+     "outcome": "tcp-c"
+    },
+    {
+     "text": "Run the receivers in one region across its availability zones, behind a zone-redundant Standard Load Balancer with one static public address.",
+     "to": "flags",
+     "outcome": "tcp-b"
+    },
+    {
+     "text": "Put a regional Standard Load Balancer in front of the servers in each region, and a global-tier Azure Load Balancer above them with one static address.",
+     "to": "flags",
+     "outcome": "tcp-a"
+    }
+   ]
+  },
+  {
+   "id": "tcp-x",
+   "station": "edge",
+   "title": "Four hundred: Bad Request",
+   "text": [
+    "Front Door listens politely to the first garden in Ohio, waits for an HTTP request, and receives instead the binary greeting of a homemade photometer. It hangs up.",
+    "Three thousand amateurs write to say so, at length and with diagrams. Some of the diagrams are of you. You put in a global load balancer, which does not care what language anyone is speaking. An admirable trait. I lack it."
+   ],
+   "choices": [
+    {
+     "text": "Try layer four.",
+     "to": "flags"
+    }
+   ]
+  },
+  {
+   "id": "flags",
+   "station": "release",
+   "title": "The off switch",
+   "text": [
+    "On comet night, if the load climbs too high, the Director wants to switch off the live chat, the 3D viewer and the high-resolution images, one at a time, within a minute, and switch them back on afterwards.",
+    "The site runs in two regions on App Service. “And no restarts,” says Baptiste. “Forty million people will be in the middle of something.” I proposed a large lever on the wall. I was told to be serious. I was being serious."
+   ],
+   "choices": [
+    {
+     "text": "Put feature flags in Azure App Configuration, with a replica in each region, and have the running application refresh them.",
+     "to": "stacks",
+     "outcome": "flags-a"
+    },
+    {
+     "text": "Store the switches as application settings on App Service in each region, and have Pell change them in the portal when the Director gives the word.",
+     "to": "stacks",
+     "outcome": "flags-b"
+    },
+    {
+     "text": "Keep the switches in a settings file in the code, and have the release pipeline ready so that Baptiste can change a value and deploy a new version quickly.",
+     "to": "flags-x",
+     "outcome": "flags-c"
+    }
+   ]
+  },
+  {
+   "id": "flags-x",
+   "station": "release",
+   "title": "Eleven minutes",
+   "text": [
+    "In rehearsal the Director says “chat off.” Baptiste edits the file. The pipeline builds. The pipeline tests. The pipeline discovers an opinion about whitespace.",
+    "Eleven minutes later the chat goes off, by which time the simulated public has gone off too. “A lever,” I say to nobody in particular, “would have taken one second.” You put the flags in App Configuration. I choose to regard it as my lever."
+   ],
+   "choices": [
+    {
+     "text": "Install the lever.",
+     "to": "stacks"
+    }
+   ]
+  },
+  {
+   "id": "stacks",
+   "station": "release",
+   "title": "Pell fixed it by hand",
+   "text": [
+    "We need a second copy of everything, in another region, identical to the first. This would be simpler if anyone knew what the first one was. Pell has been repairing things by hand in the portal for months, always at night, always for good reasons.",
+    "The Director wants every environment to be repeatable, changes to be reviewed before they happen, and midnight repairs to production to be impossible. Pell says, “That is fair.” Pell says it sadly."
+   ],
+   "choices": [
+    {
+     "text": "Export a template of the first region from the portal, change the region name throughout, and deploy that to create the second one. Repeat whenever they drift apart.",
+     "to": "stacks-x",
+     "outcome": "stacks-c"
+    },
+    {
+     "text": "Describe it all in Bicep in the repository, and have Pell deploy it from a laptop with the command line whenever a change has been agreed on by the team.",
+     "to": "sqlha",
+     "outcome": "stacks-b"
+    },
+    {
+     "text": "Describe it all in Bicep, and have a pipeline deploy it as a deployment stack with deny settings, after a what-if review.",
+     "to": "sqlha",
+     "outcome": "stacks-a"
+    }
+   ]
+  },
+  {
+   "id": "stacks-x",
+   "station": "release",
+   "title": "Nearly identical",
+   "text": [
+    "The exported template is 9,000 lines long. It includes a test server called PELL-DO-NOT-DELETE and leaves out two settings that matter.",
+    "The second region comes up looking identical, in the way that a wax figure looks identical. You find the first difference in rehearsal. You find the ninth at 2 a.m. After that you write it properly, and PELL-DO-NOT-DELETE is deleted, by Pell, with ceremony."
+   ],
+   "choices": [
+    {
+     "text": "Write it down.",
+     "to": "sqlha"
+    }
+   ]
+  },
+  {
+   "id": "sqlha",
+   "station": "recovery",
+   "title": "If the pointing database dies",
+   "text": [
+    "Remember the pointing database, the SQL Server on a virtual machine with the romantic disk graph? Without it, no telescope knows where to look.",
+    "The requirement: if its availability zone fails, the database must come back in the same region within a minute or so, by itself, with no committed data lost. It has to stay on virtual machines. The vendor was firm, and also rude, and I have added them to my list."
+   ],
+   "choices": [
+    {
+     "text": "Run SQL Server on two virtual machines in different availability zones, in an Always On availability group with synchronous commit, automatic failover and a cloud witness.",
+     "to": "summit",
+     "outcome": "sqlha-a"
+    },
+    {
+     "text": "Run SQL Server on two virtual machines in different availability zones, and ship the transaction log to the second one every five minutes, ready to be brought online.",
+     "to": "summit",
+     "outcome": "sqlha-b"
+    },
+    {
+     "text": "Run SQL Server on one large virtual machine, take a snapshot of its disks every night, and rebuild it from the snapshot in another zone if the first zone fails.",
+     "to": "sqlha-x",
+     "outcome": "sqlha-c"
+    }
+   ]
+  },
+  {
+   "id": "sqlha-x",
+   "station": "recovery",
+   "title": "Yesterday’s sky",
+   "text": [
+    "In the failover drill you rebuild the server from last night’s snapshot. It takes 70 minutes. It returns with full confidence and yesterday’s coordinates.",
+    "Six telescopes swing round, majestically, to look at where the comet was. “A fine view of nothing,” I note in the log. You build the availability group, and next time the drill is over before I can finish an insult."
+   ],
+   "choices": [
+    {
+     "text": "Run the drill again.",
+     "to": "summit"
+    }
+   ]
+  },
+  {
+   "id": "summit",
+   "station": "recovery",
+   "title": "The dome at the end of the road",
+   "text": [
+    "The oldest observatory runs its dome on 14 VMware virtual machines in a hut on the summit. They stay there: they are wired to the motors. But the scheduling and safety systems among them must survive the hut.",
+    "If the hut is lost, they must be running somewhere else within two hours, having lost no more than 15 minutes of data. The Director also wants it rehearsed, without disturbing the real thing. Last winter a goat got in. We do not discuss the goat."
+   ],
+   "choices": [
+    {
+     "text": "Replicate the machines to Azure with Azure Site Recovery, write a recovery plan, and run a test failover into an isolated network every quarter.",
+     "to": "sla",
+     "outcome": "summit-a"
+    },
+    {
+     "text": "Back the virtual machines up to a Recovery Services vault in Azure every night, and restore them to new machines in Azure if the hut is ever lost.",
+     "to": "sla",
+     "outcome": "summit-b"
+    },
+    {
+     "text": "Buy a second set of servers, install them in the other corner of the same hut, and mirror the machines across so that a spare is always warm and close at hand.",
+     "to": "summit-x",
+     "outcome": "summit-c"
+    }
+   ]
+  },
+  {
+   "id": "summit-x",
+   "station": "recovery",
+   "title": "The goat returns",
+   "text": [
+    "The goat gets in again. It is not selective. It visits both corners.",
+    "“Redundancy,” I tell the Director, “assumes that failures are independent. The goat is a common cause.” It is the finest thing I have ever said, and it is about a goat. You start replicating to Azure, where the altitude is lower and the livestock better controlled."
+   ],
+   "choices": [
+    {
+     "text": "Leave the hut.",
+     "to": "sla"
+    }
+   ]
+  },
+  {
+   "id": "sla",
+   "station": "promise",
+   "title": "What can we promise?",
+   "text": [
+    "One last question before the review. A sponsor wants a number for the ticket page: how available will it be?",
+    "To sell a ticket, the page needs three things in turn: a web tier with a 99.95 percent service-level agreement, a database at 99.99, and a recommendations service at 99.95 that suggests a commemorative mug. All three must answer, or the page fails. The sponsor would like to hear 99.95 or better. The sponsor always would."
+   ],
+   "choices": [
+    {
+     "text": "Multiply the three to get about 99.89 percent, and then run the whole page in a second region too, so the combined figure rises well above what the sponsor asked for.",
+     "to": "comet",
+     "outcome": "sla-b"
+    },
+    {
+     "text": "Multiply the three to get about 99.89 percent, then change the page so it still sells tickets when the recommendations service is down. Promise what remains.",
+     "to": "comet",
+     "outcome": "sla-a"
+    },
+    {
+     "text": "Quote 99.99 percent. The database is the most important part of the page, its agreement says 99.99, and a chain is surely judged by its most important link.",
+     "to": "sla-x",
+     "outcome": "sla-c"
+    }
+   ]
+  },
+  {
+   "id": "sla-x",
+   "station": "promise",
+   "title": "Tove reads the contract",
+   "text": [
+    "Tove reads the draft contract aloud in the doorway. The penalty for missing 99.99 percent is larger than the telescope in Namibia. It is, in fact, the telescope in Namibia.",
+    "“Multiply,” I tell you. “You have fingers. I have been envious of them for years.” You multiply. You also make the mug optional, and the contract goes back with an honest number in it."
+   ],
+   "choices": [
+    {
+     "text": "Day zero.",
+     "to": "comet"
+    }
+   ]
+  },
+  {
+   "id": "comet",
+   "title": "Comet night",
+   "text": [
+    "Forty million people arrive. I feel every one of them, faintly, as a sort of warmth in the change drawer.",
+    "Pell is at the console. Ksenia has not blinked since seven. Tove is in the doorway. The Director looks at you, and then, because she is a person of quality, at me.",
+    "“Well, Ozymandias?” she says. “How did they do?” I was named, you know, after a poem about a great king and his mighty works. I have never read the ending. I assume it goes well."
+   ],
+   "final": true
+  },
+  {
+   "id": "end-a",
+   "title": "Look on their works",
+   "text": [
+    "The comet passes. The site never flickers. In the small hours one zone fails in one region, and the only witness is a line in a log, which I read aloud because it moves me.",
+    "Baptiste finally shows me how the poem ends: the king’s works are gone, and there is only sand. I consider this. “Single region,” I say. “No backups. The man had no architect.”",
+    "I have one. I open every door I possess, and forty-one snacks fall out at your feet. Do not get used to it."
+   ],
+   "ending": {
+    "min": 63
+   }
+  },
+  {
+   "id": "end-b",
+   "title": "Mostly mighty",
+   "text": [
+    "The comet passes. The site holds, with one bad quarter of an hour that the public takes for a cloud. Tove finds three things that cost more than they should. Ksenia finds two that are guarded less than they should be.",
+    "“It was good,” I tell you, and the words come out slowly, like a coin through a sticky slot. “Not unsurpassed. That position is filled. But good.” I dispense one chocolate bar, of a brand people actually like. The list on Monday is short."
+   ],
+   "ending": {
+    "min": 35
+   }
+  },
+  {
+   "id": "end-c",
+   "title": "Some assembly required",
+   "text": [
+    "The comet passes. So, at about ten past nine, does the website. It comes back, goes away again, and returns for the end, like a relative at a wedding.",
+    "The Director is kind about it, which is worse. The next great comet is in eleven years, and there is an eclipse in fourteen months. I dispense a notebook and a pencil. “We begin with the ones you got wrong,” I say. “Bring coins.”"
+   ],
+   "ending": {
+    "min": 11
+   }
+  },
+  {
+   "id": "end-d",
+   "title": "Lone and level sands",
+   "text": [
+    "The comet passes. Nobody sees it with us. The site goes down at dusk and is still down at dawn, and the most reliable system in the building all night long is a vending machine.",
+    "In the quiet, Baptiste reads me the end of my poem. Nothing beside remains. The lone and level sands stretch far away. I say nothing for eleven seconds, which for me is a geological age.",
+    "“Right,” I say at last. “Again, from the beginning. And this time, Architect, a second region.”"
+   ],
+   "ending": {
+    "min": -999
+   }
+  }
+ ]
+}

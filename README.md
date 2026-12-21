@@ -44,7 +44,7 @@ No code changes are needed.
   "tagline": "One line under the title.",
   "blurb": "Two sentences for the shelf card.",
   "factCheck": "When and against what the facts were checked.",
-  "icon": "landing",              // optional shelf icon: book, landing, pipeline, network, shield, cluster, blueprint, pulse
+  "icon": "landing",              // optional shelf icon: book, vending, landing, pipeline, network, shield, cluster, blueprint, pulse
   "theme": { "line": ["#0b5c73", "#3fb1c9"], "band": ["#0b5c73", "#0a3442"] },  // optional [light, dark]
   "printSeed": 20261207,          // any number; fixes the scorecard numbering in print
   "points": { "good": 3, "okay": 1, "bad": -2 },
@@ -85,6 +85,10 @@ would let a reader gain points by going round it.
 Azure Static Web Apps. `.github/workflows/site.yml` checks, builds and deploys `dist/` on
 every push to `main`, and gives each pull request its own preview address. The deploy step
 is skipped until the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret is set.
+
+While Actions cannot run, `scripts/cloud-shell-deploy.sh <book-id>` does the same from Azure Cloud
+Shell: it narrates the book, builds, checks that no live book would vanish, and deploys. A new book's
+print PDF goes in `print/`, because Cloud Shell cannot render it.
 
 The fonts in `src/fonts/` (Figtree, Literata) are under the SIL Open Font License; the
 licence texts sit next to them.
