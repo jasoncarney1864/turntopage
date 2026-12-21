@@ -54,6 +54,7 @@ const hero = `<svg class="hero" viewBox="0 0 360 96" aria-hidden="true"><g fill=
 // Shelf icons a book can name with "icon". Unknown or missing names fall back to "book".
 const ICONS = {
   book: '<path d="M4 6.500c3-1.5 6-1.5 8 0v12c-2-1.5-5-1.5-8 0zM20 6.500c-3-1.5-6-1.5-8 0v12c2-1.5 5-1.5 8 0z"/>',
+  vending: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 6.5h5M8 10h5M8 13.5h5M8 17.5h5M16 6.5v3"/><circle cx="16" cy="13" r=".8" fill="currentColor"/>',
   landing: '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.500v8M8.5 11.500l3.5 3.5 3.5-3.500M8 18h8"/>',
   pipeline: '<path d="M12 12c-1.8-2.7-3.3-4-5.2-4a4 4 0 1 0 0 8c1.9 0 3.4-1.3 5.2-4zm0 0c1.8 2.7 3.3 4 5.2 4a4 4 0 1 0 0-8c-1.9 0-3.4 1.3-5.2 4z"/>',
   network: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.500V12M12 12l-5.5 4M12 12l5.5 4"/>',
