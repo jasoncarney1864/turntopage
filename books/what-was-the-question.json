@@ -1,0 +1,1757 @@
+{
+ "id": "what-was-the-question",
+ "exam": "Listening",
+ "vendor": "Interview",
+ "title": "What Was the Question?",
+ "tagline": "A branching story about interviews, narrated by the two seconds you keep forgetting to leave.",
+ "blurb": "Four tech interviews, one day, and a head full of answers to questions nobody asked. Learn to catch the question, pause, mirror, label and land a short answer, with help from the Pause, who is two seconds long and tired of being interrupted.",
+ "mapLabel": "Route map of your listening decisions",
+ "icon": "pause",
+ "factCheck": "An original practice story; Lanternbird and everyone in it are invented. The techniques (mirrors, labels, calibrated questions, summaries, questions that welcome a no) are explained in our own words; for the full treatment, read Never Split the Difference by Chris Voss with Tahl Raz, which this book is not affiliated with. The fifth-of-a-second gap between speakers is from Levinson and Torreira, Frontiers in Psychology, 2015. Checked December 2026. Coaching, not a guarantee of any job.",
+ "printSeed": 20261222,
+ "theme": {
+  "line": [
+   "#4b6b2f",
+   "#b3d38a"
+  ],
+  "band": [
+   "#3f5a27",
+   "#1c2a12"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "pause",
+   "label": "The pause",
+   "short": "Pause",
+   "act": "The lobby"
+  },
+  {
+   "id": "hook",
+   "label": "The hook",
+   "short": "Hook",
+   "act": "The lobby"
+  },
+  {
+   "id": "finish",
+   "label": "Let them finish",
+   "short": "Finish",
+   "act": "Room one: the incident"
+  },
+  {
+   "id": "hold",
+   "label": "Hold it",
+   "act": "Room one: the incident"
+  },
+  {
+   "id": "land",
+   "label": "Land it",
+   "act": "Room one: the incident"
+  },
+  {
+   "id": "quiet",
+   "label": "Stay landed",
+   "short": "Stay",
+   "act": "Room one: the incident"
+  },
+  {
+   "id": "clarify",
+   "label": "Before the pen",
+   "short": "Clarify",
+   "act": "Room two: the design"
+  },
+  {
+   "id": "mirror",
+   "label": "The mirror",
+   "short": "Mirror",
+   "act": "Room two: the design"
+  },
+  {
+   "id": "label",
+   "label": "The label",
+   "short": "Label",
+   "act": "Room two: the design"
+  },
+  {
+   "id": "summary",
+   "label": "That’s right",
+   "short": "Summary",
+   "act": "Room two: the design"
+  },
+  {
+   "id": "three",
+   "label": "Three parts",
+   "short": "Parts",
+   "act": "Room two: the design"
+  },
+  {
+   "id": "lunch",
+   "label": "Lunch",
+   "act": "The canteen"
+  },
+  {
+   "id": "both",
+   "label": "Both halves",
+   "short": "Halves",
+   "act": "Room three: the manager"
+  },
+  {
+   "id": "cutoff",
+   "label": "You cut in",
+   "short": "Cut in",
+   "act": "Room three: the manager"
+  },
+  {
+   "id": "roleplay",
+   "label": "The role-play",
+   "short": "Role",
+   "act": "Room three: the manager"
+  },
+  {
+   "id": "how",
+   "label": "The how",
+   "short": "How",
+   "act": "Room three: the manager"
+  },
+  {
+   "id": "lost",
+   "label": "The title page",
+   "short": "Lost",
+   "act": "Room three: the manager"
+  },
+  {
+   "id": "clock",
+   "label": "Clock shop",
+   "short": "Clock",
+   "act": "Room four: the parable"
+  },
+  {
+   "id": "stop",
+   "label": "The answer",
+   "short": "Answer",
+   "act": "Room four: the parable"
+  },
+  {
+   "id": "concern",
+   "label": "The concern",
+   "short": "Concern",
+   "act": "Room four: the parable"
+  },
+  {
+   "id": "ask",
+   "label": "Your questions",
+   "short": "Ask",
+   "act": "Room four: the parable"
+  },
+  {
+   "id": "number",
+   "label": "The number",
+   "short": "Number",
+   "act": "The way out"
+  },
+  {
+   "id": "door",
+   "label": "The door",
+   "short": "Door",
+   "act": "The way out"
+  },
+  {
+   "id": "nudge",
+   "label": "The nudge",
+   "short": "Nudge",
+   "act": "The way out"
+  }
+ ],
+ "outcomes": {
+  "start-a": {
+   "station": "pause",
+   "grade": "good",
+   "concept": "The gap before the answer",
+   "why": "In ordinary conversation the gap between speakers is only about a fifth of a second, so two seconds feels enormous to you and looks like thought to everyone else. A short phrase such as “Hmm” or “Let’s see” tells them you heard and are answering, which keeps the floor yours. Then use the breath to choose an answer instead of discovering one."
+  },
+  "start-b": {
+   "station": "pause",
+   "grade": "okay",
+   "concept": "Prompt but preloaded",
+   "why": "A prepared answer to a predictable question is good work, and nobody was harmed. But an instant reply sounds recited, and the habit fails you on the first question you did not predict. Use the easy questions to practice the pause, so it is there for the hard ones."
+  },
+  "start-c": {
+   "station": "pause",
+   "grade": "bad",
+   "concept": "Talking to find out what you think",
+   "why": "Thinking out loud feels fluent from the inside. From the outside it is a search party. When the mouth starts before the point is chosen, the listener has to sort your drafts for you. Two quiet seconds do that sorting for free."
+  },
+  "hook-a": {
+   "station": "hook",
+   "grade": "good",
+   "concept": "The two-word hook",
+   "why": "Shrink each question to a hook: “two alerts,” “stop doing,” “offline week.” It takes one second, it frees your memory, and it is waiting for you when you wander. If a question has parts, write the number of parts first and circle it."
+  },
+  "hook-b": {
+   "station": "hook",
+   "grade": "okay",
+   "concept": "Transcribing instead of listening",
+   "why": "Writing it all down is honest effort, and better than trusting luck. But you write far slower than people speak, so you will be finishing the first half while they say the important half. And they will be talking to the top of your head. Two words do the job."
+  },
+  "hook-c": {
+   "station": "hook",
+   "grade": "bad",
+   "concept": "Listening for a cue",
+   "why": "A list of stories is good preparation the night before. In the room it turns listening into a game of snap: you hear “outage,” slap down story four, and miss that the question was about what you would change. Catch the question first and choose the story second."
+  },
+  "finish-a": {
+   "station": "finish",
+   "grade": "good",
+   "concept": "Letting the silence work",
+   "why": "People stop in the middle of a thought to find the true version of it. If you wait, you usually get the most useful sentence in the conversation. Four seconds is a good count: long enough for them to go on, and much shorter than it feels."
+  },
+  "finish-b": {
+   "station": "finish",
+   "grade": "okay",
+   "concept": "Kindness that fills the gap",
+   "why": "A generous thing to say, but he was not asking permission. Speaking gives him something to answer, and he has to come back from his thought to do it. Your face can say “take your time” without borrowing the microphone."
+  },
+  "finish-c": {
+   "station": "finish",
+   "grade": "bad",
+   "concept": "Finishing other people’s sentences",
+   "why": "It feels like rapport. It lands as “I already know what you’re going to say,” and it swaps what they were about to tell you for your guess. Even when the guess is right, you have learned nothing, because you only heard yourself."
+  },
+  "hold-a": {
+   "station": "hold",
+   "grade": "good",
+   "concept": "Holding the question",
+   "why": "You kept the question while a better story walked past waving a flag. The trick is to grab the verb. The topic was being on call, but the verb was “choose,” and the verb is what an answer has to answer."
+  },
+  "hold-b": {
+   "station": "hold",
+   "grade": "okay",
+   "concept": "Topic instead of question",
+   "why": "That is the topic, and it is where most drifting begins. An answer about the topic can be true, interesting, ten minutes long and still not an answer. Listen for the verb: he asked how you choose."
+  },
+  "hold-c": {
+   "station": "hold",
+   "grade": "bad",
+   "concept": "Answering the question in your head",
+   "why": "Nobody in the room asked that. It came from inside the house. When a story lights up, your mind quietly rewrites the question to fit it. Write the hook down before you let any story speak."
+  },
+  "land-a": {
+   "station": "land",
+   "grade": "good",
+   "concept": "Point, proof, park",
+   "why": "The answer arrives in the first sentence, so he can relax and listen to the rest as evidence. One example proves it. Then it ends, while he still wants more, and he can choose which part to ask about. Under a minute is plenty for most questions."
+  },
+  "land-b": {
+   "station": "land",
+   "grade": "okay",
+   "concept": "Background before the point",
+   "why": "Everything in it is true and it does arrive. But he has to hold all that scenery without knowing what it is for. Say the point first. If he needs to know about the clusters, he will ask, and then it is a conversation."
+  },
+  "land-c": {
+   "station": "land",
+   "grade": "bad",
+   "concept": "Thorough is not the same as clear",
+   "why": "It does depend, and he knows. He asked how you choose, and a list of factors is a way of not choosing. If it truly depends, name the one thing it depends on most, then give the answer for each side."
+  },
+  "quiet-a": {
+   "station": "quiet",
+   "grade": "good",
+   "concept": "Staying parked",
+   "why": "The silence after an answer belongs to the listener, who is writing, thinking or choosing the next question. Holding it calmly says that you meant what you said. If he needs more, he will ask, and you will know what he needs."
+  },
+  "quiet-b": {
+   "station": "quiet",
+   "grade": "okay",
+   "concept": "The second helping",
+   "why": "The extra example is rarely as good as the first, and it moves his attention off the strong one. It also answers a question that he has not asked. If the quiet truly runs long, one line will do: “Did that answer it?”"
+  },
+  "quiet-c": {
+   "station": "quiet",
+   "grade": "bad",
+   "concept": "Talking yourself back down",
+   "why": "Nothing had gone wrong, so you supplied something. When people fill a silence out of nerves, they mostly fill it with discounts. Honesty about mistakes is a strength when it is asked for or chosen. This was neither; it leaked."
+  },
+  "clarify-a": {
+   "station": "clarify",
+   "grade": "good",
+   "concept": "A question that shapes the design",
+   "why": "One good “what” question can remove half the wrong designs. It makes the interviewer describe what matters, gives you the constraint in her own words, and shows that you design for the people who hold the headset. Ask one, listen all the way, then ask the next."
+  },
+  "clarify-b": {
+   "station": "clarify",
+   "grade": "okay",
+   "concept": "Questions as a form to fill in",
+   "why": "Every item is reasonable and clarifying beats guessing. But a checklist has no curiosity in it: you will ask about growth while she is telling you about basements. Ask the question whose answer would change your design most, and follow where it goes."
+  },
+  "clarify-c": {
+   "station": "clarify",
+   "grade": "bad",
+   "concept": "Solving before understanding",
+   "why": "She gave you one sentence on purpose. Drawing at once answers the prompt and misses the test, which was whether you would ask. The best design for the wrong problem is still an eraser’s job."
+  },
+  "mirror-a": {
+   "station": "mirror",
+   "grade": "good",
+   "concept": "The mirror",
+   "why": "Repeat the last word or two, or the word that carried the weight, with a curious lift. Then be quiet for a few seconds. It proves that you heard, and it invites more without steering. It also gives you time to think. Use it a few times in a conversation, not on every sentence, or you become a parrot."
+  },
+  "mirror-b": {
+   "station": "mirror",
+   "grade": "okay",
+   "concept": "Asking, then answering your own question",
+   "why": "Asking what she means is a fine instinct. But you added a multiple-choice quiz, and now she has to pick from your guesses. The real answer was neither one. Ask the short version, or mirror the word, and let her fill in the space."
+  },
+  "mirror-c": {
+   "station": "mirror",
+   "grade": "bad",
+   "concept": "Making it about you",
+   "why": "She opened a door to the history of the project, and you walked through it carrying your résumé. She now knows that you like simple. You still don’t know what went wrong, and she was about to tell you."
+  },
+  "label-a": {
+   "station": "label",
+   "grade": "good",
+   "concept": "The label",
+   "why": "Name what you are hearing, starting with “it sounds like” or “it seems like,” and then be quiet. Leaving out the word “I” keeps it about her. If you are right, she feels understood and says more. If you are wrong, she corrects you, and you know more anyway."
+  },
+  "label-b": {
+   "station": "label",
+   "grade": "okay",
+   "concept": "Claiming to understand",
+   "why": "It is meant kindly, but “I understand” asks to be believed without any evidence, and “myself” moves the spotlight. Naming what you actually heard is the evidence. Show it, and you will not have to say it."
+  },
+  "label-c": {
+   "station": "label",
+   "grade": "bad",
+   "concept": "The trouble with why",
+   "why": "“Why didn’t you” puts a person in the dock. Even with a curious heart, it sounds like a charge, and people answer a charge with a defense. If you need the facts, turn it into a “what”: “What happened when you raised it?”"
+  },
+  "summary-a": {
+   "station": "summary",
+   "grade": "good",
+   "concept": "The summary",
+   "why": "Say their situation back so well that they answer “that’s right.” That means they feel understood, and it means that you are about to solve the real problem. Be wary of “you’re right,” which people often say to make you stop. “What did I miss?” makes correcting you easy."
+  },
+  "summary-b": {
+   "station": "summary",
+   "grade": "okay",
+   "concept": "Understanding in secret",
+   "why": "You did listen, and the drawing will show it eventually. But “got it” is also what people say when they haven’t. Twenty seconds of summary lets her catch a mistake before it is on the board, and she has been misheard twice already."
+  },
+  "summary-c": {
+   "station": "summary",
+   "grade": "bad",
+   "concept": "Summarizing your own idea",
+   "why": "That was not a summary. That was your solution wearing her coat. A real summary has only their facts in it. When “what you really need” comes out of your mouth, check whose sentence it is."
+  },
+  "three-a": {
+   "station": "three",
+   "grade": "good",
+   "concept": "Counting the parts",
+   "why": "When a question has parts, count them on your fingers or on your pad: “three,” circled. Then you always know how many are left. The answer, by the way: each headset reports its tour version when it charges, and you raise an alert when one falls too far behind or stops reporting."
+  },
+  "three-b": {
+   "station": "three",
+   "grade": "okay",
+   "concept": "Rounding the question up",
+   "why": "Close, and it would have started well. But “monitoring” is a big country, and she asked for one address in it. When you round a precise question up to its topic, you give a tour of dashboards. If you only have the topic, say so and check: “The third was about old tours, yes?”"
+  },
+  "three-c": {
+   "station": "three",
+   "grade": "bad",
+   "concept": "Answering your own side question",
+   "why": "That was the Tangent’s question. He slipped it in at the end, wearing a visitor badge. When somebody asks three things, your own fourth thought is the likeliest thing to push one of them out. Write the count down before you start on part one."
+  },
+  "lunch-a": {
+   "station": "lunch",
+   "grade": "good",
+   "concept": "Following instead of topping",
+   "why": "Three words, and he gets to tell the best part. Conversation is not a contest of ferries. People remember who enjoyed their story far longer than who beat it, and a follow-up question is the surest sign that you were there for it."
+  },
+  "lunch-b": {
+   "station": "lunch",
+   "grade": "okay",
+   "concept": "Waiting is not quite listening",
+   "why": "You didn’t interrupt, and swapping stories is how people make friends. But if you spent the ending polishing your own opening, you missed the ending. Ask one question about his first. If yours still fits after that, serve it."
+  },
+  "lunch-c": {
+   "station": "lunch",
+   "grade": "bad",
+   "concept": "The topper",
+   "why": "“That’s nothing” is a short review of another person’s life. Your story may well be better. He will not be able to enjoy it, because he is still on the dock with the dog."
+  },
+  "both-a": {
+   "station": "both",
+   "grade": "good",
+   "concept": "Answering the second half",
+   "why": "Two-part questions usually hide the real one at the back. Anyone can report a disagreement. “What would you do differently” is where she finds out whether you learn. Write a “2” on the pad, give the first part four sentences, and save your best sentence for the second."
+  },
+  "both-b": {
+   "station": "both",
+   "grade": "okay",
+   "concept": "Half an answer, well told",
+   "why": "A good story, fairly told, and she will probably ask the second half again. She may also just write “didn’t say.” A happy ending makes a question feel finished when only half of it has been answered. Check the pad before you park."
+  },
+  "both-c": {
+   "station": "both",
+   "grade": "bad",
+   "concept": "Relitigating the case",
+   "why": "She asked about you, and you gave her him. When an old argument warms up again, the interviewer stops hearing who was right and starts imagining being your next colleague. One neutral sentence on his view is enough: “He wanted it over quickly, and he had reasons.”"
+  },
+  "cutoff-a": {
+   "station": "cutoff",
+   "grade": "good",
+   "concept": "The repair",
+   "why": "Own it in a few words, hand back her exact last words, and be quiet. It costs three seconds. Done well, it can leave you better off than before, because now she has seen you notice. The long apology is only another way of taking the floor."
+  },
+  "cutoff-b": {
+   "station": "cutoff",
+   "grade": "okay",
+   "concept": "Apologizing after you’ve finished",
+   "why": "The apology is right and so is handing the floor back. But she is holding her unfinished sentence the whole time that you finish yours. Drop yours in the middle. It will survive. If it was important, it will come around again."
+  },
+  "cutoff-c": {
+   "station": "cutoff",
+   "grade": "bad",
+   "concept": "Hoping nobody noticed",
+   "why": "She noticed. People always do, and they rarely mention it, which is why the habit lasts so long. Enthusiasm is real and it does show, but what it says when it lands on top of someone is that your sentence mattered more than theirs."
+  },
+  "roleplay-a": {
+   "station": "roleplay",
+   "grade": "good",
+   "concept": "Labeling before solving",
+   "why": "A label opens the subject without a charge attached, and it leaves room for the real cause, which you do not know yet. The silence after it does the work. Once she has told you, move to a “what” or a “how”: “What would make the next date a realistic one?”"
+  },
+  "roleplay-b": {
+   "station": "roleplay",
+   "grade": "okay",
+   "concept": "A fair question, asked early",
+   "why": "It is open, it starts with “what,” and it is not unkind. It does aim her at the deadlines, so you will get a status report on three tasks. The reason is probably not in the tasks. Start with the person, and the tasks will follow."
+  },
+  "roleplay-c": {
+   "station": "roleplay",
+   "grade": "bad",
+   "concept": "Solving a problem you haven’t heard",
+   "why": "You planned the reply before she spoke. That is the Playwright in a manager’s jacket. The plan may be excellent, but it fixes what you guessed. She will nod, thank you and miss the fourth."
+  },
+  "how-a": {
+   "station": "how",
+   "grade": "good",
+   "concept": "The calibrated how",
+   "why": "A “how” question says neither yes nor no. It puts the real constraint on the table and asks the other person to help solve it, and people who work out for themselves that Friday is impossible do not need to be argued with. The tone has to be curious. With an edge on it, it is only a “no” in a hat."
+  },
+  "how-b": {
+   "station": "how",
+   "grade": "okay",
+   "concept": "A correct no",
+   "why": "You’re right, you’re clear, and sometimes this is exactly what is needed. But it starts a debate, and debates with vice presidents are scored by title. You also never learn what the article scared her about. Ask first. Keep the three reasons in your pocket."
+  },
+  "how-c": {
+   "station": "how",
+   "grade": "bad",
+   "concept": "The yes that isn’t",
+   "why": "A quick yes ends an awkward moment and begins an awful week. It feels like agreement, but nobody has agreed on anything except to be disappointed later. It also spends your team’s Thursday without asking them."
+  },
+  "lost-a": {
+   "station": "lost",
+   "grade": "good",
+   "concept": "Coming back out loud",
+   "why": "Say that you drifted, name the question, give the point in one sentence, and park. It takes six seconds and it looks like composure, because it is. The hook on the pad is what makes it possible. Nobody marks you down for the boat if you were the one to turn it around."
+  },
+  "lost-b": {
+   "station": "lost",
+   "grade": "okay",
+   "concept": "Asking for it back",
+   "why": "Far better than bluffing, and once in an interview is no disaster. But it tells her that the question fell out of your hands and asks her to pick it up. With two words on a pad you would never need to. If the pad is blank, offer what you have: “You were asking about learning. Which part should I answer?”"
+  },
+  "lost-c": {
+   "station": "lost",
+   "grade": "bad",
+   "concept": "Circling for a landing",
+   "why": "It never passes the question again. Each sentence takes you further out, and you start to talk faster because you know it. The moment you notice is the moment to turn. Noticing is the hard part, and you had already done it."
+  },
+  "clock-a": {
+   "station": "clock",
+   "grade": "good",
+   "concept": "Finding the buried question",
+   "why": "You heard it go past. Long talkers seldom put the question last, so don’t wait for the end to start listening. The signals are phrases like “what I’d want to know is.” That is when the pencil moves. If you aren’t sure, check: “So, what would I stop?”"
+  },
+  "clock-b": {
+   "station": "clock",
+   "grade": "okay",
+   "concept": "Hearing the question you prepared for",
+   "why": "So close. Everybody prepares for “your first ninety days,” so that is what the ear hands you. He asked for the opposite: what you would stop. One small word was the whole question, and he spent a grandfather and a wasp on setting it up."
+  },
+  "clock-c": {
+   "station": "clock",
+   "grade": "bad",
+   "concept": "Answering the last thing you heard",
+   "why": "That is the end of the story and not the question. When attention drifts, it comes back for the closing words and builds a question out of them. If you know that you missed the middle, be honest and be specific: “I want to be sure I answer the right thing. What’s the main thing you’d like to know?”"
+  },
+  "stop-a": {
+   "station": "stop",
+   "grade": "good",
+   "concept": "Answering the question asked",
+   "why": "It uses his verb, it is one thing, and it says how you would find out instead of pretending that you know already. The last sentence shows that you heard the clock shop. The best plan in the world is a poor answer to some other question."
+  },
+  "stop-b": {
+   "station": "stop",
+   "grade": "okay",
+   "concept": "Five right answers",
+   "why": "All on target, and he will like at least two of them. But a list makes him do the choosing, and he will remember none by dinner. Pick the one that you would do on Monday. If he wants another, you have four in reserve."
+  },
+  "stop-c": {
+   "station": "stop",
+   "grade": "bad",
+   "concept": "The preloaded answer",
+   "why": "You heard him, you repeated it back, and then you delivered what you brought from home. He had just told you that everybody arrives with the thirty-second tool. “Great question” is not a pause, either. It is a drumroll, and now you owe him something."
+  },
+  "concern-a": {
+   "station": "concern",
+   "grade": "good",
+   "concept": "Naming the worry, then answering it",
+   "why": "Say the fear out loud and it shrinks; dodge it and it grows. He gets three things quickly: you understood what is behind the worry, you did not fudge the fact, and you have a first step. With a gap you know about, you can even raise it yourself, before they do."
+  },
+  "concern-b": {
+   "station": "concern",
+   "grade": "okay",
+   "concept": "Honest but general",
+   "why": "Admitting it plainly is most of the work, and well done. But “fast learner” is what everybody says, including the slow ones. Swap it for something he can picture: what you would do, where, and in which week."
+  },
+  "concern-c": {
+   "station": "concern",
+   "grade": "bad",
+   "concept": "Arguing with a worry",
+   "why": "You can win this argument and lose the room. He did not state a theory; he told you what worries him. Being corrected on it only adds a second worry. A person who feels heard can change their mind. One who feels cornered can’t."
+  },
+  "ask-a": {
+   "station": "ask",
+   "grade": "good",
+   "concept": "The question that keeps working",
+   "why": "It starts with “what,” it can’t be answered with yes or no, and it has him picture you already in the job. The answer tells you what he really cares about. Mirror the interesting word in it, then put that word in your thank-you note."
+  },
+  "ask-b": {
+   "station": "ask",
+   "grade": "okay",
+   "concept": "A fair question for someone else",
+   "why": "It shows interest and you do need to know. But Tobiah could have told you over soup. Spend the vice president on what only he can answer: what success looks like, what keeps going wrong, what he would change."
+  },
+  "ask-c": {
+   "station": "ask",
+   "grade": "bad",
+   "concept": "Declining to be curious",
+   "why": "It is polite, it saves time, and it says that you would take the job without wondering about it. Bring two questions on the pad. If they have both been answered, mirror something from earlier: “You mentioned a wasp.”"
+  },
+  "number-a": {
+   "station": "number",
+   "grade": "good",
+   "concept": "Asking before anchoring",
+   "why": "A calm “what” question is reasonable here, and often there is a range and she can simply tell you. Have your own figure ready, because she may fairly ask again, and dodging twice is a game. Say your range once, in an even voice, and let the elevator hum."
+  },
+  "number-b": {
+   "station": "number",
+   "grade": "okay",
+   "concept": "Straight to the range",
+   "why": "Clear, prepared and nicely parked. Naming a well-researched number first is a respectable choice, and some people prefer it. The cost is that you never found out whether theirs was higher. One question first would have told you."
+  },
+  "number-c": {
+   "station": "number",
+   "grade": "bad",
+   "concept": "Negotiating against yourself",
+   "why": "Nobody had made an offer, and you gave three discounts in one breath. The quiet in the elevator did that, not Odalys. Any time you hear yourself add a third sentence about money, the first one was the answer."
+  },
+  "door-a": {
+   "station": "door",
+   "grade": "good",
+   "concept": "The last word can wait",
+   "why": "The interview has ended, and ending well is also an answer. A short note the same day gives the thought its best chance: Bram can read it when he is ready. Keep it to one line that names what he said, one line of yours, and thank you."
+  },
+  "door-b": {
+   "station": "door",
+   "grade": "okay",
+   "concept": "Relaying the encore",
+   "why": "It is brief and it is well meant. But it turns her last impression of a good day into an errand, and the perfect ending will reach Bram as “something about alarms.” Write it to him yourself."
+  },
+  "door-c": {
+   "station": "door",
+   "grade": "bad",
+   "concept": "The encore nobody called for",
+   "why": "It would not take thirty seconds. It has never taken thirty seconds. Going back says that you didn’t trust the answer he already liked. Let a finished thing be finished."
+  },
+  "nudge-a": {
+   "station": "nudge",
+   "grade": "good",
+   "concept": "A question it’s easy to say no to",
+   "why": "People guard their yeses. A question where “no” is the comfortable answer is much easier to reply to: “No, not at all! We’re just waiting for a signature.” Keep it to a line or two with no reproach in it. Use it when things have gone quiet, not on the second day."
+  },
+  "nudge-b": {
+   "station": "nudge",
+   "grade": "okay",
+   "concept": "Just checking in",
+   "why": "Polite, short and completely fine. It is also the email that everyone sends, so it asks for nothing in particular and gets answered eventually. Ask something that can be answered in one word."
+  },
+  "nudge-c": {
+   "station": "nudge",
+   "grade": "bad",
+   "concept": "The monologue by mail",
+   "why": "Rambling works in writing too. Four paragraphs take effort to answer, so they wait, and the bit about the week reads as a telling-off. When someone is silent, the most useful thing you can send is small."
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "station": "pause",
+   "title": "Two seconds long",
+   "text": [
+    "Good morning. I am the Pause. I live between the end of somebody’s question and the start of your answer. I am about two seconds long, I am excellent company, and you have been evicting me for years.",
+    "Today you have four interviews at Lanternbird, which makes the audio guides that museums hang around your neck. The job is platform lead. The whole company runs on people listening, which I find hopeful.",
+    "One house rule for this book: before you tap any choice, say “Hmm, let’s see” out loud, and breathe. Yes, on the bus too. Now, here comes Odalys Finch, the recruiter, with a hand out and an easy one. “So, what made you apply here?” Your mouth is already open. I can see daylight."
+   ],
+   "choices": [
+    {
+     "text": "Give her the polished reason you prepared at breakfast, promptly, before the silence gets awkward.",
+     "to": "hook",
+     "outcome": "start-b"
+    },
+    {
+     "text": "Say “Hmm, let’s see,” breathe once, and then give her the real reason in two sentences.",
+     "to": "hook",
+     "outcome": "start-a"
+    },
+    {
+     "text": "Start talking right away and trust that the reason will turn up somewhere along the sentence.",
+     "to": "start-x",
+     "outcome": "start-c"
+    }
+   ]
+  },
+  {
+   "id": "start-x",
+   "station": "pause",
+   "title": "A sentence with no exits",
+   "text": [
+    "You begin with the website. The website reminds you of a museum, the museum of an aunt, the aunt of her parking dispute. You are now defending a woman in Leeds against a traffic warden.",
+    "Odalys smiles the way people smile at a delayed train. Somewhere behind your teeth, I am knocking to be let back in."
+   ],
+   "choices": [
+    {
+     "text": "Let the Pause back in.",
+     "to": "hook"
+    }
+   ]
+  },
+  {
+   "id": "hook",
+   "station": "hook",
+   "title": "Pencil",
+   "text": [
+    "In the elevator, let me introduce the two gentlemen who also live in your head. The Playwright starts writing your reply at somebody else’s third word, and hears nothing after it. The Tangent wears a tour guide’s hat and carries a little flag. He is delightful. He has never once finished a tour.",
+    "I am outnumbered, so I would like you to carry a notepad. Odalys approves. “They ask long questions here,” she says. “One of them asks about clocks.”",
+    "What goes on the pad while someone is asking?"
+   ],
+   "choices": [
+    {
+     "text": "Your best stories, numbered, so you can match one to the question as soon as you hear the topic.",
+     "to": "hook-x",
+     "outcome": "hook-c"
+    },
+    {
+     "text": "The whole question, word for word, so that nothing they say can possibly be lost.",
+     "to": "finish",
+     "outcome": "hook-b"
+    },
+    {
+     "text": "Two or three words that hold the question itself, then eyes back up to the person asking it.",
+     "to": "finish",
+     "outcome": "hook-a"
+    }
+   ]
+  },
+  {
+   "id": "hook-x",
+   "station": "hook",
+   "title": "The Playwright gets a desk",
+   "text": [
+    "The Playwright is thrilled. He sets up a desk, a lamp and a small bell he can ring whenever he recognizes a noun.",
+    "Odalys asks whether you would like water before you start. The bell rings. “Yes,” you say, “I once migrated a water company.” You cross out the list and write one word: water."
+   ],
+   "choices": [
+    {
+     "text": "Drink the water. Room one.",
+     "to": "finish"
+    }
+   ]
+  },
+  {
+   "id": "finish",
+   "station": "finish",
+   "title": "It is always DNS",
+   "text": [
+    "Room one. Bram Teague runs reliability. He has the calm of a man who has been paged at his own wedding.",
+    "“I’ll tell you what we live with,” he says. “In March, the guides went silent in forty museums at once. And the thing I keep coming back to is…” He stops. He looks at the ceiling. There is nothing on the ceiling.",
+    "The Playwright rings his bell. He has the ending. He has had it since “March.”"
+   ],
+   "choices": [
+    {
+     "text": "Keep looking at him, say nothing at all, and count slowly to four in your head.",
+     "to": "hold-ask",
+     "outcome": "finish-a"
+    },
+    {
+     "text": "Finish it for him: “It was DNS, wasn’t it?” He’ll see that you’ve been there too.",
+     "to": "finish-x",
+     "outcome": "finish-c"
+    },
+    {
+     "text": "Say “Take your time,” warmly, so that he knows you aren’t in any hurry.",
+     "to": "hold-ask",
+     "outcome": "finish-b"
+    }
+   ]
+  },
+  {
+   "id": "finish-x",
+   "station": "finish",
+   "title": "It was not DNS",
+   "text": [
+    "“It wasn’t DNS,” says Bram. It was a certificate, but that isn’t what he was going to say either. He was going to say something about the people, and it was going to tell you what he wants in a colleague.",
+    "“Anyway,” he says, and closes the notebook. “Anyway” is the sound of a door I was holding open."
+   ],
+   "choices": [
+    {
+     "text": "Leave some doors open.",
+     "to": "hold-ask"
+    }
+   ]
+  },
+  {
+   "id": "hold-ask",
+   "station": "hold",
+   "title": "Two alarms",
+   "text": [
+    "“What I keep coming back to,” Bram says, “is that everyone was busy and nobody was deciding. So here’s my question. Say two things break at the same moment, and you’re the only one on call. How do you choose which one to look at first?”",
+    "And here comes the Tangent, flag up. “On call! Remember the cluster upgrade? The one with the raccoon? In the server room? He’ll love the raccoon. What was the worst outage we ever had, anyway? Was it the raccoon, or the Sunday one? This way, everybody! Mind the step!”",
+    "He is very good. I nearly went with him myself."
+   ],
+   "choices": [
+    {
+     "text": "Say “Hmm, let’s see.” Then turn the page.",
+     "to": "hold"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "station": "land",
+   "title": "Point, proof, park",
+   "text": [
+    "Now the answer. I teach three moves. Point: the answer itself, in your first sentence. Proof: one example, small enough to carry. Park: stop the car. Do not circle the block looking for a better space.",
+    "You have it all ready. The point is that you look at whichever problem is hurting more people. The proof is the night when the sign-ins and the reports both died. How do you say it?"
+   ],
+   "choices": [
+    {
+     "text": "“Whichever is hurting more people. Once, sign-ins and reports failed together. I fixed sign-ins, told the reports team when I’d be back, and got there forty minutes later.”",
+     "to": "quiet",
+     "outcome": "land-a"
+    },
+    {
+     "text": "“Some background first. We had three clusters then, two teams, and a reporting system we’d inherited, so that night…” The point about hurting people arrives in about two minutes.",
+     "to": "quiet",
+     "outcome": "land-b"
+    },
+    {
+     "text": "“It depends.” Then go through every factor that it might depend on, in order, so he can see how thoroughly you think about these things.",
+     "to": "land-x",
+     "outcome": "land-c"
+    }
+   ]
+  },
+  {
+   "id": "land-x",
+   "station": "land",
+   "title": "It depends",
+   "text": [
+    "You name nine factors. Around the sixth, both imaginary alarms stop by themselves, out of boredom.",
+    "“So which one?” says Bram. “The one hurting more people,” you say. There it was. Five words, waiting at the back in its coat."
+   ],
+   "choices": [
+    {
+     "text": "Next time, let it go first.",
+     "to": "quiet"
+    }
+   ]
+  },
+  {
+   "id": "quiet",
+   "station": "quiet",
+   "title": "The pen moves",
+   "text": [
+    "You have landed. Bram says nothing. He writes. The clock on the wall, which has been silent all day, develops a tick.",
+    "This is me again, by the way. I live on the far side of your answer too. People mistake me for disapproval. He is writing down what you said."
+   ],
+   "choices": [
+    {
+     "text": "Break the tension: “Though honestly, a lot of that was luck, and the reports people were pretty annoyed.”",
+     "to": "quiet-x",
+     "outcome": "quiet-c"
+    },
+    {
+     "text": "Sit comfortably, keep a friendly face, and let him finish writing.",
+     "to": "hall1",
+     "outcome": "quiet-a"
+    },
+    {
+     "text": "Offer one more example, a shorter one, in case the first wasn’t enough.",
+     "to": "hall1",
+     "outcome": "quiet-b"
+    }
+   ]
+  },
+  {
+   "id": "quiet-x",
+   "station": "quiet",
+   "title": "He writes that down too",
+   "text": [
+    "The pen, which had stopped, starts again. He writes down “luck.” He writes down “annoyed.” He had been writing “clear.”",
+    "I do not say this to be cruel. I say it because two more seconds of me would have cost you nothing."
+   ],
+   "choices": [
+    {
+     "text": "Out to the corridor.",
+     "to": "hall1"
+    }
+   ]
+  },
+  {
+   "id": "hall1",
+   "station": "quiet",
+   "title": "Drill in the corridor",
+   "text": [
+    "Four minutes until room two. Put the book down for one of them. Yes, really. I will wait. It is all I do.",
+    "Say this question out loud: “What do you do when you disagree with a decision?” Then say “Hmm,” breathe, and answer out loud. Point, proof, park. Stop before forty-five seconds.",
+    "Did you hear yourself start a second story? That was the Tangent. Everyone has one. The skill is not to get rid of him. It is to notice the flag."
+   ],
+   "choices": [
+    {
+     "text": "Knock on the door of room two.",
+     "to": "clarify"
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "station": "hold",
+   "title": "What was the question?",
+   "text": [
+    "This is a listening book, so sometimes I will ask you this. There is a Back button. I can’t stop you. Interviewers do not come with one.",
+    "Bram is waiting, kindly. What did he ask you?"
+   ],
+   "choices": [
+    {
+     "text": "How you handle being the only person on call.",
+     "to": "land",
+     "outcome": "hold-b"
+    },
+    {
+     "text": "What the worst outage was that you’ve been through.",
+     "to": "hold-x",
+     "outcome": "hold-c"
+    },
+    {
+     "text": "How you decide which of two problems to look at first.",
+     "to": "land",
+     "outcome": "hold-a"
+    }
+   ]
+  },
+  {
+   "id": "hold-x",
+   "station": "hold",
+   "title": "The raccoon speaks",
+   "text": [
+    "You are ninety seconds into the raccoon before you notice Bram’s pen. It is not moving. It has not moved since the ventilation shaft.",
+    "“Good raccoon,” he says. “But which alarm would you have looked at first?” That is a kind man. Write “choose first” on the pad and underline it."
+   ],
+   "choices": [
+    {
+     "text": "Come back to the two alarms.",
+     "to": "land"
+    }
+   ]
+  },
+  {
+   "id": "clarify",
+   "station": "clarify",
+   "title": "Nine hundred museums",
+   "text": [
+    "Room two. Ilse Varga is the principal architect. She speaks rarely and in full stops. There is a whiteboard, and one pen, and she has put the pen where you can reach it.",
+    "“Design me something,” she says, “that gets audio tours to nine hundred museums.” Full stop.",
+    "The Playwright has already drawn a hub, some spokes, and a cloud with a smile on it. Your hand is moving toward the pen."
+   ],
+   "choices": [
+    {
+     "text": "Pick up the pen and start with the storage account. She asked for a design, so show her one.",
+     "to": "clarify-x",
+     "outcome": "clarify-c"
+    },
+    {
+     "text": "Work through your checklist: users, regions, file sizes, formats, budget, security, compliance, languages and growth.",
+     "to": "mirror",
+     "outcome": "clarify-b"
+    },
+    {
+     "text": "“Let’s see. What hurts a museum more: a tour that’s a day out of date, or a headset that goes silent?”",
+     "to": "mirror",
+     "outcome": "clarify-a"
+    }
+   ]
+  },
+  {
+   "id": "clarify-x",
+   "station": "clarify",
+   "title": "A very clean diagram",
+   "text": [
+    "It is a lovely diagram. You have labeled the arrows. Ilse looks at it for some time.",
+    "“And in the basement?” she says. You did not know about the basement. There was a way to know about the basement. You put the cap back on the pen."
+   ],
+   "choices": [
+    {
+     "text": "Ask about the basement.",
+     "to": "mirror"
+    }
+   ]
+  },
+  {
+   "id": "mirror",
+   "station": "mirror",
+   "title": "Clever",
+   "text": [
+    "“Silence is worse,” says Ilse. “A visitor will forgive an old tour. They won’t forgive a dead headset.” Then she looks at the board. “It has to be simple. The last design was clever.”",
+    "She puts a good deal of weight on that last word. She sets it down on the table like something the cat brought in.",
+    "Here is a trick so small it is embarrassing. Say back the word with the weight on it, as a question, and then leave me alone with her."
+   ],
+   "choices": [
+    {
+     "text": "“How do you mean, clever? Clever in the networking, or more in the way that it was deployed?”",
+     "to": "label",
+     "outcome": "mirror-b"
+    },
+    {
+     "text": "“Clever?” Say it gently, with a small lift at the end, and then wait for her.",
+     "to": "label",
+     "outcome": "mirror-a"
+    },
+    {
+     "text": "“I can do simple. I’m known for simple, actually. At my last job we had a system that…”",
+     "to": "mirror-x",
+     "outcome": "mirror-c"
+    }
+   ]
+  },
+  {
+   "id": "mirror-x",
+   "station": "mirror",
+   "title": "A complicated story about simplicity",
+   "text": [
+    "The story of how simple you are takes four minutes and has two flashbacks.",
+    "Ilse waits it out. “The last design,” she says at the end, exactly where she left off, “needed one person to understand it. And then he resigned.” She had to carry that sentence all the way around you."
+   ],
+   "choices": [
+    {
+     "text": "Listen to the rest.",
+     "to": "label"
+    }
+   ]
+  },
+  {
+   "id": "label",
+   "station": "label",
+   "title": "Twice",
+   "text": [
+    "“One person understood it,” says Ilse, “and he resigned. We rebuilt it. Then we rebuilt it again.” She turns the pen over. “Half of our museums have galleries in the basement. No signal for days at a time. I said so the first time. I said so the second time.”",
+    "She has not raised her voice. She has lowered it. There is something in the room now, and it is not architecture."
+   ],
+   "choices": [
+    {
+     "text": "“I completely understand how you feel. I’ve been in that exact situation myself.”",
+     "to": "summary",
+     "outcome": "label-b"
+    },
+    {
+     "text": "“Why didn’t you escalate it after the first time?”",
+     "to": "label-x",
+     "outcome": "label-c"
+    },
+    {
+     "text": "“It sounds like you saw this coming, and it wasn’t heard.” Then stop talking.",
+     "to": "summary",
+     "outcome": "label-a"
+    }
+   ]
+  },
+  {
+   "id": "label-x",
+   "station": "label",
+   "title": "The witness stand",
+   "text": [
+    "The temperature drops two degrees, which in a room with Ilse in it is a lot of the available heat.",
+    "“I did escalate it,” she says. “Twice.” You had been told twice. It was, in fact, the point of the story. Sit with me a moment, and then try to hear the rest."
+   ],
+   "choices": [
+    {
+     "text": "Listen for the constraint.",
+     "to": "summary"
+    }
+   ]
+  },
+  {
+   "id": "summary",
+   "station": "summary",
+   "title": "That’s right",
+   "text": [
+    "She tells you the rest. Headsets may be offline for a week in a basement. An old tour is acceptable; silence is not. Tours change about once a month. And any engineer on the team must be able to explain the design to a new one before lunch.",
+    "She stops. The pen is yours. You could draw now. Or you could spend twenty seconds first, on something that hardly anybody does."
+   ],
+   "choices": [
+    {
+     "text": "Give it back to her in your own words: offline for a week, never silent, explainable by lunchtime. Then ask, “What did I miss?”",
+     "to": "three-ask",
+     "outcome": "summary-a"
+    },
+    {
+     "text": "Sum it up helpfully: “So what you really need here is a service mesh with edge nodes and an event stream.”",
+     "to": "summary-x",
+     "outcome": "summary-c"
+    },
+    {
+     "text": "Say “Got it, that’s really clear,” and draw a design that does respect all four of her points.",
+     "to": "three-ask",
+     "outcome": "summary-b"
+    }
+   ]
+  },
+  {
+   "id": "summary-x",
+   "station": "summary",
+   "title": "The cat is back",
+   "text": [
+    "Ilse looks at you. Then she looks at the word “mesh.” Then she writes one word of her own beside it, in small, neat capitals: CLEVER.",
+    "You rub it all out. You say: offline for a week, never silent, explainable by lunch. She nods, one time. It is like watching a glacier wave."
+   ],
+   "choices": [
+    {
+     "text": "Now draw.",
+     "to": "three-ask"
+    }
+   ]
+  },
+  {
+   "id": "three-ask",
+   "station": "three",
+   "title": "Ilse uses three full stops",
+   "text": [
+    "You draw it. Tours live in blob storage behind a content delivery network. Each headset downloads the whole tour while it charges and plays it from its own memory. Nobody needs a signal in a basement. Ilse almost smiles.",
+    "“Good. Then three things. How does a new tour get onto a headset? What happens to one that’s been offline for a week? And how would you know that a headset is playing an old tour?”",
+    "The Playwright adores the first part. He has a scene, with lighting. You answer it well. You answer the second one well: it plays what it has, and catches up when it is back on the charger. The Playwright takes a bow. The Tangent asks whether anybody has considered headset theft."
+   ],
+   "choices": [
+    {
+     "text": "Say “Let’s see.” Then turn the page.",
+     "to": "three"
+    }
+   ]
+  },
+  {
+   "id": "lunch",
+   "station": "lunch",
+   "title": "The better story",
+   "text": [
+    "Lunch. You sit with Tobiah, who would be your teammate. He is telling you about his weekend. “So the ferry’s leaving,” he says, “and I’m on it, and I look back at the dock, and there’s my car. With the door open. And the dog’s in the driving seat.”",
+    "The Tangent grips your arm. You also have a ferry story. Yours has a coast guard in it. It is, objectively, a better story.",
+    "This is not an interview question. They are all interview questions."
+   ],
+   "choices": [
+    {
+     "text": "“In the driving seat?” And then eat some soup.",
+     "to": "hall2",
+     "outcome": "lunch-a"
+    },
+    {
+     "text": "Laugh, wait politely until he’s finished, and then tell him yours.",
+     "to": "hall2",
+     "outcome": "lunch-b"
+    },
+    {
+     "text": "“Oh, that’s nothing. Wait until you hear what happened to me on a ferry.”",
+     "to": "lunch-x",
+     "outcome": "lunch-c"
+    }
+   ]
+  },
+  {
+   "id": "lunch-x",
+   "station": "lunch",
+   "title": "The coast guard arrives",
+   "text": [
+    "Your story is a triumph. The coast guard gets a laugh from the next table.",
+    "Tobiah picks up his tray and takes the ending with him. We have to get it from the woman beside you, who had asked him one question in the soup queue."
+   ],
+   "choices": [
+    {
+     "text": "Wonder about the dog.",
+     "to": "hall2"
+    }
+   ]
+  },
+  {
+   "id": "hall2",
+   "station": "lunch",
+   "title": "Drill with soup",
+   "text": [
+    "The dog, it turns out, had released the handbrake. Everybody is fine. The dock has a new ramp.",
+    "Second drill, and this one works on real people. In your next conversation today, do not make a single statement until you have asked two questions about what they said. Not about the topic. About what they said.",
+    "You will feel an answer pushing at your teeth. That is only the Playwright, wanting his matinee. Press your tongue to the roof of your mouth. He can’t work in those conditions."
+   ],
+   "choices": [
+    {
+     "text": "Room three.",
+     "to": "both"
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "station": "three",
+   "title": "And the third?",
+   "text": [
+    "Two of three answered. Ilse is waiting, with a face like a well-kept cliff.",
+    "What was the third part?"
+   ],
+   "choices": [
+    {
+     "text": "How you’d keep the headsets secure if somebody stole one.",
+     "to": "three-x",
+     "outcome": "three-c"
+    },
+    {
+     "text": "How you’d know that a headset is playing an old tour.",
+     "to": "lunch",
+     "outcome": "three-a"
+    },
+    {
+     "text": "Something about how you’d monitor the whole platform.",
+     "to": "lunch",
+     "outcome": "three-b"
+    }
+   ]
+  },
+  {
+   "id": "three-x",
+   "station": "three",
+   "title": "A thorough theft policy",
+   "text": [
+    "You describe remote wiping, device certificates and a small siren. Ilse lets you finish. She always lets people finish. It is how she knows things.",
+    "“And the old tour?” she says. You hold up three fingers and look at the third one as though it had betrayed you. It had not. Nobody had introduced you."
+   ],
+   "choices": [
+    {
+     "text": "Answer the third part. Then lunch.",
+     "to": "lunch"
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "station": "both",
+   "title": "And what would you change?",
+   "text": [
+    "Room three. Marguerite Toll runs the platform group. She has a warm voice and a memory like a court reporter’s.",
+    "“Tell me about a time you disagreed with somebody you worked with,” she says, “and what you’d do differently now.”",
+    "You have a good one: the colleague who wanted to move everything in one weekend. You wanted stages. You argued for three weeks, and then ran a trial that settled it in a day."
+   ],
+   "choices": [
+    {
+     "text": "Tell the trial properly, with the arguments on both sides, and finish on how well the staged move went.",
+     "to": "cutoff",
+     "outcome": "both-b"
+    },
+    {
+     "text": "Tell the trial in four sentences, then: “What I’d do differently is propose the trial in week one, not week three.”",
+     "to": "cutoff",
+     "outcome": "both-a"
+    },
+    {
+     "text": "Explain exactly what was wrong with the weekend plan, and with how he used to run his meetings.",
+     "to": "both-x",
+     "outcome": "both-c"
+    }
+   ]
+  },
+  {
+   "id": "both-x",
+   "station": "both",
+   "title": "The case for the prosecution",
+   "text": [
+    "You are persuasive. You are so persuasive that Marguerite begins to feel some sympathy for him.",
+    "“And what would you do differently?” she says. She remembers the second half. She remembers everything. You look down at the pad, where it says, in your own handwriting, “him.”"
+   ],
+   "choices": [
+    {
+     "text": "Answer the second half.",
+     "to": "cutoff"
+    }
+   ]
+  },
+  {
+   "id": "cutoff",
+   "station": "cutoff",
+   "title": "Mid-word",
+   "text": [
+    "“What I need from a lead here,” says Marguerite, “is someone who can take six very different engineers, and get them to a point where they can disa—”",
+    "“Agree on standards!” you say. It was out before I could get my arm across the door.",
+    "She stops. I am lying on the floor between you, considerably shorter than I was. Everybody cuts in sometimes. What matters is the next five seconds."
+   ],
+   "choices": [
+    {
+     "text": "Keep going. It’s a good point about standards, she can see your enthusiasm, and stopping would only draw attention to it.",
+     "to": "cutoff-x",
+     "outcome": "cutoff-c"
+    },
+    {
+     "text": "Finish your point quickly, since you’ve started it, and then apologize and ask her to go on.",
+     "to": "roleplay",
+     "outcome": "cutoff-b"
+    },
+    {
+     "text": "“Sorry, I cut you off. Get them to a point where they can…?” Then wait for the end.",
+     "to": "roleplay",
+     "outcome": "cutoff-a"
+    }
+   ]
+  },
+  {
+   "id": "cutoff-x",
+   "station": "cutoff",
+   "title": "Standards, a monologue",
+   "text": [
+    "You speak about standards for some time. You have views on naming.",
+    "“Disagree,” says Marguerite, when you are done. “I was going to say, to a point where they can disagree. Out loud. Without anybody getting talked over.” She lets that one hang in the air. For once, I am not enjoying the silence either."
+   ],
+   "choices": [
+    {
+     "text": "Say sorry. Mean it.",
+     "to": "roleplay"
+    }
+   ]
+  },
+  {
+   "id": "roleplay",
+   "station": "roleplay",
+   "title": "Marguerite plays an engineer",
+   "text": [
+    "“Disagree,” says Marguerite, giving the word some room. “Out loud, and safely. So let’s try something. I’m Anneke, on your team. I’m good, and I’ve missed my last three deadlines. This is our one-to-one. You start.”",
+    "She slumps a little in her chair, and it is alarming how fast Marguerite is gone. “Hi,” says Anneke, to the table."
+   ],
+   "choices": [
+    {
+     "text": "“Hi. It seems like something’s been getting in the way these last few weeks.” Then give her time.",
+     "to": "how",
+     "outcome": "roleplay-a"
+    },
+    {
+     "text": "“Hi. You’ve missed three in a row, so I’ve put together a plan to get you back on track.”",
+     "to": "roleplay-x",
+     "outcome": "roleplay-c"
+    },
+    {
+     "text": "“Hi. So, what’s going on with these deadlines? Talk me through where each of the three got to.”",
+     "to": "how",
+     "outcome": "roleplay-b"
+    }
+   ]
+  },
+  {
+   "id": "roleplay-x",
+   "station": "roleplay",
+   "title": "A plan with milestones",
+   "text": [
+    "Anneke nods at the plan. She says it looks good. She says thank you. She says “fine” the way people sign for parcels.",
+    "Then Marguerite sits up and is herself again. “My dad’s been in hospital for a month,” she says. “That was the answer. You were one question away.” You try it again, from “Hi.”"
+   ],
+   "choices": [
+    {
+     "text": "Try it again, from “Hi.”",
+     "to": "how"
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "station": "how",
+   "title": "By Friday",
+   "text": [
+    "“Good,” says Marguerite. “Now I’m the vice president. I’ve just read an article on an airplane.” She sits up very straight. “I want the whole platform running in a second region. By Friday.”",
+    "It is Tuesday. The team is launching four museums on Thursday. The Tangent, for once, is speechless.",
+    "She is watching to see what you do with a bad idea that has a title."
+   ],
+   "choices": [
+    {
+     "text": "“We can’t do that by Friday, and here are the three reasons why it isn’t possible.”",
+     "to": "lost",
+     "outcome": "how-b"
+    },
+    {
+     "text": "“Friday. Absolutely, leave it with me.” You can work out the details with the team later on.",
+     "to": "how-x",
+     "outcome": "how-c"
+    },
+    {
+     "text": "“Hmm. How would we do that by Friday and still launch the four museums on Thursday?”",
+     "to": "lost",
+     "outcome": "how-a"
+    }
+   ]
+  },
+  {
+   "id": "how-x",
+   "station": "how",
+   "title": "Wednesday, in theory",
+   "text": [
+    "“Great,” says the vice president, and leaves for another imaginary airplane.",
+    "Marguerite becomes your team. All six of them. She does the voices. By the fourth one, you would like to speak to the manager, and it is you. “How,” you say. “I should have asked how.”"
+   ],
+   "choices": [
+    {
+     "text": "Keep that word.",
+     "to": "lost"
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "station": "lost",
+   "title": "The title page",
+   "text": [
+    "Last one with Marguerite. “How do you keep a team learning when everybody’s flat out?” You pause. Lovely. You make your point: a protected hour each week. Lovely. Then your proof has a man named Gerald in it, and Gerald had a boat.",
+    "You are now four minutes in. It is 2017. You are describing varnish. Marguerite’s face is patient and very far away, and you realize that you have no idea how you got here.",
+    "This happens to everybody. Look at the pad. It says “keep learning.” What do you do?"
+   ],
+   "choices": [
+    {
+     "text": "“I’ve wandered. You asked how I keep a team learning. The short answer is one protected hour a week.” Then stop.",
+     "to": "hall3",
+     "outcome": "lost-a"
+    },
+    {
+     "text": "“I’m sorry. What was the question again?”",
+     "to": "hall3",
+     "outcome": "lost-b"
+    },
+    {
+     "text": "Keep going with confidence. If Gerald’s story runs long enough, it’s bound to pass the question again.",
+     "to": "lost-x",
+     "outcome": "lost-c"
+    }
+   ]
+  },
+  {
+   "id": "lost-x",
+   "station": "lost",
+   "title": "Varnish",
+   "text": [
+    "You learn a great deal about yourself in the next three minutes. So does Marguerite. Chiefly it is about varnish.",
+    "“So,” she says at last, throwing you a rope, “an hour a week?” An hour a week. You had said it already. You had been standing on the answer, and you left it to look for the answer."
+   ],
+   "choices": [
+    {
+     "text": "Take the rope.",
+     "to": "hall3"
+    }
+   ]
+  },
+  {
+   "id": "hall3",
+   "station": "lost",
+   "title": "Drill on the stairs",
+   "text": [
+    "One flight up to the last room. Third drill, and it is the one that fixes boats.",
+    "Pick any question you have been asked in an interview. Set a timer for sixty seconds and answer out loud. When it rings, stop, even in the middle of a word, and say: “The question was…” If you can say it, you were holding it. If you can’t, find the exact sentence where you let go. It is nearly always the word “actually,” or somebody’s name.",
+    "Do that five times this week. I will be there for all of them. I’m not busy. I’m a pause."
+   ],
+   "choices": [
+    {
+     "text": "The top floor.",
+     "to": "clock-ask"
+    }
+   ]
+  },
+  {
+   "id": "clock-ask",
+   "station": "clock",
+   "title": "The one about the clocks",
+   "text": [
+    "Room four. Casimir Dunmore is vice president of engineering. He has a corner office, a kind face, and no known full stops.",
+    "“My grandfather mended clocks,” he begins, “and people would bring him one that had stopped, and they’d say, add something, a new spring, a new wheel, and he never would, he’d open it and take things out, dust mostly, once a wasp, and I think of that because we’ve got thirty-one tools on this platform, and everybody who joins wants to give me the thirty-second, so what I’d want to know is what you’d stop doing here in your first month, because you know, the clocks were never short of parts, and he kept some of them going for sixty years, and there’s one behind you, actually, it’s eleven minutes slow, but it’s never once stopped.”",
+    "He looks at the clock with great love. Then he looks at you."
+   ],
+   "choices": [
+    {
+     "text": "Say “Hmm, let’s see.” Look at the clock. Turn the page.",
+     "to": "clock"
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "station": "stop",
+   "title": "The thirty-second tool",
+   "text": [
+    "“What would I stop doing?” you say. “Hmm.” Excellent. You have repeated the question. You are holding it in both hands. I have a full two seconds, and I have put my feet up.",
+    "The Playwright bursts in. He has a ninety-day plan! It has phases! He has been saving it since Sunday! It contains, on page two, a new tool."
+   ],
+   "choices": [
+    {
+     "text": "“Great question. So, I have a ninety-day plan. In phase one, I’d bring in…”",
+     "to": "stop-x",
+     "outcome": "stop-c"
+    },
+    {
+     "text": "“I’d stop five things.” Then list them: noisy alerts, manual releases, long status meetings, duplicate dashboards and weekend changes.",
+     "to": "concern",
+     "outcome": "stop-b"
+    },
+    {
+     "text": "“I’d stop the alerts nobody acts on. I’d ask the team which ones they ignore, and switch those off first. I wouldn’t add anything until that was done.”",
+     "to": "concern",
+     "outcome": "stop-a"
+    }
+   ]
+  },
+  {
+   "id": "stop-x",
+   "station": "stop",
+   "title": "Number thirty-two",
+   "text": [
+    "It is a very good tool. You describe the dashboard. Casimir’s eyes travel slowly to the clock, in search of comfort.",
+    "“That’d be thirty-two,” he says. The Playwright lowers his script. Even he can hear it now."
+   ],
+   "choices": [
+    {
+     "text": "Put the script away.",
+     "to": "concern"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "station": "clock",
+   "title": "Somewhere in the clock shop",
+   "text": [
+    "There was a question in there. It went by quite fast, in the middle, between a wasp and a grandfather.",
+    "What was it?"
+   ],
+   "choices": [
+    {
+     "text": "How you’d keep old systems running for a long time.",
+     "to": "clock-x",
+     "outcome": "clock-c"
+    },
+    {
+     "text": "What you’d stop doing here in the first month.",
+     "to": "stop",
+     "outcome": "clock-a"
+    },
+    {
+     "text": "What you’d do here in your first month.",
+     "to": "stop",
+     "outcome": "clock-b"
+    }
+   ]
+  },
+  {
+   "id": "clock-x",
+   "station": "clock",
+   "title": "A lecture on longevity",
+   "text": [
+    "You talk about maintenance, patching and lifecycle. It is all sound. Casimir listens warmly, because he likes clocks.",
+    "“Yes,” he says, “but what would you stop?” Behind you, the clock ticks, eleven minutes late, in no hurry whatever. I should like to be that clock."
+   ],
+   "choices": [
+    {
+     "text": "What would you stop?",
+     "to": "stop"
+    }
+   ]
+  },
+  {
+   "id": "concern",
+   "station": "concern",
+   "title": "The thing in the room",
+   "text": [
+    "Casimir folds his hands. “I’ll be honest with you. You’re a cloud person. We’ve got forty thousand headsets out there, in drawers, in puddles, in the gift shop. You’ve never run hardware. That worries me.”",
+    "It is true. You haven’t. It is on your résumé, by its absence.",
+    "Every one of us in here wants to do something about it. The Playwright wants a speech, and the Tangent remembers a printer."
+   ],
+   "choices": [
+    {
+     "text": "“That’s true, I haven’t. But I’m a fast learner, and I’ve picked up plenty of new things before.”",
+     "to": "ask",
+     "outcome": "concern-b"
+    },
+    {
+     "text": "“It sounds like you’ve seen cloud people treat the headsets as somebody else’s problem. I haven’t run hardware. I’d spend my first week in the repair room.”",
+     "to": "ask",
+     "outcome": "concern-a"
+    },
+    {
+     "text": "“Well, a headset is basically a very small server when you think about it, so in a way I have.”",
+     "to": "concern-x",
+     "outcome": "concern-c"
+    }
+   ]
+  },
+  {
+   "id": "concern-x",
+   "station": "concern",
+   "title": "A very small server",
+   "text": [
+    "Casimir opens a drawer. He takes out a headset that has been through a washing machine, and puts it on the desk between you.",
+    "“Go on, then,” he says kindly. “Reboot it.” There is some lint in it. You look at the lint. “I haven’t run hardware,” you say. “Tell me about the washing machine.” He lights up like a museum."
+   ],
+   "choices": [
+    {
+     "text": "Ask about the washing machine.",
+     "to": "ask"
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "station": "ask",
+   "title": "Any questions for me?",
+   "text": [
+    "The clock says ten to four, so it is one minute past. “Well,” says Casimir, “have you got any questions for me?”",
+    "This is the only part of the day in which you are officially the listener. I have been looking forward to it since breakfast."
+   ],
+   "choices": [
+    {
+     "text": "“What’s in your tech stack, and which of the thirty-one tools does the team use most?”",
+     "to": "number",
+     "outcome": "ask-b"
+    },
+    {
+     "text": "“No, I think you’ve covered everything, thanks. It’s all been really clear.”",
+     "to": "ask-x",
+     "outcome": "ask-c"
+    },
+    {
+     "text": "“What would have to be true six months from now for you to say this hire worked?”",
+     "to": "number",
+     "outcome": "ask-a"
+    }
+   ]
+  },
+  {
+   "id": "ask-x",
+   "station": "ask",
+   "title": "Really clear",
+   "text": [
+    "“Oh,” says Casimir. “Good.” He looks a little let down, like a man who has laid out a second cup.",
+    "There were nineteen minutes left. I would have taken them. I’d have taken any of them."
+   ],
+   "choices": [
+    {
+     "text": "Shake hands. Down to the lobby.",
+     "to": "number"
+    }
+   ]
+  },
+  {
+   "id": "number",
+   "station": "number",
+   "title": "A number in the elevator",
+   "text": [
+    "Odalys rides down with you. She waits until the doors close. They teach recruiters that. “So,” she says lightly, “what are you looking for, salary-wise?”",
+    "There are four floors to go. The elevator hums. You have done your homework, and there is a sensible range on the last page of your pad."
+   ],
+   "choices": [
+    {
+     "text": "“Let’s see. What range has been set for the role?” If she’d still like yours first, give her the one on your pad.",
+     "to": "door",
+     "outcome": "number-a"
+    },
+    {
+     "text": "“Oh, I’m flexible, honestly. Whatever’s normal. I mean, I’m not really doing it for the money.”",
+     "to": "number-x",
+     "outcome": "number-c"
+    },
+    {
+     "text": "Give her the range on your pad, plainly, and then stop talking.",
+     "to": "door",
+     "outcome": "number-b"
+    }
+   ]
+  },
+  {
+   "id": "number-x",
+   "station": "number",
+   "title": "Three discounts",
+   "text": [
+    "“Flexible,” writes Odalys. She is not being unkind. She has a box on the form, and you have just filled it in for her, small.",
+    "Third floor. Second floor. I was right there the whole way down. I would have stood next to you."
+   ],
+   "choices": [
+    {
+     "text": "The doors open.",
+     "to": "door"
+    }
+   ]
+  },
+  {
+   "id": "door",
+   "station": "door",
+   "title": "The thing you should have said",
+   "text": [
+    "The lobby. Odalys thanks you for coming. Handshake, smile, door.",
+    "And then it arrives, complete and shining: the perfect ending for Bram’s question about the two alarms. It is so good. It has a rhythm. He is only two floors up.",
+    "The French have a name for this. It means the wit of the staircase. You are standing at the bottom of the staircase."
+   ],
+   "choices": [
+    {
+     "text": "Ask to pop back up. It’ll take thirty seconds, and it really does finish the story.",
+     "to": "door-x",
+     "outcome": "door-c"
+    },
+    {
+     "text": "Thank her, go home, and put that one thought in your thank-you note to Bram, in a sentence.",
+     "to": "nudge",
+     "outcome": "door-a"
+    },
+    {
+     "text": "Tell Odalys quickly, right there in the lobby, and ask if she could pass it on to Bram.",
+     "to": "nudge",
+     "outcome": "door-b"
+    }
+   ]
+  },
+  {
+   "id": "door-x",
+   "station": "door",
+   "title": "Thirty seconds",
+   "text": [
+    "Bram is in a meeting. The meeting has glass walls. He sees you. He raises one hand, slowly, like a man on a dock watching a dog release a handbrake.",
+    "You tell him through the glass. I’m told it lost something. You mouth “thank you” and take the stairs."
+   ],
+   "choices": [
+    {
+     "text": "Down the staircase, wittily.",
+     "to": "nudge"
+    }
+   ]
+  },
+  {
+   "id": "nudge",
+   "station": "nudge",
+   "title": "Day nine",
+   "text": [
+    "They said that you’d hear within a week. It has been nine days. This is me as well, you know: the long version. I do not care for it either.",
+    "The Playwright has written to Odalys six times in your head. The third draft had footnotes. What do you actually send?"
+   ],
+   "choices": [
+    {
+     "text": "“Hi Odalys. Have you gone another way on the platform lead role?”",
+     "to": "last",
+     "outcome": "nudge-a"
+    },
+    {
+     "text": "“Hi Odalys. Just checking in to see if there’s any update!”",
+     "to": "last",
+     "outcome": "nudge-b"
+    },
+    {
+     "text": "Send four paragraphs that restate your interest, expand on two of your answers, and mention that a week has now passed.",
+     "to": "nudge-x",
+     "outcome": "nudge-c"
+    }
+   ]
+  },
+  {
+   "id": "nudge-x",
+   "station": "nudge",
+   "title": "Seen",
+   "text": [
+    "Odalys opens it on her phone, scrolls, scrolls, and marks it to read later. Later is a very large room with a great many emails in it.",
+    "The next day you send one line. She answers in four minutes."
+   ],
+   "choices": [
+    {
+     "text": "Your phone rings.",
+     "to": "last"
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "title": "The phone rings",
+   "text": [
+    "It’s Odalys. She says hello, and then she says, “So, how do you feel it went?”",
+    "Before you answer, take this. It is everything I know, and it fits on the back of a museum ticket. Catch: write two words that hold the question. Pause: “Hmm, let’s see.” Point: the answer, first. Proof: one example. Park: stop.",
+    "And for when they’re the one talking: repeat the word with the weight on it. Name what you hear. Ask what, or how. Then leave some room. That’s all listening is. It’s leaving some room.",
+    "She’s waiting. It’s all right. Two seconds is nothing. Go on."
+   ],
+   "final": true
+  },
+  {
+   "id": "end-a",
+   "title": "Two whole seconds",
+   "text": [
+    "“Hmm,” you say. And then there I am: two whole seconds, broad and sunlit, with room to turn around in. Nobody evicts me. “I enjoyed it. I learned more than I said.”",
+    "“That’s funny,” says Odalys. “All four of them told me that you were easy to talk to. Ilse used two sentences.” She offers you the job, and then a number. You say, “Let’s see,” and she improves it.",
+    "I’d like to stay, if that’s all right. I don’t take up much room. The Tangent has been asking after you, by the way. See him on weekends. He’s wonderful on weekends."
+   ],
+   "ending": {
+    "min": 58
+   }
+  },
+  {
+   "id": "end-b",
+   "title": "A decent silence",
+   "text": [
+    "“Good, I think,” you say, only a little quickly. I got one second out of you. I’ve had much worse.",
+    "“They liked you,” says Odalys. “They’d like one more conversation. Marguerite says there was a boat.” There was a boat. But you turned it around, or most of it.",
+    "You caught most of the questions, and you let most people finish. Look through your debrief for the places where you spoke first, and practice those. I’ll hold your spot."
+   ],
+   "ending": {
+    "min": 32
+   }
+  },
+  {
+   "id": "end-c",
+   "title": "Getting a word in",
+   "text": [
+    "“Really well!” you say, on top of the end of her question. “I thought Bram and I really clicked. Did he mention the raccoon?”",
+    "“He did,” says Odalys. “Several people have mentioned the raccoon.” It’s a no, and it’s a gentle one. They thought that you knew your subject. They weren’t sure that you had heard theirs.",
+    "That can be fixed, and it’s a good deal easier than hardware. Take a pencil. Do the three drills this week, then come back and try the building again."
+   ],
+   "ending": {
+    "min": 10
+   }
+  },
+  {
+   "id": "end-d",
+   "title": "What was the question?",
+   "text": [
+    "You begin with the weather on the day. The weather brings you to the ferry, the ferry to the coast guard, and the coast guard to a man named Gerald. Odalys puts the phone down on her desk, gently, and finishes a spreadsheet.",
+    "Eleven minutes later, you come up for air. “Sorry,” you say. “What was the question?” But she has another call, and the line is quiet, and it’s only me.",
+    "Hello. I’m not angry. I’m a pause; I don’t have the range. Shall we go again from the top? This time, before you tap anything, say it out loud: “Let’s see.”"
+   ],
+   "ending": {
+    "min": -999
+   }
+  }
+ ]
+}
