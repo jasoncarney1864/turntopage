@@ -29,6 +29,8 @@ function visited(){const v=new Set();if(sec(st.at).station)v.add(sec(st.at).stat
 function draw(){
   const s=$('map'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const per=W<560?6:9,rows=Math.ceil(STATIONS.length/per),padX=W<560?34:72,rowH=(H-24)/rows,gap=(W-2*padX)/(per-1);
+  /* Long routes get more rows: grow the map so each row keeps its usual height. */
+  const want=Math.round(24+rows*(W<560?69:73));if(Math.abs(H-want)>2){s.parentElement.style.height=want+'px';return}
   const pos=STATIONS.map((_,i)=>{const r=Math.floor(i/per),c=i%per,x=r%2?W-padX-c*gap:padX+c*gap;return[x,14+rowH*r+rowH*.32]});
   let d='M'+pos[0][0]+' '+pos[0][1];
   for(let i=1;i<pos.length;i++){const[,b]=pos[i-1],[x,y]=pos[i];if(y!==b){const side=x>W/2?1:-1,rx=side>0?W-padX+(W<560?30:46):padX-(W<560?30:46);d+=` C${rx} ${b} ${rx} ${y} ${x} ${y}`}else d+=` L${x} ${y}`}

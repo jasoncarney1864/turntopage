@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const ids = fs.readdirSync(dist).filter(d => fs.existsSync(path.join(dist, d, 'index.html')) && fs.existsSync(path.join(dist, d, '..', 'assets')) && !['about', 'assets'].includes(d));
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 for (const id of ids) {
   const page = await browser.newPage();
   await page.goto(pathToFileURL(path.join(dist, id, 'index.html')).href + '#print-edition');

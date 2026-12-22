@@ -1,0 +1,2235 @@
+{
+ "id": "az-104-v2",
+ "exam": "AZ-104",
+ "vendor": "Microsoft",
+ "certification": "Azure Administrator Associate",
+ "title": "The Landing Zone V2",
+ "tagline": "A branching AZ-104 sequel. Merge a kayak factory into your landing zone and live with every choice.",
+ "blurb": "A year after the spring launch, Harbor & Pine buys Driftline Boatworks. Bring 300 people, a factory and a second Azure subscription into your landing zone, across identity, governance, networking, load balancing, storage, compute and monitoring.",
+ "mapLabel": "Route map of your merger decisions",
+ "icon": "landing",
+ "factCheck": "An original study story for the Microsoft AZ-104 exam. Its topics follow the order of a full AZ-104 study cram (identity, governance, networking, load balancing, storage, compute, monitoring), told through original scenarios. Facts checked against Microsoft Learn documentation in December 2026; service names and limits change, so confirm anything critical in the current docs.",
+ "printSeed": 20261210,
+ "theme": {
+  "line": [
+   "#0f6b5c",
+   "#4fd1b5"
+  ],
+  "band": [
+   "#0f6b5c",
+   "#08332c"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "sync",
+   "label": "Hybrid sync",
+   "act": "Identity",
+   "short": "Sync"
+  },
+  {
+   "id": "guests",
+   "label": "Guests",
+   "act": "Identity"
+  },
+  {
+   "id": "groups",
+   "label": "Groups",
+   "act": "Identity"
+  },
+  {
+   "id": "sspr",
+   "label": "SSPR",
+   "act": "Identity"
+  },
+  {
+   "id": "regions",
+   "label": "Regions",
+   "act": "Governance"
+  },
+  {
+   "id": "subs",
+   "label": "Subscriptions",
+   "act": "Governance",
+   "short": "Subs"
+  },
+  {
+   "id": "cost",
+   "label": "Cost",
+   "act": "Governance"
+  },
+  {
+   "id": "policy",
+   "label": "Policy",
+   "act": "Governance"
+  },
+  {
+   "id": "rbac",
+   "label": "RBAC",
+   "act": "Governance"
+  },
+  {
+   "id": "vnet",
+   "label": "VNet overlap",
+   "act": "Network",
+   "short": "VNet"
+  },
+  {
+   "id": "avnm",
+   "label": "AVNM",
+   "act": "Network"
+  },
+  {
+   "id": "firewall",
+   "label": "Firewall",
+   "act": "Network",
+   "short": "FW"
+  },
+  {
+   "id": "dns",
+   "label": "DNS",
+   "act": "Network"
+  },
+  {
+   "id": "hybrid",
+   "label": "ExpressRoute",
+   "act": "Network",
+   "short": "ER"
+  },
+  {
+   "id": "udr",
+   "label": "UDRs",
+   "act": "Network"
+  },
+  {
+   "id": "paas",
+   "label": "PaaS access",
+   "act": "Network",
+   "short": "PaaS"
+  },
+  {
+   "id": "ilb",
+   "label": "Internal LB",
+   "act": "Load balancing",
+   "short": "ILB"
+  },
+  {
+   "id": "edge",
+   "label": "Edge",
+   "act": "Load balancing",
+   "short": "Edge"
+  },
+  {
+   "id": "tiers",
+   "label": "Blob tiers",
+   "act": "Storage",
+   "short": "Tiers"
+  },
+  {
+   "id": "data",
+   "label": "Data moves",
+   "act": "Storage",
+   "short": "Data"
+  },
+  {
+   "id": "files",
+   "label": "Azure Files",
+   "act": "Storage",
+   "short": "Files"
+  },
+  {
+   "id": "access",
+   "label": "Keys & SAS",
+   "act": "Storage",
+   "short": "Access"
+  },
+  {
+   "id": "iac",
+   "label": "Bicep",
+   "act": "Compute"
+  },
+  {
+   "id": "disks",
+   "label": "Disks",
+   "act": "Compute"
+  },
+  {
+   "id": "apps",
+   "label": "Apps",
+   "act": "Compute"
+  },
+  {
+   "id": "monitor",
+   "label": "Alerts & logs",
+   "act": "Monitoring",
+   "short": "Logs"
+  },
+  {
+   "id": "netwatch",
+   "label": "Net Watcher",
+   "act": "Monitoring",
+   "short": "NetW"
+  }
+ ],
+ "outcomes": {
+  "start-c": {
+   "station": "sync",
+   "grade": "bad",
+   "concept": "Directory synchronization",
+   "why": "Two accounts per person means two passwords, temporary passwords sent by email, and cloud accounts that stay enabled when HR disables someone in AD. Synchronization exists so one directory stays the source of authority."
+  },
+  "start-a": {
+   "station": "sync",
+   "grade": "good",
+   "concept": "Hybrid identity: Entra Cloud Sync and password hash sync",
+   "why": "Sync keeps on-premises AD as the source of truth, so people keep one identity and leavers lose access everywhere. Cloud Sync uses lightweight agents (install more than one for high availability) and is Microsoft's suggested starting point for new sync where it covers your needs; Entra Connect Sync is still needed for some features Cloud Sync lacks. Password hash sync keeps cloud sign-in working when the factory is offline and enables leaked credential detection."
+  },
+  "start-b": {
+   "station": "sync",
+   "grade": "okay",
+   "concept": "Pass-through authentication",
+   "why": "Pass-through authentication keeps password checks on premises, which some policies require. But every cloud sign-in then depends on on-premises agents and domain controllers being reachable: if the factory loses power, nobody signs in. Microsoft recommends turning on password hash sync too, at least as a backup."
+  },
+  "guests-a": {
+   "station": "guests",
+   "grade": "good",
+   "concept": "Entra B2B collaboration, groups and access reviews",
+   "why": "Guests sign in with their own organization's account, so their MFA comes with them and their access ends when their employer disables them. Granting through a group keeps permissions in one place, and access reviews (an Entra ID P2 or Entra ID Governance feature) remove guests nobody vouches for."
+  },
+  "guests-b": {
+   "station": "guests",
+   "grade": "okay",
+   "concept": "Granting access to guests",
+   "why": "Guests are the right identity type. But forty separate assignments are forty things to audit and forty to remove, and nothing prompts anyone to check they're still needed. Assign access to a group."
+  },
+  "guests-c": {
+   "station": "guests",
+   "grade": "bad",
+   "concept": "External identities",
+   "why": "Member accounts you create are yours to secure: a shared password, none of the agency's MFA, and accounts that outlive the project when nobody remembers to delete them."
+  },
+  "groups-c": {
+   "station": "groups",
+   "grade": "bad",
+   "concept": "Direct license assignment",
+   "why": "Hundreds of manual assignments drift: leavers keep paid licenses and movers keep old access. Assignment also fails outright for users with no usage location, which synced accounts often lack."
+  },
+  "groups-b": {
+   "station": "groups",
+   "grade": "okay",
+   "concept": "Assigned groups",
+   "why": "Group-based licensing is the right tool, but somebody has to remember to move people between groups when their job changes. A dynamic rule does that from the directory."
+  },
+  "groups-a": {
+   "station": "groups",
+   "grade": "good",
+   "concept": "Dynamic groups and group-based licensing",
+   "why": "A dynamic membership rule such as user.department -eq \"Factory\" keeps membership right as HR data changes, and group-based licensing adds and removes licenses with it. Both need Entra ID P1. A user still needs a usage location before any license can be assigned."
+  },
+  "sspr-b": {
+   "station": "sspr",
+   "grade": "okay",
+   "concept": "SSPR scope and writeback",
+   "why": "It helps the handful of cloud-only accounts, but nearly every Driftline user is synced. Without writeback they still can't reset a password that lives in AD."
+  },
+  "sspr-a": {
+   "station": "sspr",
+   "grade": "good",
+   "concept": "Self-service password reset with writeback",
+   "why": "A synced user's password lives in AD, so a reset in the cloud has to be written back on premises. Password writeback needs Entra ID P1 and works with Cloud Sync or Connect Sync. Combined registration lets people set up MFA and SSPR methods in one go."
+  },
+  "sspr-c": {
+   "station": "sspr",
+   "grade": "bad",
+   "concept": "Password security",
+   "why": "A predictable password given to dozens of people is the first thing an attacker tries. SSPR removes both the ticket and the shared secret."
+  },
+  "regions-c": {
+   "station": "regions",
+   "grade": "bad",
+   "concept": "Choosing a region",
+   "why": "Cross-continent latency slows every factory transaction, and customer data may leave the country you promised to keep it in. Price differences between regions rarely outweigh that."
+  },
+  "regions-b": {
+   "station": "regions",
+   "grade": "okay",
+   "concept": "Paired regions",
+   "why": "The pair is a sensible default for geo-redundancy, but it may lack a VM size or zones you need. Check service availability before you commit."
+  },
+  "regions-a": {
+   "station": "regions",
+   "grade": "good",
+   "concept": "Regions, availability zones and region pairs",
+   "why": "Not every region offers every service, VM size or availability zones, and some newer regions have no pair. Pairs matter for geo-redundant storage and staggered platform updates. Latency and data residency come first."
+  },
+  "subs-a": {
+   "station": "subs",
+   "grade": "good",
+   "concept": "Transferring a subscription to another Entra directory",
+   "why": "The resources stay where they are, but every Azure role assignment and custom role is deleted, managed identities stop working, and Key Vaults keep the old tenant ID. Export the assignments first and fix each of these after the move. Then place the subscription under the right management group."
+  },
+  "subs-c": {
+   "station": "subs",
+   "grade": "bad",
+   "concept": "Subscription directory changes",
+   "why": "Changing the directory removes all role assignments and breaks managed identities and Key Vault access. Done blind, it locks Driftline's team out and breaks every app that used an identity."
+  },
+  "subs-b": {
+   "station": "subs",
+   "grade": "okay",
+   "concept": "Working across tenants",
+   "why": "It works, but two tenants mean two identity systems, two sets of guardrails, and guest accounts for your own admins. Azure Lighthouse helps across tenants, but one tenant is simpler."
+  },
+  "cost-b": {
+   "station": "cost",
+   "grade": "okay",
+   "concept": "Budget scope and thresholds",
+   "why": "An actual-spend alert at 100% arrives after the money is gone and doesn't say which team spent it. Scope budgets to subscriptions or resource groups and add forecasted thresholds."
+  },
+  "cost-c": {
+   "station": "cost",
+   "grade": "bad",
+   "concept": "What a budget does",
+   "why": "A budget is an alert. Nothing stops when it's reached unless you build automation through an action group."
+  },
+  "cost-a": {
+   "station": "cost",
+   "grade": "good",
+   "concept": "Budgets, forecast alerts and cost analysis",
+   "why": "Budgets alert; they don't stop anything on their own. Forecasted thresholds warn you before the money is spent, an action group can notify owners or start automation, and cost analysis grouped by tag shows who spent it."
+  },
+  "savings-a": {
+   "station": "cost",
+   "grade": "good",
+   "concept": "Reservations, savings plans, Azure Hybrid Benefit and Spot VMs",
+   "why": "Commitment discounts suit steady usage, Azure Hybrid Benefit reuses licenses you already own with Software Assurance, and Spot VMs use spare capacity at a deep discount but can be evicted with 30 seconds' notice, which suits interruptible batch work."
+  },
+  "savings-c": {
+   "station": "cost",
+   "grade": "bad",
+   "concept": "Spot VM eviction",
+   "why": "Spot VMs can be evicted whenever Azure needs the capacity back or the price passes your maximum. That's fine for a render job and a disaster for a database."
+  },
+  "savings-b": {
+   "station": "cost",
+   "grade": "okay",
+   "concept": "Pay-as-you-go",
+   "why": "Auto-shutdown on dev is worth doing, but leaving steady production VMs on pay-as-you-go leaves the biggest discounts unused."
+  },
+  "policy-b": {
+   "station": "policy",
+   "grade": "okay",
+   "concept": "Remediation versus scripts",
+   "why": "The script fixes today. But the policy already covers new resources, and a remediation task would have fixed the rest with an audit trail."
+  },
+  "policy-a": {
+   "station": "policy",
+   "grade": "good",
+   "concept": "Azure Policy remediation tasks",
+   "why": "Modify and DeployIfNotExists act on resources as they are created or updated. Existing resources are fixed with a remediation task, which runs as the assignment's managed identity, so that identity needs a role that can write tags."
+  },
+  "policy-c": {
+   "station": "policy",
+   "grade": "bad",
+   "concept": "The Deny effect",
+   "why": "Deny blocks creating or updating non-compliant resources; it doesn't fix existing ones. Driftline's deployments that touch old resources start failing, and the tags are still missing."
+  },
+  "rbac-c": {
+   "station": "rbac",
+   "grade": "bad",
+   "concept": "The Contributor role",
+   "why": "Contributor can create and delete almost anything in its scope. One tired operator at 3 a.m. can delete the wrong resource group."
+  },
+  "rbac-a": {
+   "station": "rbac",
+   "grade": "good",
+   "concept": "Custom roles and least privilege",
+   "why": "A custom role lists exactly the actions needed (for example */read plus Microsoft.Compute/virtualMachines/start/action, restart/action and deallocate/action) and the scopes where it can be assigned. Assigned to a group, it's easy to audit."
+  },
+  "rbac-b": {
+   "station": "rbac",
+   "grade": "okay",
+   "concept": "Built-in roles",
+   "why": "Built-in roles are the right place to start, but Virtual Machine Contributor can also create and delete VMs, which is more than this job needs."
+  },
+  "vnet-c": {
+   "station": "vnet",
+   "grade": "bad",
+   "concept": "Public connectivity between networks",
+   "why": "Every service needs a public IP, and every public IP is something to scan. Peering keeps traffic private on Microsoft's network."
+  },
+  "vnet-b": {
+   "station": "vnet",
+   "grade": "okay",
+   "concept": "Private Link service",
+   "why": "Private Link service can publish an app that sits behind a Standard Load Balancer to another network even when the address spaces overlap. It's a valid bridge, but it works one service at a time and the overlap remains."
+  },
+  "vnet-a": {
+   "station": "vnet",
+   "grade": "good",
+   "concept": "Non-overlapping address spaces",
+   "why": "Peered VNets can't overlap, and you can't change a subnet's range while it holds resources. Re-addressing from a plan is work once, and it keeps every future connection routable."
+  },
+  "avnm-a": {
+   "station": "avnm",
+   "grade": "good",
+   "concept": "Azure Virtual Network Manager connectivity",
+   "why": "Network groups can be static or dynamic, with dynamic membership driven by Azure Policy. A hub-and-spoke connectivity configuration creates and maintains the peerings, gateway transit included. Configurations take effect only after they're deployed to a region."
+  },
+  "avnm-c": {
+   "station": "avnm",
+   "grade": "bad",
+   "concept": "Mesh connectivity",
+   "why": "A mesh lets spokes talk directly, skipping the hub firewall, and it joins sandbox networks to production ones."
+  },
+  "avnm-b": {
+   "station": "avnm",
+   "grade": "okay",
+   "concept": "Peering as code",
+   "why": "Code beats clicking, but each new spoke still needs someone to add it. Virtual Network Manager picks new spokes up automatically."
+  },
+  "secadmin-b": {
+   "station": "avnm",
+   "grade": "okay",
+   "concept": "Policy for NSG rules",
+   "why": "A deny policy stops new risky rules, which helps. But it only catches rules written the way it expects, and existing rules stay until someone fixes them."
+  },
+  "secadmin-c": {
+   "station": "avnm",
+   "grade": "bad",
+   "concept": "Centrally enforced rules",
+   "why": "A request isn't a control. Each spoke team owns its NSG, and one higher-priority allow undoes the deny."
+  },
+  "secadmin-a": {
+   "station": "avnm",
+   "grade": "good",
+   "concept": "Security admin rules",
+   "why": "Security admin rules are evaluated before NSGs. A Deny ends evaluation there, so no NSG can override it. Always allow also skips the NSGs, so use it with care."
+  },
+  "firewall-c": {
+   "station": "firewall",
+   "grade": "bad",
+   "concept": "Egress filtering",
+   "why": "Allow-all outbound turns the firewall into an expensive router. Malware on one factory PC can reach anywhere."
+  },
+  "firewall-b": {
+   "station": "firewall",
+   "grade": "okay",
+   "concept": "IP-based rules",
+   "why": "They work until a vendor's content delivery network changes addresses, which can happen any day."
+  },
+  "firewall-a": {
+   "station": "firewall",
+   "grade": "good",
+   "concept": "Azure Firewall policy, application rules and DNS proxy",
+   "why": "Application rules filter HTTP and HTTPS by FQDN; network rules filter by address, port and protocol. Parent and child policies share baseline rules across firewalls. DNS proxy makes clients and the firewall resolve names the same way, which FQDNs in network rules depend on."
+  },
+  "pubdns-a": {
+   "station": "dns",
+   "grade": "good",
+   "concept": "Azure DNS public zones, delegation and alias records",
+   "why": "A zone only answers once the parent delegates to it with NS records, which for a registered domain means changing the name servers at the registrar. Alias records point the apex at an Azure resource such as a public IP or Front Door and follow it when it changes; a CNAME isn't allowed at the apex."
+  },
+  "pubdns-c": {
+   "station": "dns",
+   "grade": "bad",
+   "concept": "DNS delegation",
+   "why": "Without the name servers changed at the registrar, nobody ever asks Azure DNS. The zone is perfect and invisible."
+  },
+  "pubdns-b": {
+   "station": "dns",
+   "grade": "okay",
+   "concept": "Apex records",
+   "why": "A static A record works until the address changes, and then the site disappears. An alias record tracks the resource."
+  },
+  "privdns-b": {
+   "station": "dns",
+   "grade": "okay",
+   "concept": "Manual DNS records",
+   "why": "It works, but every new or rebuilt VM needs a hand-made record, and a stale record sends traffic to the wrong place."
+  },
+  "privdns-a": {
+   "station": "dns",
+   "grade": "good",
+   "concept": "Private DNS zones and autoregistration",
+   "why": "Autoregistration creates and removes VM records automatically. A VNet can have autoregistration with only one private zone, but it can be linked to many zones for resolution. The resolver lets on-premises clients and other spokes use the same answers."
+  },
+  "privdns-c": {
+   "station": "dns",
+   "grade": "bad",
+   "concept": "Azure-provided name resolution",
+   "why": "Azure's built-in names only resolve inside the same VNet. Across peered VNets you need private DNS zones or your own DNS servers."
+  },
+  "hybrid-b": {
+   "station": "hybrid",
+   "grade": "okay",
+   "concept": "VPN gateway throughput",
+   "why": "Bigger gateway SKUs raise throughput, but the internet path still varies from hour to hour."
+  },
+  "hybrid-c": {
+   "station": "hybrid",
+   "grade": "bad",
+   "concept": "ExpressRoute resilience",
+   "why": "A circuit's two connections protect against one link failing, not against an outage at the provider or the peering location. Without a backup path, the factory goes dark with them."
+  },
+  "hybrid-a": {
+   "station": "hybrid",
+   "grade": "good",
+   "concept": "ExpressRoute with VPN failover",
+   "why": "ExpressRoute is a private connection through a connectivity provider, with predictable latency; private peering reaches your VNets. Both gateways share GatewaySubnet (/27 or larger), and a site-to-site VPN is a cheap backup path. ExpressRoute traffic isn't encrypted by default."
+  },
+  "udr-b": {
+   "station": "udr",
+   "grade": "okay",
+   "concept": "NSGs versus inspection",
+   "why": "NSGs filter by address and port, which is something, but give no central inspection or logging."
+  },
+  "udr-a": {
+   "station": "udr",
+   "grade": "good",
+   "concept": "User-defined routes for symmetric inspection",
+   "why": "Gateways learn spoke routes over peering, so traffic skips the hub firewall unless GatewaySubnet has routes for the spoke prefixes. Return traffic must also go through the firewall, or it drops the half-seen flows. Spoke route tables can also turn off gateway route propagation."
+  },
+  "udr-c": {
+   "station": "udr",
+   "grade": "bad",
+   "concept": "GatewaySubnet route tables",
+   "why": "A 0.0.0.0/0 route isn't supported on GatewaySubnet and can break the gateway. Route the specific spoke prefixes instead."
+  },
+  "paas-a": {
+   "station": "paas",
+   "grade": "good",
+   "concept": "Private endpoints for hybrid access",
+   "why": "A private endpoint gives the server a private IP that on-premises clients can reach over ExpressRoute or VPN, as long as their DNS resolves the name to it. Service endpoints only cover traffic from the subnet itself."
+  },
+  "paas-b": {
+   "station": "paas",
+   "grade": "okay",
+   "concept": "Service endpoint limits",
+   "why": "It secures the app subnet's path, but factory clients can't use a service endpoint, so engineers lose access or someone reopens public access."
+  },
+  "paas-c": {
+   "station": "paas",
+   "grade": "bad",
+   "concept": "Allow Azure services",
+   "why": "That setting lets in connections from any Azure service, including other customers' resources, not just yours."
+  },
+  "ilb-b": {
+   "station": "ilb",
+   "grade": "okay",
+   "concept": "Probe types",
+   "why": "A TCP probe passes as long as the port accepts connections, even if the app behind it is hung."
+  },
+  "ilb-a": {
+   "station": "ilb",
+   "grade": "good",
+   "concept": "Standard Load Balancer and health probes",
+   "why": "Standard is zone-redundant and closed by default. An HTTP probe on a health page checks that the app works, not just that the port is open. VMs in two or more zones carry a 99.99% SLA."
+  },
+  "ilb-c": {
+   "station": "ilb",
+   "grade": "bad",
+   "concept": "Basic Load Balancer retirement",
+   "why": "Basic Load Balancer was retired on September 30, 2025, along with Basic public IPs. Use Standard."
+  },
+  "appgw-c": {
+   "station": "edge",
+   "grade": "bad",
+   "concept": "Layer 4 versus layer 7",
+   "why": "Azure Load Balancer works at layer 4 and never sees a URL, so there's no such thing as a rule per path. Path routing needs Application Gateway or Front Door."
+  },
+  "appgw-a": {
+   "station": "edge",
+   "grade": "good",
+   "concept": "Application Gateway v2 and WAF",
+   "why": "Application Gateway is a layer-7 load balancer: it routes by URL path or host name, can end and re-encrypt TLS, and runs a web application firewall. Detection mode only logs; prevention mode blocks."
+  },
+  "appgw-b": {
+   "station": "edge",
+   "grade": "okay",
+   "concept": "WAF modes",
+   "why": "Detection mode is right while you tune, but left there it only writes down the attacks. Tune exclusions, then switch to prevention."
+  },
+  "global-a": {
+   "station": "edge",
+   "grade": "good",
+   "concept": "Azure Front Door",
+   "why": "Front Door is a global layer-7 entry point with an anycast edge, fast failover between origins by health probe, caching and WAF. Traffic Manager is DNS-based and works for any protocol; the cross-region load balancer is global but layer 4."
+  },
+  "global-c": {
+   "station": "edge",
+   "grade": "bad",
+   "concept": "Global load balancing",
+   "why": "Manual DNS changes at 2 a.m. are slow and error-prone, and cached answers keep sending people to the region that's down."
+  },
+  "global-b": {
+   "station": "edge",
+   "grade": "okay",
+   "concept": "Traffic Manager",
+   "why": "It handles failover, but it's DNS-based: clients keep old answers until the TTL runs out, and there's no caching or edge WAF."
+  },
+  "tiers-b": {
+   "station": "tiers",
+   "grade": "okay",
+   "concept": "The cold tier",
+   "why": "Cold is online and cheaper than cool, but for files nobody opens for years, archive costs far less."
+  },
+  "tiers-c": {
+   "station": "tiers",
+   "grade": "bad",
+   "concept": "Archive tier redundancy",
+   "why": "The archive tier isn't supported on ZRS, GZRS or RA-GZRS accounts, so the move fails."
+  },
+  "tiers-a": {
+   "station": "tiers",
+   "grade": "good",
+   "concept": "Access tiers and lifecycle management",
+   "why": "Hot, cool (30-day minimum), cold (90) and archive (180) trade storage price against access price. Archive is offline: rehydrating a blob can take up to 15 hours, and the tier isn't supported on ZRS, GZRS or RA-GZRS accounts. Lifecycle rules move and delete blobs automatically."
+  },
+  "datamove-b": {
+   "station": "data",
+   "grade": "okay",
+   "concept": "Storage Explorer",
+   "why": "It works and uses AzCopy underneath, but nobody wants to babysit a 40 TB drag and drop, and every catch-up sync is manual."
+  },
+  "datamove-a": {
+   "station": "data",
+   "grade": "good",
+   "concept": "AzCopy and data transfer options",
+   "why": "AzCopy is the scriptable, resumable tool for bulk copies and repeat syncs. Storage Explorer uses AzCopy underneath but is manual. For far more data or far less bandwidth, Azure Data Box ships disks instead."
+  },
+  "datamove-c": {
+   "station": "data",
+   "grade": "bad",
+   "concept": "Portal uploads",
+   "why": "The portal is for a few files, not 40 TB. It ties up a browser for weeks and doesn't pick up where it left off."
+  },
+  "replication-a": {
+   "station": "data",
+   "grade": "good",
+   "concept": "Object replication",
+   "why": "Object replication copies block blobs asynchronously between accounts, in any region, by rule. It needs blob versioning on both accounts and change feed on the source."
+  },
+  "replication-b": {
+   "station": "data",
+   "grade": "okay",
+   "concept": "Read-access geo-redundancy",
+   "why": "RA-GRS gives a read-only copy, but only in the paired region, with replication lag and no choice of where."
+  },
+  "replication-c": {
+   "station": "data",
+   "grade": "bad",
+   "concept": "Copy scripts",
+   "why": "A nightly full copy is slow, pays for every transaction again, and leaves the second region a day behind."
+  },
+  "files-b": {
+   "station": "files",
+   "grade": "okay",
+   "concept": "Direct access to Azure Files",
+   "why": "Secure and simple, but every file open crosses the WAN. File Sync's local cache would make big files feel local."
+  },
+  "files-c": {
+   "station": "files",
+   "grade": "bad",
+   "concept": "Storage account keys",
+   "why": "The account key is full control of everything in the account. Mapping drives with it wipes out every folder permission."
+  },
+  "files-a": {
+   "station": "files",
+   "grade": "good",
+   "concept": "Azure Files identity-based access and Azure File Sync",
+   "why": "Identity-based access (AD DS, Entra Domain Services or Entra Kerberos) lets share-level RBAC roles and NTFS permissions apply to each user. File Sync keeps hot files on a local Windows server and tiers cold ones to the cloud."
+  },
+  "sas-b": {
+   "station": "access",
+   "grade": "okay",
+   "concept": "SAS scope",
+   "why": "An account SAS with every permission on every service is far more than an upload needs, and the only way to revoke it early is to rotate the key."
+  },
+  "sas-a": {
+   "station": "access",
+   "grade": "good",
+   "concept": "Shared access signatures and stored access policies",
+   "why": "A service SAS can be limited to one container, the exact permissions, HTTPS and a time window. Basing it on a stored access policy lets you revoke it by changing the policy instead of rotating account keys. Where the user has an Entra identity, a user delegation SAS is preferred; it lasts at most seven days."
+  },
+  "sas-c": {
+   "station": "access",
+   "grade": "bad",
+   "concept": "Account keys",
+   "why": "The key grants full control of the account and never expires. Rotating it breaks everything else that uses it."
+  },
+  "cmk-c": {
+   "station": "access",
+   "grade": "bad",
+   "concept": "Purge protection",
+   "why": "Customer-managed keys for storage require soft delete and purge protection, for good reason: lose the key and the data is unreadable."
+  },
+  "cmk-b": {
+   "station": "access",
+   "grade": "okay",
+   "concept": "Microsoft-managed keys",
+   "why": "The data is already encrypted, and infrastructure encryption adds a second layer, but the auditor asked for keys the company controls."
+  },
+  "cmk-a": {
+   "station": "access",
+   "grade": "good",
+   "concept": "Customer-managed keys for Azure Storage",
+   "why": "Storage is always encrypted at rest. With customer-managed keys, the key lives in Key Vault or Managed HSM, the account reaches it through a managed identity, and the vault must have soft delete and purge protection turned on."
+  },
+  "iac-a": {
+   "station": "iac",
+   "grade": "good",
+   "concept": "Bicep, what-if and deployment modes",
+   "why": "Bicep compiles to ARM templates. What-if previews the changes before they happen. Incremental mode, the default, leaves resources that aren't in the template alone."
+  },
+  "iac-c": {
+   "station": "iac",
+   "grade": "bad",
+   "concept": "Complete deployment mode",
+   "why": "Complete mode deletes resources in the resource group that aren't in the template. Anything you forgot to write down is gone."
+  },
+  "iac-b": {
+   "station": "iac",
+   "grade": "okay",
+   "concept": "Exported templates",
+   "why": "Export is a starting point, but the output is verbose, hard-codes values and can't include some resource types."
+  },
+  "disks-c": {
+   "station": "disks",
+   "grade": "bad",
+   "concept": "Disk performance",
+   "why": "Standard HDD suits backups and rarely used data. A busy database on it times out."
+  },
+  "disks-a": {
+   "station": "disks",
+   "grade": "good",
+   "concept": "Managed disk types",
+   "why": "Premium SSD v2 sets capacity, IOPS and throughput separately, and you can change performance without downtime. Ultra disks go further still. Neither can be an OS disk."
+  },
+  "disks-b": {
+   "station": "disks",
+   "grade": "okay",
+   "concept": "Premium SSD sizing",
+   "why": "Performance comes with the size tier, so you pay for capacity you don't need to get the IOPS."
+  },
+  "apps-b": {
+   "station": "apps",
+   "grade": "okay",
+   "concept": "Azure Container Instances",
+   "why": "ACI is quick and simple, but it doesn't autoscale, and you build TLS and failover yourself."
+  },
+  "apps-a": {
+   "station": "apps",
+   "grade": "good",
+   "concept": "Choosing a container host",
+   "why": "Container Apps runs containers without servers to manage, with autoscaling, revisions and managed ingress; App Service hosts web containers with slots and custom domains. Container Instances suits simple or short-lived containers. AKS is full Kubernetes, with the cluster work that comes with it."
+  },
+  "apps-c": {
+   "station": "apps",
+   "grade": "bad",
+   "concept": "AKS for a small app",
+   "why": "AKS hands you a Kubernetes cluster to upgrade, size and secure. For one container and no Kubernetes skills, that's a lot of work for no benefit."
+  },
+  "appsvc-b": {
+   "station": "apps",
+   "grade": "okay",
+   "concept": "Basic tier limits",
+   "why": "Basic can scale out by hand but has no deployment slots or autoscale, so deploys still cause errors and someone must remember every sale day."
+  },
+  "appsvc-c": {
+   "station": "apps",
+   "grade": "bad",
+   "concept": "Free and Shared tiers",
+   "why": "Free and Shared run on shared compute with daily CPU quotas and no SLA. They're for testing."
+  },
+  "appsvc-a": {
+   "station": "apps",
+   "grade": "good",
+   "concept": "App Service plans, deployment slots and autoscale",
+   "why": "Deployment slots and autoscale need the Standard tier or higher. Swapping a warmed-up staging slot into production avoids cold starts. Scaling up changes the instance size; scaling out adds instances."
+  },
+  "alerts-c": {
+   "station": "monitor",
+   "grade": "bad",
+   "concept": "Alert fatigue",
+   "why": "Deleting alerts silences real problems too. Tune them instead."
+  },
+  "alerts-a": {
+   "station": "monitor",
+   "grade": "good",
+   "concept": "Alert processing rules and action groups",
+   "why": "Alert processing rules can suppress notifications on a schedule, or add action groups across many alerts, without editing each rule. Dynamic thresholds learn what normal looks like. Action groups decide who hears about it and how."
+  },
+  "alerts-b": {
+   "station": "monitor",
+   "grade": "okay",
+   "concept": "Manual suppression",
+   "why": "It works until somebody forgets on Monday. A scheduled alert processing rule does it every week."
+  },
+  "logs-a": {
+   "station": "monitor",
+   "grade": "good",
+   "concept": "Log Analytics retention and table plans",
+   "why": "Each table has interactive retention, queried at full speed, and total retention of up to 12 years; older data is kept cheaply and searched or restored when needed. The Basic and Auxiliary table plans cost less for high-volume logs you rarely query."
+  },
+  "logs-b": {
+   "station": "monitor",
+   "grade": "okay",
+   "concept": "Diagnostic settings to storage",
+   "why": "Storage is cheap and meets the retention rule, but you can't query it with KQL in the workspace."
+  },
+  "logs-c": {
+   "station": "monitor",
+   "grade": "bad",
+   "concept": "The daily cap",
+   "why": "When the daily cap is reached, the workspace stops collecting most data until the next day, security data included. It's a safety net, not a cost plan."
+  },
+  "netwatch-c": {
+   "station": "netwatch",
+   "grade": "bad",
+   "concept": "Testing the right path",
+   "why": "Your home internet isn't the factory's path, so the test tells you nothing about the problem."
+  },
+  "netwatch-b": {
+   "station": "netwatch",
+   "grade": "okay",
+   "concept": "One-off checks",
+   "why": "Connection troubleshoot is great at the moment of failure, but intermittent problems are gone by the time you run it."
+  },
+  "netwatch-a": {
+   "station": "netwatch",
+   "grade": "good",
+   "concept": "Network Watcher Connection Monitor",
+   "why": "Connection Monitor runs continuous tests from Azure VMs or on-premises machines with an agent, and records latency, loss and the path, so an intermittent problem leaves evidence. Connection troubleshoot, next hop and IP flow verify are for one-off checks."
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "station": "sync",
+   "title": "One year later",
+   "text": [
+    "A year after the spring catalog launch, Harbor & Pine is buying Driftline Boatworks, the kayak maker two states inland that builds half of what the stores sell. Driftline brings 300 people, a factory, a small server room and an Azure subscription of its own.",
+    "Priya puts the deal memo on your desk. “Day one is in eight weeks. On day one, every Driftline person signs in to our apps with the password they already have.”",
+    "Driftline runs Active Directory Domain Services on two domain controllers at the factory. Tomas, their IT manager, has looked after it for nine years."
+   ],
+   "choices": [
+    {
+     "text": "Create new cloud-only accounts for all 300 people in your Microsoft Entra tenant, and email each of them a temporary password.",
+     "to": "start-x",
+     "outcome": "start-c"
+    },
+    {
+     "text": "Install Microsoft Entra Cloud Sync provisioning agents on two Driftline servers, sync users and groups into your tenant, and turn on password hash synchronization.",
+     "to": "guests",
+     "outcome": "start-a"
+    },
+    {
+     "text": "Install Microsoft Entra Connect Sync with pass-through authentication only, so every password check goes back to Driftline's domain controllers.",
+     "to": "guests",
+     "outcome": "start-b"
+    }
+   ]
+  },
+  {
+   "id": "start-x",
+   "station": "sync",
+   "title": "Two of everyone",
+   "text": [
+    "By day three the helpdesk has 140 tickets from people locked out of one account or the other. Two weeks later, a forklift driver who left Driftline in the spring still signs in to the parts portal, because his cloud account was never touched.",
+    "Tomas installs Cloud Sync over a weekend, and you spend a week merging duplicate accounts."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "guests"
+    }
+   ]
+  },
+  {
+   "id": "guests",
+   "station": "guests",
+   "title": "The design agency",
+   "text": [
+    "Driftline's new kayak line is being designed by an outside agency. Forty of their people need the shared design app and one storage container for twelve weeks.",
+    "The agency has its own Microsoft 365 tenant, with its own MFA policies."
+   ],
+   "choices": [
+    {
+     "text": "Invite them as B2B guest users, add them to a group that grants the access, and set up an access review so their sponsor confirms each guest every month.",
+     "to": "groups",
+     "outcome": "guests-a"
+    },
+    {
+     "text": "Invite them as guests, and grant each guest access one at a time.",
+     "to": "groups",
+     "outcome": "guests-b"
+    },
+    {
+     "text": "Create forty member accounts in your tenant with a shared starter password, and delete them when the project ends.",
+     "to": "guests-x",
+     "outcome": "guests-c"
+    }
+   ]
+  },
+  {
+   "id": "guests-x",
+   "station": "guests",
+   "title": "The accounts that stayed",
+   "text": [
+    "The project wraps up in March. In June an audit finds eleven of the forty agency accounts still enabled. Three signed in last week, and all of them still use the starter password."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "groups"
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "station": "groups",
+   "title": "Three hundred licenses",
+   "text": [
+    "Every Driftline employee needs a Microsoft 365 license and a Microsoft Entra ID P1 license, and factory staff need the shop-floor apps. People change departments every month, and HR updates the department field in AD when they do."
+   ],
+   "choices": [
+    {
+     "text": "Assign licenses to each user directly, in the admin center, as people join.",
+     "to": "groups-x",
+     "outcome": "groups-c"
+    },
+    {
+     "text": "Create assigned groups, add people to them by hand, and use group-based licensing.",
+     "to": "sspr",
+     "outcome": "groups-b"
+    },
+    {
+     "text": "Create dynamic membership groups from the synced department attribute, and assign licenses and app access to those groups.",
+     "to": "sspr",
+     "outcome": "groups-a"
+    }
+   ]
+  },
+  {
+   "id": "groups-x",
+   "station": "groups",
+   "title": "License drift",
+   "text": [
+    "Lena's first invoice shows 37 licenses for people who no longer work at Driftline. Half of March's new hires can't open the shop-floor app, and nine assignments failed because those users had no usage location."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "sspr"
+    }
+   ]
+  },
+  {
+   "id": "sspr",
+   "station": "sspr",
+   "title": "Forgot my password",
+   "text": [
+    "Every Monday morning the helpdesk gets sixty password tickets. Most come from factory staff who sign in once a week."
+   ],
+   "choices": [
+    {
+     "text": "Turn on self-service password reset for cloud-only users.",
+     "to": "regions",
+     "outcome": "sspr-b"
+    },
+    {
+     "text": "Turn on SSPR for everyone with two methods required, use combined security info registration, and enable password writeback in Cloud Sync so resets reach on-premises AD.",
+     "to": "regions",
+     "outcome": "sspr-a"
+    },
+    {
+     "text": "Have the helpdesk reset passwords to one standard seasonal password and ask people to change it.",
+     "to": "sspr-x",
+     "outcome": "sspr-c"
+    }
+   ]
+  },
+  {
+   "id": "sspr-x",
+   "station": "sspr",
+   "title": "Spring2027",
+   "text": [
+    "A password spray tries the obvious seasonal password against every account in the tenant. Four Driftline accounts that never changed it are taken over before lunch."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "regions"
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "station": "regions",
+   "title": "A second harbor",
+   "text": [
+    "Driftline ships from the Midwest. Priya wants a second Azure region for the factory systems, and as a disaster recovery site for the website."
+   ],
+   "choices": [
+    {
+     "text": "Pick the region with the lowest VM prices, even though it's on another continent.",
+     "to": "regions-x",
+     "outcome": "regions-c"
+    },
+    {
+     "text": "Use your current region's paired region, without checking what it offers.",
+     "to": "subs",
+     "outcome": "regions-b"
+    },
+    {
+     "text": "Choose a nearby region that has availability zones and every service and VM size you need, then check its pairing and data residency.",
+     "to": "subs",
+     "outcome": "regions-a"
+    }
+   ]
+  },
+  {
+   "id": "regions-x",
+   "station": "regions",
+   "title": "Two hundred milliseconds",
+   "text": [
+    "The factory's parts app crawls, because every click crosses an ocean twice. Legal asks why order data is stored abroad. You rebuild in a region two states away."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "subs"
+    }
+   ]
+  },
+  {
+   "id": "subs",
+   "station": "subs",
+   "title": "The subscription from another tenant",
+   "text": [
+    "Driftline's Azure subscription belongs to Driftline's own Microsoft Entra tenant. Priya wants it governed with everything else, under your Corp management group."
+   ],
+   "choices": [
+    {
+     "text": "Transfer the subscription into your tenant after taking an inventory of what depends on the old directory, then recreate role assignments, managed identities and Key Vault access.",
+     "to": "cost",
+     "outcome": "subs-a"
+    },
+    {
+     "text": "Change the subscription's directory on Friday afternoon. It's only a setting.",
+     "to": "subs-x",
+     "outcome": "subs-c"
+    },
+    {
+     "text": "Leave it in Driftline's tenant and manage it as a guest.",
+     "to": "cost",
+     "outcome": "subs-b"
+    }
+   ]
+  },
+  {
+   "id": "subs-x",
+   "station": "subs",
+   "title": "Monday",
+   "text": [
+    "On Monday Driftline's team can't see their own resources, because every role assignment is gone. The ordering app fails because its managed identity can no longer read Key Vault. You spend two days rebuilding access from screenshots."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "cost"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "station": "cost",
+   "title": "The budget",
+   "text": [
+    "Lena wants to know before, not after, when Driftline's spending is running hot."
+   ],
+   "choices": [
+    {
+     "text": "Create one budget on the billing account that emails Lena when actual spend passes 100%.",
+     "to": "savings",
+     "outcome": "cost-b"
+    },
+    {
+     "text": "Set a budget so Azure stops resources when the limit is reached.",
+     "to": "cost-x",
+     "outcome": "cost-c"
+    },
+    {
+     "text": "Create a budget per subscription with alerts at 80% forecasted and 100% actual, sent to the owners through an action group, and review cost analysis grouped by tag each week.",
+     "to": "savings",
+     "outcome": "cost-a"
+    }
+   ]
+  },
+  {
+   "id": "cost-x",
+   "station": "cost",
+   "title": "It didn't stop",
+   "text": [
+    "A forgotten test cluster runs all month. The budget emailed on day nine, nobody read it, and nothing stopped. The overage is bigger than the factory's coffee budget for the year."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "savings"
+    }
+   ]
+  },
+  {
+   "id": "savings",
+   "station": "cost",
+   "title": "Paying less for the same",
+   "text": [
+    "Driftline's bill has three parts: twelve VMs that run all day, every day; a nightly rendering job that can restart if it's interrupted; and Windows Server licenses with Software Assurance that Driftline already owns."
+   ],
+   "choices": [
+    {
+     "text": "Buy a three-year reservation or savings plan for the steady VMs, apply Azure Hybrid Benefit to the Windows Server VMs, and run the render job on Spot VMs.",
+     "to": "policy",
+     "outcome": "savings-a"
+    },
+    {
+     "text": "Use Spot VMs for everything, including the production database, for the deepest discount.",
+     "to": "savings-x",
+     "outcome": "savings-c"
+    },
+    {
+     "text": "Stay on pay-as-you-go and set auto-shutdown on the dev VMs.",
+     "to": "policy",
+     "outcome": "savings-b"
+    }
+   ]
+  },
+  {
+   "id": "savings-x",
+   "station": "cost",
+   "title": "Evicted",
+   "text": [
+    "At 2:14 p.m. on a Tuesday, Azure needs the capacity back. The database VM gets thirty seconds' notice and stops. Orders stop with it."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "policy"
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "station": "policy",
+   "title": "Nine hundred untagged resources",
+   "text": [
+    "Now that the subscription sits under your Corp management group, your policy that copies the costCenter tag from each resource group applies to it. Driftline's 900 existing resources are still untagged."
+   ],
+   "choices": [
+    {
+     "text": "Run a one-time script that tags everything.",
+     "to": "rbac",
+     "outcome": "policy-b"
+    },
+    {
+     "text": "Create a remediation task for the Modify assignment, so its managed identity tags the existing resources.",
+     "to": "rbac",
+     "outcome": "policy-a"
+    },
+    {
+     "text": "Change the tag policy's effect to Deny so Driftline is forced to fix it.",
+     "to": "policy-x",
+     "outcome": "policy-c"
+    }
+   ]
+  },
+  {
+   "id": "policy-x",
+   "station": "policy",
+   "title": "The tag wall",
+   "text": [
+    "Driftline's nightly deployment fails on 214 resources. Tomas starts calling it the tag wall. You switch the effect back to Modify and run a remediation task."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "rbac"
+    }
+   ]
+  },
+  {
+   "id": "rbac",
+   "station": "rbac",
+   "title": "Restart, but don’t touch",
+   "text": [
+    "Driftline's night operators need to start, restart and stop the factory VMs, and see everything in the subscription. They must not create or delete anything."
+   ],
+   "choices": [
+    {
+     "text": "Give the operators Contributor on the subscription and trust them.",
+     "to": "rbac-x",
+     "outcome": "rbac-c"
+    },
+    {
+     "text": "Create a custom role with read access plus the VM start, restart and deallocate actions, assignable in the Driftline subscription, and assign it to the operators' group.",
+     "to": "vnet",
+     "outcome": "rbac-a"
+    },
+    {
+     "text": "Assign the built-in Virtual Machine Contributor role to the operators' group.",
+     "to": "vnet",
+     "outcome": "rbac-b"
+    }
+   ]
+  },
+  {
+   "id": "rbac-x",
+   "station": "rbac",
+   "title": "Four letters",
+   "text": [
+    "An operator cleaning up a failed test deletes rg-factory-prod instead of rg-factory-test. The names differ by four letters."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "vnet"
+    }
+   ]
+  },
+  {
+   "id": "vnet",
+   "station": "vnet",
+   "title": "Same numbers, different houses",
+   "text": [
+    "Time to connect Driftline's network. Their Azure VNet uses 10.101.0.0/16, a range your own IP plan gave to your spokes. Azure refuses to peer them."
+   ],
+   "choices": [
+    {
+     "text": "Skip peering and connect the two networks over public IP addresses.",
+     "to": "vnet-x",
+     "outcome": "vnet-c"
+    },
+    {
+     "text": "Publish only the two Driftline apps that need to be reached through Private Link services, and leave the old VNet unpeered.",
+     "to": "avnm",
+     "outcome": "vnet-b"
+    },
+    {
+     "text": "Build a new Driftline spoke from your IP plan, move the workloads into it, and peer it to the hub.",
+     "to": "avnm",
+     "outcome": "vnet-a"
+    }
+   ]
+  },
+  {
+   "id": "vnet-x",
+   "station": "vnet",
+   "title": "Found",
+   "text": [
+    "Within a week the factory database's public IP shows up in an internet scan. You build the new spoke after all."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "avnm"
+    }
+   ]
+  },
+  {
+   "id": "avnm",
+   "station": "avnm",
+   "title": "Fourteen spokes",
+   "text": [
+    "Between the two companies and two regions there are now fourteen spokes, with more coming. Every peering was built by hand, and last month one was missing its gateway transit setting."
+   ],
+   "choices": [
+    {
+     "text": "Use Azure Virtual Network Manager: a network group whose members come from a policy that matches a tag, and a hub-and-spoke connectivity configuration deployed to both regions.",
+     "to": "secadmin",
+     "outcome": "avnm-a"
+    },
+    {
+     "text": "Use Virtual Network Manager with a mesh configuration across every VNet, so everything can reach everything.",
+     "to": "avnm-x",
+     "outcome": "avnm-c"
+    },
+    {
+     "text": "Keep peering by hand, but write each peering in Bicep.",
+     "to": "secadmin",
+     "outcome": "avnm-b"
+    }
+   ]
+  },
+  {
+   "id": "avnm-x",
+   "station": "avnm",
+   "title": "The shortcut",
+   "text": [
+    "A sandbox VM reaches the payroll database directly through the mesh. The firewall logs show nothing, because the traffic never went near the firewall."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "secadmin"
+    }
+   ]
+  },
+  {
+   "id": "secadmin",
+   "station": "avnm",
+   "title": "No RDP, ever",
+   "text": [
+    "Security wants a guarantee: no VM in any spoke accepts RDP or SSH from the internet, whatever a spoke owner puts in their own network security group."
+   ],
+   "choices": [
+    {
+     "text": "Assign an Azure Policy that denies NSG rules allowing 3389 or 22 from any source.",
+     "to": "firewall",
+     "outcome": "secadmin-b"
+    },
+    {
+     "text": "Ask each spoke owner to add a deny rule to their NSG.",
+     "to": "secadmin-x",
+     "outcome": "secadmin-c"
+    },
+    {
+     "text": "Create a Virtual Network Manager security admin rule that denies inbound 3389 and 22 from the internet, and deploy it to every network group.",
+     "to": "firewall",
+     "outcome": "secadmin-a"
+    }
+   ]
+  },
+  {
+   "id": "secadmin-x",
+   "station": "avnm",
+   "title": "Priority 100",
+   "text": [
+    "A spoke owner chasing a vendor problem adds Allow 3389 from Any at priority 100, above the deny. Nobody notices for a month."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "firewall"
+    }
+   ]
+  },
+  {
+   "id": "firewall",
+   "station": "firewall",
+   "title": "The vendor list",
+   "text": [
+    "Factory machines must reach six vendor update sites by name, and nothing else on the internet. Their outbound traffic already goes through Azure Firewall in the hub."
+   ],
+   "choices": [
+    {
+     "text": "Allow all outbound traffic from the factory subnets so updates stop failing.",
+     "to": "firewall-x",
+     "outcome": "firewall-c"
+    },
+    {
+     "text": "Allow the vendor sites with network rules that use their current IP addresses.",
+     "to": "pubdns",
+     "outcome": "firewall-b"
+    },
+    {
+     "text": "Use a parent firewall policy for company-wide rules and a child policy per region. Allow the six sites with application rules by FQDN, and turn on DNS proxy.",
+     "to": "pubdns",
+     "outcome": "firewall-a"
+    }
+   ]
+  },
+  {
+   "id": "firewall-x",
+   "station": "firewall",
+   "title": "Calling home",
+   "text": [
+    "A compromised shop-floor PC talks to an unknown server for two weeks before anyone looks. The firewall logged every connection, and allowed every one."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "pubdns"
+    }
+   ]
+  },
+  {
+   "id": "pubdns",
+   "station": "dns",
+   "title": "A new name",
+   "text": [
+    "Marketing is launching driftlineboats.example as the new brand site and wants its DNS hosted in Azure. The domain is registered with an outside registrar."
+   ],
+   "choices": [
+    {
+     "text": "Create a public DNS zone in Azure, set the registrar's name servers to the four Azure DNS name servers for the zone, and point the apex at the site with an alias record.",
+     "to": "privdns",
+     "outcome": "pubdns-a"
+    },
+    {
+     "text": "Create the zone and records in Azure, and leave the registrar's name servers as they are.",
+     "to": "pubdns-x",
+     "outcome": "pubdns-c"
+    },
+    {
+     "text": "Create and delegate the zone, and use an A record with the site's current IP address at the apex.",
+     "to": "privdns",
+     "outcome": "pubdns-b"
+    }
+   ]
+  },
+  {
+   "id": "pubdns-x",
+   "station": "dns",
+   "title": "Nobody asked",
+   "text": [
+    "On launch morning the new name points nowhere new. Your zone was right; the internet just never asked it. You change the name servers and wait for caches to expire."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "privdns"
+    }
+   ]
+  },
+  {
+   "id": "privdns",
+   "station": "dns",
+   "title": "Names on the inside",
+   "text": [
+    "Driftline's VMs call each other by host name. Now they sit in different spokes, and the names have stopped resolving."
+   ],
+   "choices": [
+    {
+     "text": "Create the private zone and add each VM's A record by hand.",
+     "to": "hybrid",
+     "outcome": "privdns-b"
+    },
+    {
+     "text": "Create a private DNS zone, link it to each spoke with autoregistration on, and make sure the hub's DNS Private Resolver can answer for it.",
+     "to": "hybrid",
+     "outcome": "privdns-a"
+    },
+    {
+     "text": "Rely on Azure-provided name resolution, which already gives every VM a name.",
+     "to": "privdns-x",
+     "outcome": "privdns-c"
+    }
+   ]
+  },
+  {
+   "id": "privdns-x",
+   "station": "dns",
+   "title": "Still nothing",
+   "text": [
+    "The names still don't resolve across spokes, because Azure's built-in names stop at the edge of each VNet. You set up a private zone the next morning."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "hybrid",
+   "station": "hybrid",
+   "title": "The heavy files",
+   "text": [
+    "The factory moves 40 GB of CAD files to Azure every day, and the site-to-site VPN over its business internet line chokes every afternoon. Priya wants a private, predictable link."
+   ],
+   "choices": [
+    {
+     "text": "Upgrade to a larger VPN gateway SKU and a faster internet line.",
+     "to": "udr",
+     "outcome": "hybrid-b"
+    },
+    {
+     "text": "Order ExpressRoute and remove the VPN, since an ExpressRoute circuit is already redundant.",
+     "to": "hybrid-x",
+     "outcome": "hybrid-c"
+    },
+    {
+     "text": "Order an ExpressRoute circuit with private peering, add an ExpressRoute gateway in the hub beside the VPN gateway, and keep the VPN as a backup path.",
+     "to": "udr",
+     "outcome": "hybrid-a"
+    }
+   ]
+  },
+  {
+   "id": "hybrid-x",
+   "station": "hybrid",
+   "title": "The backhoe",
+   "text": [
+    "A construction crew cuts the provider's fiber near the factory. Both ExpressRoute connections ran through the same conduit. The factory is offline for nine hours."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "udr"
+    }
+   ]
+  },
+  {
+   "id": "udr",
+   "station": "udr",
+   "title": "The path that skipped the firewall",
+   "text": [
+    "With ExpressRoute up, you notice factory traffic going straight from the gateway to the spoke VMs. The firewall never sees it."
+   ],
+   "choices": [
+    {
+     "text": "Leave routing alone, and filter factory traffic with NSGs in each spoke.",
+     "to": "paas",
+     "outcome": "udr-b"
+    },
+    {
+     "text": "Add a route table to GatewaySubnet that sends each spoke prefix to the firewall, and give the spoke subnets routes that send on-premises prefixes to the firewall too.",
+     "to": "paas",
+     "outcome": "udr-a"
+    },
+    {
+     "text": "Put a 0.0.0.0/0 route to the firewall on GatewaySubnet.",
+     "to": "udr-x",
+     "outcome": "udr-c"
+    }
+   ]
+  },
+  {
+   "id": "udr-x",
+   "station": "udr",
+   "title": "Gateway down",
+   "text": [
+    "The gateway stops passing traffic to the factory. You remove the route and add one per spoke prefix instead."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "paas"
+    }
+   ]
+  },
+  {
+   "id": "paas",
+   "station": "paas",
+   "title": "Reaching the database from the factory",
+   "text": [
+    "Driftline's parts app uses Azure SQL Database. Factory engineers also query it directly over ExpressRoute, and security wants the server off the internet."
+   ],
+   "choices": [
+    {
+     "text": "Create a private endpoint for the SQL server in the Driftline spoke, disable public access, and have the factory's DNS forward the privatelink zone to the resolver.",
+     "to": "ilb",
+     "outcome": "paas-a"
+    },
+    {
+     "text": "Add a Microsoft.Sql service endpoint to the app subnet and allow only that subnet.",
+     "to": "ilb",
+     "outcome": "paas-b"
+    },
+    {
+     "text": "Turn on “Allow Azure services and resources to access this server” and remove the other firewall rules.",
+     "to": "paas-x",
+     "outcome": "paas-c"
+    }
+   ]
+  },
+  {
+   "id": "paas-x",
+   "station": "paas",
+   "title": "Anyone on Azure",
+   "text": [
+    "A penetration tester connects from their own Azure subscription and reaches the login prompt. The setting meant all of Azure, not your part of it."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "ilb"
+    }
+   ]
+  },
+  {
+   "id": "ilb",
+   "station": "ilb",
+   "title": "Two VMs, one address",
+   "text": [
+    "The factory's manufacturing system runs on two VMs on TCP port 5000 and has to stay private. Clients need one address that keeps working if a VM fails."
+   ],
+   "choices": [
+    {
+     "text": "Deploy a Standard internal load balancer with a TCP health probe on port 5000.",
+     "to": "appgw",
+     "outcome": "ilb-b"
+    },
+    {
+     "text": "Deploy a Standard internal load balancer with a zone-redundant frontend, the two VMs in different availability zones, and an HTTP health probe on the app's status page.",
+     "to": "appgw",
+     "outcome": "ilb-a"
+    },
+    {
+     "text": "Deploy a Basic internal load balancer, because it's free.",
+     "to": "ilb-x",
+     "outcome": "ilb-c"
+    }
+   ]
+  },
+  {
+   "id": "ilb-x",
+   "station": "ilb",
+   "title": "Retired",
+   "text": [
+    "The deployment fails, because Basic Load Balancer is retired. You redeploy with Standard."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "appgw"
+    }
+   ]
+  },
+  {
+   "id": "appgw",
+   "station": "edge",
+   "title": "One site, many paths",
+   "text": [
+    "The rebuilt website sends /api to the API servers, /dealers to the dealer portal and everything else to the web tier. It needs TLS and protection from common web attacks."
+   ],
+   "choices": [
+    {
+     "text": "Use a Standard public load balancer with a rule for each path.",
+     "to": "appgw-x",
+     "outcome": "appgw-c"
+    },
+    {
+     "text": "Use Application Gateway v2 with path-based routing rules, a WAF policy in prevention mode, end-to-end TLS and autoscaling.",
+     "to": "global",
+     "outcome": "appgw-a"
+    },
+    {
+     "text": "Use Application Gateway with WAF, but leave the WAF in detection mode for good to avoid false positives.",
+     "to": "global",
+     "outcome": "appgw-b"
+    }
+   ]
+  },
+  {
+   "id": "appgw-x",
+   "station": "edge",
+   "title": "No paths",
+   "text": [
+    "There's no setting for paths on a layer-4 load balancer. You spend an afternoon looking for one, then deploy Application Gateway."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "global"
+    }
+   ]
+  },
+  {
+   "id": "global",
+   "station": "edge",
+   "title": "Both regions at once",
+   "text": [
+    "The website now runs in both regions. Priya wants customers sent to the nearest healthy copy, and an outage in one region to go unnoticed."
+   ],
+   "choices": [
+    {
+     "text": "Put Azure Front Door in front of both regions, with health probes, caching for images and a WAF policy at the edge.",
+     "to": "tiers",
+     "outcome": "global-a"
+    },
+    {
+     "text": "Change the DNS records by hand if a region fails.",
+     "to": "global-x",
+     "outcome": "global-c"
+    },
+    {
+     "text": "Use Azure Traffic Manager with priority routing between the two Application Gateways.",
+     "to": "tiers",
+     "outcome": "global-b"
+    }
+   ]
+  },
+  {
+   "id": "global-x",
+   "station": "edge",
+   "title": "Waiting for the TTL",
+   "text": [
+    "A region has an outage. You change the record at 2:40 a.m., and customers' resolvers keep the old answer for another hour."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "tiers"
+    }
+   ]
+  },
+  {
+   "id": "tiers",
+   "station": "tiers",
+   "title": "Seven years of drawings",
+   "text": [
+    "Driftline has 40 TB of old CAD drawings. Engineers open a few each year, and the law says to keep them for seven years. The storage account you planned to use is geo-zone-redundant (GZRS)."
+   ],
+   "choices": [
+    {
+     "text": "Put them all in the cold tier and leave them there.",
+     "to": "datamove",
+     "outcome": "tiers-b"
+    },
+    {
+     "text": "Move everything to the archive tier on the existing GZRS account.",
+     "to": "tiers-x",
+     "outcome": "tiers-c"
+    },
+    {
+     "text": "Use a new GRS account with last access tracking and a lifecycle policy: cool after 30 days without access, archive after 180, delete after seven years.",
+     "to": "datamove",
+     "outcome": "tiers-a"
+    }
+   ]
+  },
+  {
+   "id": "tiers-x",
+   "station": "tiers",
+   "title": "Not supported",
+   "text": [
+    "The tier change fails on every blob, because archive isn't supported on a GZRS account. You create a GRS account and set up lifecycle rules there."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "datamove"
+    }
+   ]
+  },
+  {
+   "id": "datamove",
+   "station": "data",
+   "title": "Forty terabytes",
+   "text": [
+    "Those drawings live on the factory's file server today. ExpressRoute is up at 2 Gbps."
+   ],
+   "choices": [
+    {
+     "text": "Drag them into Azure Storage Explorer.",
+     "to": "replication",
+     "outcome": "datamove-b"
+    },
+    {
+     "text": "Run AzCopy from a factory server over ExpressRoute, with a scheduled sync to catch changes until cut-over.",
+     "to": "replication",
+     "outcome": "datamove-a"
+    },
+    {
+     "text": "Upload them through the Azure portal, folder by folder.",
+     "to": "datamove-x",
+     "outcome": "datamove-c"
+    }
+   ]
+  },
+  {
+   "id": "datamove-x",
+   "station": "data",
+   "title": "Folder 211",
+   "text": [
+    "Three weeks in, a browser tab crashes during folder 211 of 900. Tomas installs AzCopy and finishes in two days."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "replication"
+    }
+   ]
+  },
+  {
+   "id": "replication",
+   "station": "data",
+   "title": "Photos in both regions",
+   "text": [
+    "Each region's web tier reads product photos from a storage account in its own region. New photos are uploaded only in the first region."
+   ],
+   "choices": [
+    {
+     "text": "Set up object replication from the first account to the second, with blob versioning on both and change feed on the source.",
+     "to": "files",
+     "outcome": "replication-a"
+    },
+    {
+     "text": "Make the first account RA-GRS and have the second region read from its secondary endpoint.",
+     "to": "files",
+     "outcome": "replication-b"
+    },
+    {
+     "text": "Write a nightly script that copies every photo to the second account.",
+     "to": "replication-x",
+     "outcome": "replication-c"
+    }
+   ]
+  },
+  {
+   "id": "replication-x",
+   "station": "data",
+   "title": "A day behind",
+   "text": [
+    "A new kayak goes on sale at 9:00. Customers sent to the second region see a broken image until the script runs at midnight."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "files"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "station": "files",
+   "title": "The factory shares",
+   "text": [
+    "The factory office uses Windows file shares with folder permissions set per department. The server is old, and people want fast local access to the files they use most."
+   ],
+   "choices": [
+    {
+     "text": "Move to Azure Files with identity-based access, and let everyone open files directly over ExpressRoute with no local cache.",
+     "to": "sas",
+     "outcome": "files-b"
+    },
+    {
+     "text": "Create an Azure Files share and map it for everyone using the storage account key.",
+     "to": "files-x",
+     "outcome": "files-c"
+    },
+    {
+     "text": "Move the shares to Azure Files with identity-based access through AD DS, give share-level roles to groups, keep the NTFS permissions, and run Azure File Sync with cloud tiering on a small factory server.",
+     "to": "sas",
+     "outcome": "files-a"
+    }
+   ]
+  },
+  {
+   "id": "files-x",
+   "station": "files",
+   "title": "Everyone is an admin",
+   "text": [
+    "An intern opens the HR folder and finds the salary sheet. With the storage key, every user could open every file."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "sas"
+    }
+   ]
+  },
+  {
+   "id": "sas",
+   "station": "access",
+   "title": "A dealer upload",
+   "text": [
+    "A kayak dealer in another state needs to upload sales photos into one container for the next 30 days. They have no account in your tenant."
+   ],
+   "choices": [
+    {
+     "text": "Generate an account SAS with all permissions, expiring in 30 days.",
+     "to": "cmk",
+     "outcome": "sas-b"
+    },
+    {
+     "text": "Create a stored access policy on the container with create and write only, issue a service SAS based on it that requires HTTPS, and expire it in 30 days.",
+     "to": "cmk",
+     "outcome": "sas-a"
+    },
+    {
+     "text": "Send them the storage account key.",
+     "to": "sas-x",
+     "outcome": "sas-c"
+    }
+   ]
+  },
+  {
+   "id": "sas-x",
+   "station": "access",
+   "title": "Revoking it",
+   "text": [
+    "The dealer's laptop is stolen. The only way to cut them off is to rotate the key, which breaks three of your own apps that used it."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "cmk"
+    }
+   ]
+  },
+  {
+   "id": "cmk",
+   "station": "access",
+   "title": "Our own keys",
+   "text": [
+    "A new auditor requires that Driftline's design files be encrypted with keys the company controls and can rotate."
+   ],
+   "choices": [
+    {
+     "text": "Use customer-managed keys from a key vault without purge protection, so it's easy to clean up later.",
+     "to": "cmk-x",
+     "outcome": "cmk-c"
+    },
+    {
+     "text": "Leave Microsoft-managed keys on and add infrastructure encryption.",
+     "to": "iac",
+     "outcome": "cmk-b"
+    },
+    {
+     "text": "Put the key in a key vault with soft delete and purge protection, give the storage account a user-assigned managed identity that can use it, and turn on automatic key rotation.",
+     "to": "iac",
+     "outcome": "cmk-a"
+    }
+   ]
+  },
+  {
+   "id": "cmk-x",
+   "station": "access",
+   "title": "Refused",
+   "text": [
+    "The setup is refused: the vault needs purge protection. The rule exists because a deleted key would make the data unreadable for good."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "iac"
+    }
+   ]
+  },
+  {
+   "id": "iac",
+   "station": "iac",
+   "title": "Built by hand",
+   "text": [
+    "Driftline's Azure resources were built by clicking in the portal, and no two environments match. Marcus wants everything in code."
+   ],
+   "choices": [
+    {
+     "text": "Write Bicep templates in the repository, run what-if before every deployment, and deploy in incremental mode.",
+     "to": "disks",
+     "outcome": "iac-a"
+    },
+    {
+     "text": "Write the templates, and deploy in complete mode so each resource group matches its template exactly.",
+     "to": "iac-x",
+     "outcome": "iac-c"
+    },
+    {
+     "text": "Export the templates from the portal and use them as they are.",
+     "to": "disks",
+     "outcome": "iac-b"
+    }
+   ]
+  },
+  {
+   "id": "iac-x",
+   "station": "iac",
+   "title": "Forgotten",
+   "text": [
+    "The template left out the factory's license server. Complete mode deleted it, and production stops for a morning while you restore it from backup."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "disks"
+    }
+   ]
+  },
+  {
+   "id": "disks",
+   "station": "disks",
+   "title": "The slow database",
+   "text": [
+    "The factory's SQL Server VM needs much faster data disks at month-end, and its I/O needs swing a lot."
+   ],
+   "choices": [
+    {
+     "text": "Use Standard HDD disks to keep costs down.",
+     "to": "disks-x",
+     "outcome": "disks-c"
+    },
+    {
+     "text": "Use Premium SSD v2 for the data and log disks, and raise IOPS and throughput when month-end comes.",
+     "to": "apps",
+     "outcome": "disks-a"
+    },
+    {
+     "text": "Use a much larger Premium SSD, since its performance grows with size.",
+     "to": "apps",
+     "outcome": "disks-b"
+    }
+   ]
+  },
+  {
+   "id": "disks-x",
+   "station": "disks",
+   "title": "Month-end",
+   "text": [
+    "Month-end close takes eleven hours. Finance stays late, and you move the disks to SSD that weekend."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "apps"
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "station": "apps",
+   "title": "The dealer portal",
+   "text": [
+    "Driftline's dealer portal is a single container image. It's looked after by two developers with no Kubernetes experience."
+   ],
+   "choices": [
+    {
+     "text": "Run it on Azure Container Instances with a public IP address.",
+     "to": "appsvc",
+     "outcome": "apps-b"
+    },
+    {
+     "text": "Run it on Azure Container Apps with HTTP scaling, or on App Service as a web app container.",
+     "to": "appsvc",
+     "outcome": "apps-a"
+    },
+    {
+     "text": "Build an AKS cluster for it.",
+     "to": "apps-x",
+     "outcome": "apps-c"
+    }
+   ]
+  },
+  {
+   "id": "apps-x",
+   "station": "apps",
+   "title": "Out of support",
+   "text": [
+    "Eight months later the cluster's Kubernetes version falls out of support, and nobody on the team knows how to upgrade it."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "appsvc"
+    }
+   ]
+  },
+  {
+   "id": "appsvc",
+   "station": "apps",
+   "title": "Deploys without downtime",
+   "text": [
+    "The mobile app's API runs on App Service. Every deployment causes a minute of errors, and traffic triples on sale days."
+   ],
+   "choices": [
+    {
+     "text": "Stay on the Basic plan and scale up by hand before sale days.",
+     "to": "alerts",
+     "outcome": "appsvc-b"
+    },
+    {
+     "text": "Move it to the Free tier and deploy at night.",
+     "to": "appsvc-x",
+     "outcome": "appsvc-c"
+    },
+    {
+     "text": "Use a Premium v3 plan with a staging deployment slot, swap after warm-up, and add autoscale rules on CPU and HTTP queue length.",
+     "to": "alerts",
+     "outcome": "appsvc-a"
+    }
+   ]
+  },
+  {
+   "id": "appsvc-x",
+   "station": "apps",
+   "title": "Quota",
+   "text": [
+    "On the first sale day the API uses up its CPU quota at 10:15 a.m. and stops for the rest of the day."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "alerts"
+    }
+   ]
+  },
+  {
+   "id": "alerts",
+   "station": "monitor",
+   "title": "The noisy pager",
+   "text": [
+    "On-call gets 200 alerts during every Sunday maintenance window, and has started ignoring the pager."
+   ],
+   "choices": [
+    {
+     "text": "Delete the noisiest alert rules.",
+     "to": "alerts-x",
+     "outcome": "alerts-c"
+    },
+    {
+     "text": "Add an alert processing rule that suppresses notifications during the maintenance window, use dynamic thresholds on noisy metrics, and route each severity to its own action group.",
+     "to": "logs",
+     "outcome": "alerts-a"
+    },
+    {
+     "text": "Disable the alert rules every Sunday and turn them back on on Monday.",
+     "to": "logs",
+     "outcome": "alerts-b"
+    }
+   ]
+  },
+  {
+   "id": "alerts-x",
+   "station": "monitor",
+   "title": "Silence",
+   "text": [
+    "One deleted rule was the disk space alert. On Thursday the database's log disk fills up and the factory stops."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "logs"
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "station": "monitor",
+   "title": "The log bill",
+   "text": [
+    "Firewall logs have tripled the Log Analytics bill. Compliance needs two years of logs, but nobody queries firewall logs older than a month."
+   ],
+   "choices": [
+    {
+     "text": "Keep interactive retention short, set total retention to two years so older data moves to low-cost long-term retention, and use a cheaper table plan for the verbose firewall logs where the table supports one.",
+     "to": "netwatch",
+     "outcome": "logs-a"
+    },
+    {
+     "text": "Send the firewall logs to a storage account instead of the workspace.",
+     "to": "netwatch",
+     "outcome": "logs-b"
+    },
+    {
+     "text": "Set a daily cap on the workspace.",
+     "to": "logs-x",
+     "outcome": "logs-c"
+    }
+   ]
+  },
+  {
+   "id": "logs-x",
+   "station": "monitor",
+   "title": "Blind after lunch",
+   "text": [
+    "The cap is reached at 12:40 p.m. on a busy day. A suspicious sign-in at 3 p.m. is never recorded."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "netwatch"
+    }
+   ]
+  },
+  {
+   "id": "netwatch",
+   "station": "netwatch",
+   "title": "Slow on Tuesdays",
+   "text": [
+    "Factory users say the parts app is slow some afternoons. By the time anyone looks, it's fine again."
+   ],
+   "choices": [
+    {
+     "text": "Ping the app from your laptop at home.",
+     "to": "netwatch-x",
+     "outcome": "netwatch-c"
+    },
+    {
+     "text": "Run Network Watcher's connection troubleshoot the next time someone complains.",
+     "to": "launch",
+     "outcome": "netwatch-b"
+    },
+    {
+     "text": "Set up Connection Monitor with tests every minute from a factory machine to the app, and alert on latency and packet loss.",
+     "to": "launch",
+     "outcome": "netwatch-a"
+    }
+   ]
+  },
+  {
+   "id": "netwatch-x",
+   "station": "netwatch",
+   "title": "Fine from here",
+   "text": [
+    "Ping looks fine from your kitchen. The factory stays slow for three more weeks, until Connection Monitor shows the ExpressRoute link filling up every afternoon at shift change."
+   ],
+   "choices": [
+    {
+     "text": "Turn the page.",
+     "to": "launch"
+    }
+   ]
+  },
+  {
+   "id": "launch",
+   "title": "Day one",
+   "final": true,
+   "text": [
+    "The deal closes at midnight. At 6 a.m. the first factory shift badges in and signs in. Tomas sits beside you with a cold coffee and the old domain controller's console open, just in case.",
+    "Whatever you built is about to meet three hundred new users."
+   ]
+  },
+  {
+   "id": "end-a",
+   "title": "One fleet",
+   "ending": {
+    "min": 85
+   },
+   "text": [
+    "Driftline's people sign in with the passwords they already know. Factory files arrive over a private link nobody has to think about, the firewall sees every flow that matters, and when one region has a bad hour in April, no customer notices.",
+    "Lena's report splits the bill by team. Tomas, who was sure the cloud would be a disaster, asks if he can join the platform team."
+   ]
+  },
+  {
+   "id": "end-b",
+   "title": "Seaworthy",
+   "ending": {
+    "min": 50
+   },
+   "text": [
+    "Day one goes well. People sign in, the factory runs, and the site holds.",
+    "Over the next month a few things take longer than they should: a route here, a permission there, a bill that could be smaller. Nothing is on fire, but your “next quarter” list is not short."
+   ]
+  },
+  {
+   "id": "end-c",
+   "title": "Bailing water",
+   "ending": {
+    "min": 18
+   },
+   "text": [
+    "Most things work most of the time. The factory link drops twice in the first week, the helpdesk queue doubles, and the bill runs a third over the estimate.",
+    "Every change needs three people and a prayer, because nobody is sure which rule or route does what."
+   ]
+  },
+  {
+   "id": "end-d",
+   "title": "Run aground",
+   "ending": {
+    "min": -999
+   },
+   "text": [
+    "By 9 a.m. there are two hundred tickets. By noon security has questions about public IPs, shared passwords and a storage key in a dealer's email.",
+    "The next three months go to an incident review and a rebuild. The good news: you will never forget why any of this matters."
+   ]
+  }
+ ]
+}
