@@ -15,6 +15,10 @@ const NUM={};{let seed=B.printSeed||1;const a=CODES.slice();for(let i=a.length-1
 const pts=k=>K[k].points??B.points[K[k].grade];
 const sign=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Story text may hold `inline code`. A paragraph may also be a block of code, {code, say}. */
+const fmt=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>');
+const block=c=>`<pre class="code" tabindex="0"><code>${esc(c)}</code></pre>`;
+const para=x=>typeof x==='string'?`<p>${fmt(x)}</p>`:block(x.code);
 const KEY='book-'+B.id;
 let st={at:S[0].id,path:[],coach:false};
 const $=id=>document.getElementById(id);
@@ -29,6 +33,8 @@ function visited(){const v=new Set();if(sec(st.at).station)v.add(sec(st.at).stat
 function draw(){
   const s=$('map'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const per=W<560?6:9,rows=Math.ceil(STATIONS.length/per),padX=W<560?34:72,rowH=(H-24)/rows,gap=(W-2*padX)/(per-1);
+  /* Long routes get more rows: grow the map so each row keeps its usual height. */
+  const want=Math.round(24+rows*(W<560?69:73));if(Math.abs(H-want)>2){s.parentElement.style.height=want+'px';return}
   const pos=STATIONS.map((_,i)=>{const r=Math.floor(i/per),c=i%per,x=r%2?W-padX-c*gap:padX+c*gap;return[x,14+rowH*r+rowH*.32]});
   let d='M'+pos[0][0]+' '+pos[0][1];
   for(let i=1;i<pos.length;i++){const[,b]=pos[i-1],[x,y]=pos[i];if(y!==b){const side=x>W/2?1:-1,rx=side>0?W-padX+(W<560?30:46):padX-(W<560?30:46);d+=` C${rx} ${b} ${rx} ${y} ${x} ${y}`}else d+=` L${x} ${y}`}
@@ -52,18 +58,18 @@ function narrate(){
   playing=st.at;player.src='audio/'+st.at+'.mp3';player.play().catch(()=>{listen=false;playing=null;narrate()});
 }
 if(AUD.size){$('listenBtn').hidden=false;$('listenBtn').onclick=()=>{listen=!listen;playing=null;narrate()}}
-function coachBox(){const last=st.path[st.path.length-1];if(!st.coach||!last||!last.k)return'';const k=K[last.k];return`<div class="coach g-${k.grade}"><strong>${GL[k.grade]} (${sign(pts(last.k))})</strong> · ${esc(k.concept)}<br>${esc(k.why)}</div>`}
+function coachBox(){const last=st.path[st.path.length-1];if(!st.coach||!last||!last.k)return'';const k=K[last.k];return`<div class="coach g-${k.grade}"><strong>${GL[k.grade]} (${sign(pts(last.k))})</strong> · ${fmt(k.concept)}<br>${fmt(k.why)}</div>`}
 function render(){
   const s=sec(st.at),n=IDX[st.at];
-  let h=`<div class="num">${n}</div><div class="act">${s.ending?'Ending':ACT[s.station]||''}</div>${coachBox()}<h2>${esc(s.title)}</h2>`+s.text.map(x=>`<p>${esc(x)}</p>`).join('');
-  if(s.choices)h+=`<div class="choices">`+s.choices.map((c,i)=>`<button class="ch" data-i="${i}"><b>${c.outcome?'Choose':'Turn'}</b><span>${esc(c.text)}</span></button>`).join('')+`</div>`;
+  let h=`<div class="num">${n}</div><div class="act">${s.ending?'Ending':ACT[s.station]||''}</div>${coachBox()}<h2>${esc(s.title)}</h2>`+s.text.map(para).join('');
+  if(s.choices)h+=`<div class="choices">`+s.choices.map((c,i)=>`<button class="ch" data-i="${i}"><b>${c.outcome?'Choose':'Turn'}</b><span>${fmt(c.text)}</span>${c.code?`<code class="code">${esc(c.code)}</code>`:''}</button>`).join('')+`</div>`;
   if(s.final)h+=`<div class="choices"><button class="ch" id="finish"><b>Turn</b><span>See how it ended</span></button></div>`;
   if(s.ending)h+=debrief();
   $('page').innerHTML=h;
   $('page').querySelectorAll('.ch[data-i]').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
   const f=$('finish');if(f)f.onclick=()=>{const to=endFor(score()).id;st.path.push({from:st.at,to,k:null});st.at=to;go()};
   const a=$('again');if(a)a.onclick=restart;
-  $('trail').innerHTML=st.path.filter(p=>p.k).map(p=>{const k=K[p.k];const show=st.coach||s.ending;return`<li><span class="n">${IDX[p.from]}</span><span>${esc(k.concept)}${show?` <span class="pill g-${k.grade}">${GL[k.grade].split(',')[0]}</span>`:''}</span></li>`}).join('');
+  $('trail').innerHTML=st.path.filter(p=>p.k).map(p=>{const k=K[p.k];const show=st.coach||s.ending;return`<li><span class="n">${IDX[p.from]}</span><span>${fmt(k.concept)}${show?` <span class="pill g-${k.grade}">${GL[k.grade].split(',')[0]}</span>`:''}</span></li>`}).join('');
   $('trailHint').style.display=st.path.length?'none':'';
   $('backBtn').disabled=!st.path.length;
   $('coachBtn').setAttribute('aria-pressed',st.coach);
@@ -74,7 +80,7 @@ function debrief(){
   const ch=st.path.filter(p=>p.k),n=score(),cnt={good:0,okay:0,bad:0};ch.forEach(p=>cnt[K[p.k].grade]++);
   let h=`<div class="tally ui"><div>Score<span>${n}</span></div><div class="g-good">Good<span>${cnt.good}</span></div><div class="g-okay">Okay<span>${cnt.okay}</span></div><div class="g-bad">Bad<span>${cnt.bad}</span></div></div>`;
   h+=`<p class="ui" style="font-size:15px;color:var(--soft)">Endings: ${ENDS.map((e,j)=>range(j)+', '+esc(e.title)).join('. ')}. ${scale}</p><h2 style="font-size:24px;margin-top:28px">Your debrief</h2><ol class="deb">`;
-  h+=ch.map(p=>{const k=K[p.k];const label=sec(p.from).choices.find(c=>c.outcome===p.k).text;return`<li class="g-${k.grade}"><div class="h"><span class="pill">${GL[k.grade]}</span><span>Section ${IDX[p.from]} · ${esc(k.concept)}</span></div><p class="q">You chose: ${esc(label)}</p><p>${esc(k.why)}</p></li>`}).join('');
+  h+=ch.map(p=>{const k=K[p.k];const c=sec(p.from).choices.find(c=>c.outcome===p.k);return`<li class="g-${k.grade}"><div class="h"><span class="pill">${GL[k.grade]}</span><span>Section ${IDX[p.from]} · ${fmt(k.concept)}</span></div><p class="q">You chose: ${fmt(c.text)}</p>${c.code?block(c.code):''}<p>${fmt(k.why)}</p></li>`}).join('');
   return h+`</ol><div class="choices"><button class="ch" id="again"><b>Again</b><span>Start over and try a different route</span></button></div>`;
 }
 function choose(i){const c=sec(st.at).choices[i];st.path.push({from:st.at,to:c.to,k:c.outcome||null});st.at=c.to;go()}
@@ -86,12 +92,12 @@ $('coachBtn').onclick=()=>{st.coach=!st.coach;go()};
 /* Print edition: the same book laid out as numbered sections with a scorecard key. */
 function buildPrint(){
   let h=`<h2>${esc(B.title)}: print edition</h2><p class="pdf"><a href="${esc(B.id)}-print.pdf">Download the PDF</a> or print this page.</p><div class="card"><p><strong>How to read it.</strong> Start at section 1. At each choice, write the scorecard number on a scrap of paper, then turn to the section shown. At the end, look up each number in the scorecard key at the back and add the points: good ${sign(B.points.good)}, okay ${sign(B.points.okay)}, bad ${sign(B.points.bad)}. Your total picks your ending.</p></div>`;
-  h+=S.map((s,i)=>{let b=`<div class="sec"><h3><span>${i+1}</span>${esc(s.title)}</h3>`+s.text.map(x=>`<p>${esc(x)}</p>`).join('');
-    if(s.choices)b+=`<ul>`+s.choices.map(c=>`<li>${esc(c.text)} <span class="tn">Turn to ${IDX[c.to]}.${c.outcome?' Scorecard: '+NUM[c.outcome]+'.':''}</span></li>`).join('')+`</ul>`;
+  h+=S.map((s,i)=>{let b=`<div class="sec"><h3><span>${i+1}</span>${esc(s.title)}</h3>`+s.text.map(para).join('');
+    if(s.choices)b+=`<ul>`+s.choices.map(c=>`<li>${fmt(c.text)}${c.code?block(c.code):''} <span class="tn">Turn to ${IDX[c.to]}.${c.outcome?' Scorecard: '+NUM[c.outcome]+'.':''}</span></li>`).join('')+`</ul>`;
     if(s.final)b+=`<p><strong>Add up your scorecard.</strong></p><ul>`+ENDS.map((e,j)=>`<li>${range(j)}: <span class="tn">turn to ${IDX[e.id]}.</span></li>`).join('')+`</ul>`;
     if(s.ending)b+=`<p><em>The end. Now look up each number on your scorecard in the key to see which choices were good, bad, or okay but could have been better.</em></p>`;
     return b+`</div>`}).join('');
-  const rows=CODES.slice().sort((a,b)=>NUM[a]-NUM[b]).map(k=>`<tr class="keyrow"><td class="c">${NUM[k]}</td><td class="c">${sign(pts(k))}</td><td><strong>${GL[K[k].grade]}.</strong> ${esc(K[k].concept)}. ${esc(K[k].why)}</td></tr>`).join('');
+  const rows=CODES.slice().sort((a,b)=>NUM[a]-NUM[b]).map(k=>`<tr class="keyrow"><td class="c">${NUM[k]}</td><td class="c">${sign(pts(k))}</td><td><strong>${GL[K[k].grade]}.</strong> ${fmt(K[k].concept)}. ${fmt(K[k].why)}</td></tr>`).join('');
   h+=`<div class="sec" style="break-before:page"><h3>Scorecard key</h3><div class="scroll"><table><thead><tr><th>No.</th><th>Points</th><th>What it means</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   h+=`<div class="sec"><p style="font-size:14px">${esc(B.factCheck||'')} ${esc(B.disclaimer||'')}</p></div>`;
   $('print').innerHTML=h;

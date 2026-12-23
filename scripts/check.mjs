@@ -45,7 +45,7 @@ export function checkBook(b, file = '') {
   for (const s of b.sections) {
     const where = `section "${s.id}"`;
     if (!str(s.title)) err(`${where} needs a title`);
-    if (!Array.isArray(s.text) || !s.text.length || !s.text.every(str)) err(`${where} needs text paragraphs`);
+    if (!Array.isArray(s.text) || !s.text.length || !s.text.every(t => str(t) || (str(t?.code) && str(t?.say)))) err(`${where} needs text paragraphs; a code block needs both "code" and "say"`);
     const kinds = [!!s.choices, !!s.final, !!s.ending].filter(Boolean).length;
     if (kinds === 0) err(`${where} is a dead end: it has no choices and is not the final section or an ending`);
     if (kinds > 1) err(`${where} mixes choices, final and ending; pick one`);
@@ -55,6 +55,7 @@ export function checkBook(b, file = '') {
     const seen = new Set();
     for (const c of s.choices || []) {
       if (!str(c.text)) err(`${where} has a choice without text`);
+      if (c.code !== undefined && !str(c.code)) err(`${where} has a choice with empty code`);
       if (!byId.has(c.to)) err(`${where} has a choice leading to unknown section "${c.to}"`);
       else if (byId.get(c.to).ending) err(`${where} jumps straight to ending "${c.to}"; endings are chosen by score from the final section`);
       if (c.outcome !== undefined) {

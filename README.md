@@ -44,7 +44,7 @@ No code changes are needed.
   "tagline": "One line under the title.",
   "blurb": "Two sentences for the shelf card.",
   "factCheck": "When and against what the facts were checked.",
-  "icon": "landing",              // optional shelf icon: book, vending, landing, pipeline, network, shield, cluster, blueprint, pulse, radar, pause
+  "icon": "landing",              // optional shelf icon: book, vending, landing, pipeline, network, shield, cluster, blueprint, pulse, radar, pause, umbrella
   "theme": { "line": ["#0b5c73", "#3fb1c9"], "band": ["#0b5c73", "#0a3442"] },  // optional [light, dark]
   "printSeed": 20261207,          // any number; fixes the scorecard numbering in print
   "points": { "good": 3, "okay": 1, "bad": -2 },
@@ -66,6 +66,11 @@ No code changes are needed.
   ]
 }
 ```
+
+Books about code can show it. Text between backticks is set as `inline code`. An item in a
+section's `text` may be a block, `{ "code": "…", "say": "…" }`, where `say` is what the narrator
+reads aloud instead. A choice may carry a `code` block under its `text`; the narrator reads only
+the `text`, so it has to make sense without the code.
 
 A choice without an `outcome` is an ungraded "turn the page". The reader reaches an ending
 only from the `final` section: the highest ending whose `min` the score meets.

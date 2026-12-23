@@ -16,7 +16,7 @@ ROOT=$PWD
 echo "== Adding The Landing Zone V2, which is live but not merged yet (PR 8)"
 if [ ! -f books/az-104-v2.json ]; then
   git fetch -q --depth 1 origin az-104-v2-book
-  git restore --source=FETCH_HEAD --worktree -- books/az-104-v2.json audio/az-104-v2 src/engine.js
+  git restore --source=FETCH_HEAD --worktree -- books/az-104-v2.json audio/az-104-v2
 fi
 
 echo "== Narrating $BOOK"
