@@ -22,12 +22,15 @@ const xml = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const ORD = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 
 // What the narrator says for a section: title, story, then the choices if there is a real decision.
+// A code block is read as its "say" line, and backticks are dropped. Code under a choice is not read:
+// the choice text describes it.
 export function script(s) {
-  const parts = [{ text: s.title, pause: 700 }, ...s.text.map(t => ({ text: t, pause: 450 }))];
+  const plain = t => t.replaceAll('`', '');
+  const parts = [{ text: plain(s.title), pause: 700 }, ...s.text.map(t => ({ text: plain(t.say ?? t), pause: 450 }))];
   const graded = (s.choices || []).some(c => c.outcome);
   if (graded) {
     parts.push({ text: 'Your choices.', pause: 500 });
-    s.choices.forEach((c, i) => parts.push({ text: `${ORD[i] || i + 1}. ${c.text}`, pause: 600 }));
+    s.choices.forEach((c, i) => parts.push({ text: `${ORD[i] || i + 1}. ${plain(c.text)}`, pause: 600 }));
   }
   return parts;
 }

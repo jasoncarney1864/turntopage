@@ -1,0 +1,2171 @@
+{
+  "id": "python",
+  "exam": "Python",
+  "vendor": "Coding",
+  "title": "Most Recent Call Last",
+  "tagline": "A branching story about Python, narrated by the error message you always close too soon.",
+  "blurb": "Your first week at a railway lost property office, with forty thousand lost things, one old program and an AI assistant who is always sure. Learn eight shapes that most Python is made of, meet them again and again, and get to where you can look at code and say whether it’s good.",
+  "mapLabel": "Route map of your Python decisions",
+  "icon": "umbrella",
+  "factCheck": "An original practice story; Thornwick Junction and everyone in it are invented. The code samples were run on Python 3.13 in December 2026, and long error messages are trimmed to fit the page. The names of the eight shapes are ours, not standard terms: ask a colleague about a mutable default argument, not about a bag with a trumpet in it. Coaching, not a guarantee of any job.",
+  "printSeed": 20261223,
+  "theme": {
+    "line": [
+      "#0f6b4f",
+      "#6fd3ae"
+    ],
+    "band": [
+      "#0c5540",
+      "#0a2b22"
+    ]
+  },
+  "points": {
+    "good": 3,
+    "okay": 1,
+    "bad": -2
+  },
+  "stations": [
+    {
+      "id": "start",
+      "label": "Traceback",
+      "short": "Trace",
+      "act": "The first night"
+    },
+    {
+      "id": "names",
+      "label": "Tag",
+      "short": "Tag",
+      "act": "The first night"
+    },
+    {
+      "id": "hatch",
+      "label": "Hatch",
+      "short": "Hatch",
+      "act": "The first night"
+    },
+    {
+      "id": "basket",
+      "label": "Basket",
+      "short": "Basket",
+      "act": "The first night"
+    },
+    {
+      "id": "doorman",
+      "label": "Doorman",
+      "short": "Doorman",
+      "act": "The first night"
+    },
+    {
+      "id": "cloak",
+      "label": "Cloakroom",
+      "short": "Cloak",
+      "act": "The first night"
+    },
+    {
+      "id": "sieve",
+      "label": "Sieve",
+      "short": "Sieve",
+      "act": "The first night"
+    },
+    {
+      "id": "key",
+      "label": "Borrowed Key",
+      "short": "Key",
+      "act": "The first night"
+    },
+    {
+      "id": "net",
+      "label": "Net",
+      "short": "Net",
+      "act": "The first night"
+    },
+    {
+      "id": "basket2",
+      "label": "Basket 2",
+      "short": "Basket 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "cloak2",
+      "label": "Cloakroom 2",
+      "short": "Cloak 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "sieve2",
+      "label": "Sieve 2",
+      "short": "Sieve 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "doorman2",
+      "label": "Doorman 2",
+      "short": "Doorman 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "tag2",
+      "label": "Tag 2",
+      "short": "Tag 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "hatch2",
+      "label": "Hatch 2",
+      "short": "Hatch 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "key2",
+      "label": "Key 2",
+      "short": "Key 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "net2",
+      "label": "Net 2",
+      "short": "Net 2",
+      "act": "Barnaby’s pull requests"
+    },
+    {
+      "id": "ask",
+      "label": "Ask first",
+      "short": "Ask",
+      "act": "The interview"
+    },
+    {
+      "id": "blank",
+      "label": "Blank mind",
+      "short": "Blank",
+      "act": "The interview"
+    },
+    {
+      "id": "cloak3",
+      "label": "Cloakroom 3",
+      "short": "Cloak 3",
+      "act": "The interview"
+    },
+    {
+      "id": "tests",
+      "label": "Hatch 3",
+      "short": "Hatch 3",
+      "act": "The interview"
+    },
+    {
+      "id": "live",
+      "label": "Traceback again",
+      "short": "Trace 2",
+      "act": "The interview"
+    },
+    {
+      "id": "key3",
+      "label": "Key 3",
+      "short": "Key 3",
+      "act": "The interview"
+    },
+    {
+      "id": "class",
+      "label": "Tag 3",
+      "short": "Tag 3",
+      "act": "The interview"
+    },
+    {
+      "id": "stack",
+      "label": "Basket 3",
+      "short": "Basket 3",
+      "act": "The interview"
+    },
+    {
+      "id": "review",
+      "label": "Review",
+      "short": "Review",
+      "act": "The interview"
+    },
+    {
+      "id": "good",
+      "label": "Is it good?",
+      "short": "Good?",
+      "act": "The interview"
+    },
+    {
+      "id": "dontknow",
+      "label": "Don’t know",
+      "short": "Unknown",
+      "act": "The interview"
+    }
+  ],
+  "outcomes": {
+    "start-a": {
+      "station": "start",
+      "grade": "good",
+      "concept": "Read a traceback from the bottom",
+      "why": "The last line says what went wrong, and the lines just above say where. That is most of what you need: a name on line 3 is misspelled. Work upward only if the cause turns out to be further back. “Most recent call last” is Python telling you which end to start from."
+    },
+    "start-b": {
+      "station": "start",
+      "grade": "okay",
+      "concept": "Reading every line in order",
+      "why": "You will get there, and nobody was harmed. But the top is where the program started, not where it failed. In a real project that can be forty lines of other people’s files before the one that matters. Start at the bottom and save your nerves for something else."
+    },
+    "start-c": {
+      "station": "start",
+      "grade": "bad",
+      "concept": "Closing the error unread",
+      "why": "Python does the same thing every time, so the same line will fail again. The error is not a verdict on you. It is the only thing in the building that knows the file, the line and a likely fix, and it is offering them for nothing."
+    },
+    "names-a": {
+      "station": "names",
+      "grade": "good",
+      "concept": "Names are tags, not boxes",
+      "why": "Assignment never copies. `spare = shelf` ties a second tag to the same list, so a change through either name shows up under both. `.copy()` makes a second list. When you read code, ask of every `=` between two names: is this a new thing, or a new tag?"
+    },
+    "names-b": {
+      "station": "names",
+      "grade": "okay",
+      "concept": "Deep copy where a shallow one would do",
+      "why": "It works, and it is the right tool when a list holds other lists or dictionaries that you will also change. For a flat list of words, it is heavy lifting for nothing. Reach for `.copy()` first, and for `deepcopy` when there is something nested to protect."
+    },
+    "names-c": {
+      "station": "names",
+      "grade": "bad",
+      "concept": "Believing that = makes a copy",
+      "why": "This is the most common wrong picture in Python, and it looks perfectly reasonable. There is one list with two tags on it. The bug always shows up somewhere else, later, in a list that nobody remembers touching."
+    },
+    "hatch-a": {
+      "station": "hatch",
+      "grade": "good",
+      "concept": "Return hands a value back",
+      "why": "`print` shows a value to a person. `return` gives it to the code that asked. A function with no `return` hands back `None`, which is why the sum failed. When you review a function, check the last line first: does something come out of the hatch?"
+    },
+    "hatch-b": {
+      "station": "hatch",
+      "grade": "okay",
+      "concept": "A function with two jobs",
+      "why": "The total is right now. But every caller gets a number on the screen whether it wanted one or not, and a report on forty thousand items will print forty thousand lines. Let the function work it out, and let the caller do the talking."
+    },
+    "hatch-c": {
+      "station": "hatch",
+      "grade": "bad",
+      "concept": "Silencing the error, not fixing it",
+      "why": "The error goes away and the answer is now the word `NoneNone`. The message was telling you that nothing came out of the function. Changing the type of nothing gives you nothing, in quotes. Ask why the value is wrong before you make it fit."
+    },
+    "basket-a": {
+      "station": "basket",
+      "grade": "good",
+      "concept": "Basket: start empty, loop, add, return",
+      "why": "Four beats: empty basket, walk, add, hand over. The basket is made once, before the loop, and handed over once, after it. In the broken version each item gets a brand new basket and the last one wins. You can catch this from the indentation alone."
+    },
+    "basket-b": {
+      "station": "basket",
+      "grade": "okay",
+      "concept": "Counting positions you don’t need",
+      "why": "The basket is in the right place, so the answer is right. But `range(len(items))` makes the reader follow a number to get to a thing. `for item in items` just hands you the thing. If you do need the position too, `enumerate` gives you both."
+    },
+    "basket-c": {
+      "station": "basket",
+      "grade": "bad",
+      "concept": "Return inside the loop",
+      "why": "`return` ends the function on the spot. Indented under the loop, it leaves after looking at the very first item. This is the Basket’s most common injury, and it is one indent wide. Whenever you see a loop, find the `return` and check which column it stands in."
+    },
+    "doorman-a": {
+      "station": "doorman",
+      "grade": "good",
+      "concept": "Doorman: deal with the bad cases first",
+      "why": "Each check sits beside its own answer, and the normal path runs straight down the left edge. Same behavior, flat shape. When you review, an arrow pointing right is a sign that somebody is making you hold too many conditions in your head at once."
+    },
+    "doorman-b": {
+      "station": "doorman",
+      "grade": "okay",
+      "concept": "Explaining a shape instead of fixing it",
+      "why": "Comments beat nothing, and leaving working code alone is a respectable instinct. But the comments are there because the shape is hard to follow, and they will drift the first time somebody edits it. If code needs a map, see whether it can lose a few corners first."
+    },
+    "doorman-c": {
+      "station": "doorman",
+      "grade": "bad",
+      "concept": "Shorter, with the meaning removed",
+      "why": "This is flat and tidy, and it has thrown away the reasons. Three different problems now give the same answer. Shorter is only better when it still does the same job, so when you review a tidy-up, check first that nothing fell out."
+    },
+    "cloak-a": {
+      "station": "cloak",
+      "grade": "good",
+      "concept": "Cloakroom: look it up, expect a miss",
+      "why": "`.get` hands back `None` when the key is missing, and the next line deals with it. Two shapes, working together. Use square brackets when a missing key would be a real bug that you want to hear about, and `.get` when a miss is an ordinary Tuesday."
+    },
+    "cloak-b": {
+      "station": "cloak",
+      "grade": "okay",
+      "concept": "Searching what you could look up",
+      "why": "Right answer, long walk. A dictionary finds a key in about the same time whether it holds ten or ten million. Looping through one to find a key gives that away. In a review, a loop whose only job is to find one match is a Cloakroom waiting to happen."
+    },
+    "cloak-c": {
+      "station": "cloak",
+      "grade": "bad",
+      "concept": "A lookup that quietly writes",
+      "why": "`setdefault` has honest uses, but look at what it does: if the key is missing, it adds it. The question has changed the records. The man leaves with an umbrella and T-777 is now official. When you review a read, make sure that reading is all it does."
+    },
+    "sieve-a": {
+      "station": "sieve",
+      "grade": "good",
+      "concept": "Sieve: build new, don’t edit in place",
+      "why": "Read it aloud: each item, for each item in shelf, if it isn’t a sandwich. It is a Basket folded onto one line, and nothing changes underfoot. The rule to carry around: never add to or remove from a list while you are looping over it."
+    },
+    "sieve-b": {
+      "station": "sieve",
+      "grade": "okay",
+      "concept": "Looping over a copy",
+      "why": "This works, because the thing you are walking on no longer moves. But `remove` searches from the front every time, so it gets slow on a long shelf, and the reader has to work out why the copy is there. The Sieve says what you mean in fewer steps."
+    },
+    "sieve-c": {
+      "station": "sieve",
+      "grade": "bad",
+      "concept": "Repeating a loop you don’t understand",
+      "why": "Five sandwiches become two, then two become one. How many passes are enough depends on how the sandwiches are arranged, which is not a sentence you want in a program. When a loop skips things, find out why. Don’t send it round again and hope."
+    },
+    "key-a": {
+      "station": "key",
+      "grade": "good",
+      "concept": "Borrowed Key: with opens and closes",
+      "why": "Everything indented under `with` can use the file. When the block ends, the file is closed, even if something inside it failed. In a review, any `open` without a `with` in front of it deserves a second look. The same shape works for locks and database connections."
+    },
+    "key-b": {
+      "station": "key",
+      "grade": "okay",
+      "concept": "Closing by hand",
+      "why": "On a good day this is the same thing. On a bad day `write` fails, the program jumps out, and the last line never runs. You can protect it with `try` and `finally`, which is what `with` does for you, in one word."
+    },
+    "key-c": {
+      "station": "key",
+      "grade": "bad",
+      "concept": "Trusting the tidy-up at the end",
+      "why": "It often does, which is why this survives for years. But this program runs all day and is ended by a kettle, and rows still waiting in memory go with it. If something has to be saved, say when. Don’t leave it to whoever is last out of the building."
+    },
+    "net-a": {
+      "station": "net",
+      "grade": "good",
+      "concept": "Net: catch one thing, and keep it",
+      "why": "Name the error you expect, and do something useful with it. A row with a bad date is a `ValueError`, so set it aside with its reason. Anything you did not expect still gets through and tells you about itself, which is what you want. A Net and a Basket, together."
+    },
+    "net-b": {
+      "station": "net",
+      "grade": "okay",
+      "concept": "A net that catches too much",
+      "why": "Better, because now it makes a sound. But which row? Bad how? And a misspelled name in your own code will be reported as a bad row too, forever. Print the error itself, and catch only the kind you know what to do about."
+    },
+    "net-c": {
+      "station": "net",
+      "grade": "bad",
+      "concept": "except: pass",
+      "why": "This is the two-line shape to spot from across the room. It catches everything, including your own typing mistakes, and tells nobody. “It never gives an error” and “it works” are different sentences. If you remember one thing to stop in a review, make it this."
+    },
+    "basket2-a": {
+      "station": "basket2",
+      "grade": "good",
+      "concept": "Spotting the early return",
+      "why": "The Basket again, with the injury you have already met. The `return` lines up with the `if`, so it is inside the loop and the function never sees a second item. You found it from the shape, without running anything. That is what reviewing is."
+    },
+    "basket2-b": {
+      "station": "basket2",
+      "grade": "okay",
+      "concept": "Asking for a test without saying why",
+      "why": "A test with three items would catch this, so it is a good reflex and it protects the station. But the fault is visible from here. When you can see it, name the line. A review that says exactly where is quicker for everybody, and it teaches."
+    },
+    "basket2-c": {
+      "station": "basket2",
+      "grade": "bad",
+      "concept": "Counting the parts, not checking the places",
+      "why": "All four beats are there and one of them is in the wrong column. In Python the indentation is the meaning. Don’t only ask whether the pieces are present. Ask what each one is standing under."
+    },
+    "cloak2-a": {
+      "station": "cloak2",
+      "grade": "good",
+      "concept": "Good code is allowed to be plain",
+      "why": "Basket and Cloakroom together: empty dictionary, walk, look up with a zero for a miss, hand over. Nothing is wrong with it. `collections.Counter(...)` does the same job and is worth mentioning, but not worth blocking for. Finding nothing wrong is a result, not a failure to look."
+    },
+    "cloak2-b": {
+      "station": "cloak2",
+      "grade": "okay",
+      "concept": "Blocking on a preference",
+      "why": "`Counter` is a fine tool and many reviewers would suggest it. But this code is correct and easy to read, so holding it up costs time and buys very little. Sort your comments into “must change” and “could change,” and only block on the first pile."
+    },
+    "cloak2-c": {
+      "station": "cloak2",
+      "grade": "bad",
+      "concept": "Seeing a bug in a correct idiom",
+      "why": "A sensible worry, pointed at the wrong thing. The first time a kind appears it has no count, and zero is the true number so far. That is not hiding an error. Before you reject a line, say in plain words what it does when the key is missing, and see whether that is wrong."
+    },
+    "sieve2-a": {
+      "station": "sieve2",
+      "grade": "good",
+      "concept": "Hard to read is a real finding",
+      "why": "Code is read far more often than it is written. A comprehension with one loop and one condition is lovely. With three loops, three conditions and one-letter names, it is a puzzle. If a careful reader struggles, that is information about the code, not about the reader."
+    },
+    "sieve2-b": {
+      "station": "sieve2",
+      "grade": "okay",
+      "concept": "A comment on top of a knot",
+      "why": "It helps the next reader know what it is for, and the code is correct. But when the rule changes, somebody still has to edit the knot, and the comment will not help them do that. Unfold it, and give the condition a name. Then the code explains itself."
+    },
+    "sieve2-c": {
+      "station": "sieve2",
+      "grade": "bad",
+      "concept": "Mistaking confusing for advanced",
+      "why": "You approved something you could not read, which means nobody has checked it. Experienced Python programmers mostly write short, dull, obvious code, on purpose. “I can’t follow this, can you make it plainer?” is one of the most senior sentences there is."
+    },
+    "doorman2-a": {
+      "station": "doorman2",
+      "grade": "good",
+      "concept": "Zero is not the same as missing",
+      "why": "`not days` is true for `None`, and also for `0`, for empty text and for an empty list. An umbrella handed in today has zero days and owes five crowns. When a Doorman says `if not x`, ask what else is falsy. If you mean None, say `is None`."
+    },
+    "doorman2-b": {
+      "station": "doorman2",
+      "grade": "okay",
+      "concept": "Patching the case, keeping the cause",
+      "why": "You found the real bug, and the answers are now right. But the five lives in two places, and the loose check is still there for the next reader to trip over. Fix the question the Doorman asks, and you don’t need a second Doorman."
+    },
+    "doorman2-c": {
+      "station": "doorman2",
+      "grade": "bad",
+      "concept": "Right shape, wrong question",
+      "why": "The outline is perfect, and that is why this one gets through. Shape tells you where to look. Then you read the condition, and try it on the edges: zero, empty and None. Three little values find a remarkable number of bugs."
+    },
+    "tag2-a": {
+      "station": "tag2",
+      "grade": "good",
+      "concept": "The mutable default",
+      "why": "Python makes default values once, when it reads the `def` line, not at each call. So every customer without a bag has a tag on the same bag. `None` as the default, then a Doorman who makes a fresh list, is the standard cure. Interviewers love this one. Now you do too."
+    },
+    "tag2-b": {
+      "station": "tag2",
+      "grade": "okay",
+      "concept": "Moving the chore to the callers",
+      "why": "The sharing is gone, so the bug is gone. But now every call in the program has to pass an empty list, and somebody will pass the same one twice. It’s a fair design when the bag always exists already. Here, the function can do the kind thing by itself."
+    },
+    "tag2-c": {
+      "station": "tag2",
+      "grade": "bad",
+      "concept": "Emptying a bag that others are holding",
+      "why": "There is still only one bag. Clearing it for the second customer empties it for the first, who is still holding it. It also throws away the contents of any bag that somebody did bring. When a thing is shared by accident, stop sharing it. Don’t keep wiping it."
+    },
+    "hatch2-a": {
+      "station": "hatch2",
+      "grade": "good",
+      "concept": "No surprises behind the hatch",
+      "why": "`list.sort()` changes the list on the spot. `sorted()` builds a new one and leaves the original in peace. `items` inside the function is another tag on the caller’s list, so sorting it reaches back out through the hatch. A function that answers a question should not move the furniture."
+    },
+    "hatch2-b": {
+      "station": "hatch2",
+      "grade": "okay",
+      "concept": "Making the side effect honest",
+      "why": "An honest name is a real improvement, and for a huge list, sorting on the spot saves memory. But everybody who calls it now has to remember to make a copy first, and Dov won’t. If you don’t need to change the caller’s list, don’t."
+    },
+    "hatch2-c": {
+      "station": "hatch2",
+      "grade": "bad",
+      "concept": "sort() returns None",
+      "why": "`list.sort()` does its work on the spot and hands back `None`, so this function now rearranges the caller’s list and returns nothing at all. It’s Python’s hint that the method changes things. If you see `x = something.sort()` in a review, you can stop reading and point."
+    },
+    "key2-a": {
+      "station": "key2",
+      "grade": "good",
+      "concept": "Finish the reading inside the with",
+      "why": "Some things in Python are lazy: they hand you a promise and do the work later. `csv.reader`, generators and `map` are like that. The key goes back on the hook when the block ends, so the work has to happen inside it. `list(...)` says: do it now."
+    },
+    "key2-b": {
+      "station": "key2",
+      "grade": "okay",
+      "concept": "Making the caller hold the key",
+      "why": "This works, and it’s a good design for very large files, because rows can be used one at a time. But each caller now has to remember the `with`, and has to finish before the block ends. For a ledger that fits easily in memory, a list is simpler and harder to misuse."
+    },
+    "key2-c": {
+      "station": "key2",
+      "grade": "bad",
+      "concept": "Removing the safety to stop the noise",
+      "why": "The error goes, and so does the one thing that was sure to close the file. Now each report can leave another file open behind it. The `with` was right and the timing was wrong. When a safe shape gives you an error, look at what is happening outside it before you take the shape away."
+    },
+    "net2-a": {
+      "station": "net2",
+      "grade": "good",
+      "concept": "Keep the try small",
+      "why": "A net has a width as well as a name. Put in the `try` only the line you expect to fail. Then a `KeyError` from `charge` comes to you as itself, with a line number, and doesn’t get blamed on an innocent row. A review question worth keeping: which of these lines could raise that?"
+    },
+    "net2-b": {
+      "station": "net2",
+      "grade": "okay",
+      "concept": "A better label on the wrong net",
+      "why": "Much better, because there is now a clue on the screen. But a bug in charging people is still treated as something to skip, and the loop carries on without charging them. Printing helps you find it afterward. A smaller `try` stops it hiding at all."
+    },
+    "net2-c": {
+      "station": "net2",
+      "grade": "bad",
+      "concept": "Widening the net",
+      "why": "Now a missing file, a misspelled name and a broken bank connection are all “bad rows.” The run will always finish, and you’ll never know what it finished. A program that stops and tells you why is usually kinder than one that carries on and doesn’t."
+    },
+    "ask-a": {
+      "station": "ask",
+      "grade": "good",
+      "concept": "Say an example before you code",
+      "why": "A tiny example proves that you understood, gives you something to test with, and buys your nerves thirty seconds of easy talking. Asking about the awkward case shows judgment. Interviewers leave gaps in the question on purpose, to see whether you notice them."
+    },
+    "ask-b": {
+      "station": "ask",
+      "grade": "okay",
+      "concept": "Restating, then diving in",
+      "why": "Saying the question back is good, and you may well be fine. But you haven’t asked what happens when no pair fits, or whether one parcel can be used twice, and both of those are coming. One worked example costs ten seconds and finds them now."
+    },
+    "ask-c": {
+      "station": "ask",
+      "grade": "bad",
+      "concept": "Coding in silence",
+      "why": "They can’t see your thinking, only your typing. If you misunderstood, nobody can help you until it’s finished. And silence is where the Announcer does its best work. Talking keeps you company as well as them."
+    },
+    "blank-a": {
+      "station": "blank",
+      "grade": "good",
+      "concept": "Say the slow way first",
+      "why": "The slow way is nearly always easy to see, it is a real answer, and saying it starts the engine. Two loops, every pair, done. From there, improving it is a small step and not a leap. A plain solution that works beats a brilliant one that you can’t find."
+    },
+    "blank-b": {
+      "station": "blank",
+      "grade": "okay",
+      "concept": "Asking for a moment",
+      "why": "This is perfectly fine and nobody will mind. It’s a great deal better than bluffing. But a quiet minute with a blank mind can turn into a long one, and they can’t help with what they can’t hear. Take the breath, and then say the simplest thing that would work."
+    },
+    "blank-c": {
+      "station": "blank",
+      "grade": "bad",
+      "concept": "Reading out the Announcer’s script",
+      "why": "That wasn’t you, it was the ceiling. Everyone looks things up, and everyone in that room has gone blank at a keyboard. But you gave them a verdict when they’d asked for a first step. Describe the problem, not yourself. “The slow way would be…” gets you moving."
+    },
+    "cloak3-a": {
+      "station": "cloak3",
+      "grade": "good",
+      "concept": "Remember what you’ve seen",
+      "why": "One walk, one quick question at each step. A set is a Cloakroom with only the tickets. Checking before adding means a parcel can never be paired with itself. This shape, “have I seen it already?”, answers a surprising share of interview questions: pairs, duplicates, first repeat."
+    },
+    "cloak3-b": {
+      "station": "cloak3",
+      "grade": "okay",
+      "concept": "Sort and close in",
+      "why": "A respectable answer, and many interviewers would be pleased with it. It’s far quicker than trying every pair. The sorting costs more than one walk with a set, and there are more moving parts to get wrong while somebody watches. If you’re nervous, choose the shape with fewer corners."
+    },
+    "cloak3-c": {
+      "station": "cloak3",
+      "grade": "bad",
+      "concept": "Two lines in the wrong order",
+      "why": "Same lines, different order, and now a parcel can be its own partner. With one 5 and a limit of 10, it adds the 5, looks for a 5, finds it, and hands you 5 and 5. There’s only one parcel. When you review a loop, ask what is already in the basket at the moment you look."
+    },
+    "tests-a": {
+      "station": "tests",
+      "grade": "good",
+      "concept": "Test the edges",
+      "why": "This is how anybody knows. One ordinary case shows that the idea works. The edges, which are empty, one, none and duplicates, are where bugs live. `assert` says nothing when all is well. You’ll never need to feel sure. You need five small questions and their answers."
+    },
+    "tests-b": {
+      "station": "tests",
+      "grade": "okay",
+      "concept": "Testing only the happy path",
+      "why": "A good first test, and many people skip even that. But it only shows that it works when everything is fine. The version with the 5 holding its own hand passes this test too. Add an empty list, a no-match and a duplicate, and you’ll have caught it."
+    },
+    "tests-c": {
+      "station": "tests",
+      "grade": "bad",
+      "concept": "Confidence is not evidence",
+      "why": "Barnaby is confident too. Reading is valuable and you’re getting good at it, but feeling sure and being right are separate instruments. The happy side of that is this: feeling unsure doesn’t mean that you’re wrong. Hand it an example, and let the code tell you."
+    },
+    "live-a": {
+      "station": "live",
+      "grade": "good",
+      "concept": "Debug out loud",
+      "why": "Last line, line number, cause, fix. The function did just what you’d promised: `None` when nothing fits. The caller forgot to post a Doorman. Interviewers often care more about this minute than about the code, because this minute is what working with you is like."
+    },
+    "live-b": {
+      "station": "live",
+      "grade": "okay",
+      "concept": "Fixing it in silence",
+      "why": "The fix is right and your eyes went to the right line. But all they saw was an error, a pause and some typing. Say the last line, and say what you think it means. The same skill, with the sound on, is worth twice as much."
+    },
+    "live-c": {
+      "station": "live",
+      "grade": "bad",
+      "concept": "Throwing away working code",
+      "why": "The function was right. The error was in the line that called it, and the traceback said so: line 12. Red text is not a mark out of ten. Read where it points before you change anything, or you’ll take apart the only piece that works."
+    },
+    "key3-a": {
+      "station": "key3",
+      "grade": "good",
+      "concept": "Stream it, don’t hold it",
+      "why": "Looping over an open file gives you one line at a time, so forty gigabytes pass through and only a number stays. It’s the first night’s Key and Basket, unchanged. When data is big, the question is rarely “what clever tool?” and usually “what do I need to keep?”"
+    },
+    "key3-b": {
+      "station": "key3",
+      "grade": "okay",
+      "concept": "Keeping more than you need",
+      "why": "It reads a line at a time, which is the important part. But it keeps every umbrella line just to count them, and people have been losing umbrellas for a very long time. If all you need is the number, keep the number."
+    },
+    "key3-c": {
+      "station": "key3",
+      "grade": "bad",
+      "concept": "Loading it all at once",
+      "why": "`readlines` puts the whole file into memory, and forty into eight doesn’t go. It’s fine for a small file, which is why it’s a habit. In a review, look for `read()` and `readlines()`, and ask how big that file could get in a year."
+    },
+    "class-a": {
+      "station": "class",
+      "grade": "good",
+      "concept": "Shared by the class, or owned by one",
+      "why": "A list written directly under `class` belongs to the class, and every locker has a tag on it. `__init__` runs once for each new locker, so a list made there is its own. It’s the mutable default in another coat, and the Tag underneath both. One picture, three bugs."
+    },
+    "class-b": {
+      "station": "class",
+      "grade": "okay",
+      "concept": "Fixing it from outside",
+      "why": "You saw the sharing, which is the hard part, and this does work. But everybody who makes a locker, forever, has to remember the second line. Put it in `__init__`, and nobody has to remember anything. Good shapes don’t depend on good memories."
+    },
+    "class-c": {
+      "station": "class",
+      "grade": "bad",
+      "concept": "Thinking self makes a copy",
+      "why": "`self.items` looks on this locker first, and when it finds nothing there, it uses the one on the class. There is only one. `append` then changes that shared list. `self` tells you whose tag you’re following. It doesn’t tell you who else is holding the string."
+    },
+    "stack-a": {
+      "station": "stack",
+      "grade": "good",
+      "concept": "A stack is a Basket you empty from the top",
+      "why": "`append` puts one on top, `pop` takes the top one off, and at the end the basket must be empty. There’s a Cloakroom for the pairs and a Doorman for the closer that never had an opener. Four shapes, eleven lines, and one famous interview question."
+    },
+    "stack-b": {
+      "station": "stack",
+      "grade": "okay",
+      "concept": "Rubbing out the pairs",
+      "why": "This is right, and rather charming. An innermost pair always sits side by side, so rubbing those out works from the inside. It goes over the text again and again, which gets slow with deep nesting, and it can’t easily tell you which bracket was wrong. The stack can."
+    },
+    "stack-c": {
+      "station": "stack",
+      "grade": "bad",
+      "concept": "Counting loses the order",
+      "why": "The counts match for a tin closed after its trunk, and even for a bracket that closes before it opens. The question was about order, and counting throws order away. Ines’s second example was there to tell you so. Try your idea on each example before you write it."
+    },
+    "review-a": {
+      "station": "review",
+      "grade": "good",
+      "concept": "Biggest harm first",
+      "why": "Two of these lose or mix up people’s data without a sound, so they lead. The capital letters and the `x` are worth one friendly line at the end. A good review is in order of consequence: does it give wrong answers, does it hide trouble, is it hard to read, is it to my taste?"
+    },
+    "review-b": {
+      "station": "review",
+      "grade": "okay",
+      "concept": "Everything, in page order",
+      "why": "You’d find it all, and being thorough is a virtue. But the first thing they’d hear about is a capital letter, and the thing that loses data would come sixth. People fix what you say first. Read from the top if you like, and then sort before you speak."
+    },
+    "review-c": {
+      "station": "review",
+      "grade": "bad",
+      "concept": "Style before substance",
+      "why": "Both of those are true, and Python’s style guide agrees with you. But this function throws away bad rows and mixes one report into the next, and you’ve talked about capitals. A tool can fix names. They need you for the parts that a tool can’t judge."
+    },
+    "good-a": {
+      "station": "good",
+      "grade": "good",
+      "concept": "Knowing it’s good, and saying why",
+      "why": "Key, Basket, Net, Hatch, each in its place. “Yes, because” is the whole skill. If you want to add something, a test with a blank `days` would be a nice touch. You didn’t need to run it, and you didn’t need to feel certain. You looked for four shapes, and they were there."
+    },
+    "good-b": {
+      "station": "good",
+      "grade": "okay",
+      "concept": "Right verdict, no reasons",
+      "why": "You’re right! But from the outside, this sounds the same as not having looked. The reasons are what they’re hiring, and you have them. Name two shapes that you checked. “The file closes itself, and the bad rows are kept” takes four seconds."
+    },
+    "good-c": {
+      "station": "good",
+      "grade": "bad",
+      "concept": "Inventing a fault",
+      "why": "`continue` just means “next, please.” It’s a Doorman inside a loop. You looked at the examiner when you should have looked at the page. Nerves say that finding nothing means you’ve failed. Sometimes it’s good. Being able to say so is rarer than being able to complain."
+    },
+    "dontknow-a": {
+      "station": "dontknow",
+      "grade": "good",
+      "concept": "Say where your knowledge ends",
+      "why": "What you know, where it stops, and how you’d find out. The outline is right, too: in standard Python, the global interpreter lock lets one thread run Python code at a time, so threads help with waiting more than with calculating. Newer versions also offer a build without it."
+    },
+    "dontknow-b": {
+      "station": "dontknow",
+      "grade": "okay",
+      "concept": "An honest full stop",
+      "why": "Honest, brief and quite all right. Nobody knows everything, and you didn’t waste their time. You could give them a little more, though: whatever scrap you do know, or how you’d find out. It shows them what happens the day after you don’t know something, which is most days."
+    },
+    "dontknow-c": {
+      "station": "dontknow",
+      "grade": "bad",
+      "concept": "Bluffing",
+      "why": "They know the answer, because they asked the question. One bluff makes them wonder about everything else you said, and all of that was true. You’ve just spent an hour showing that you can be trusted to say “this isn’t right.” That includes when it’s you."
+    }
+  },
+  "sections": [
+    {
+      "id": "start",
+      "station": "start",
+      "title": "The most hated object in the building",
+      "text": [
+        "Good evening. I am an error message. Strictly speaking I am a traceback: several lines long, usually red, and nearly always closed before I have finished my sentence. I live in the computer at the lost property office of Thornwick Junction, and as of tonight, so do you.",
+        "Arvid Tunstall ran this office for thirty-one years. On Friday he retired, leaving you a stove, forty thousand lost things and a program he wrote himself. You start it. Above the platforms, a loudspeaker clears its throat. “ATTENTION PLEASE. THE NEW CLERK HAS BROKEN THE COMPUTER.” That is the Announcer. It lives partly in the ceiling and partly in your head, and it has never once been right about a platform.",
+        "You have broken nothing. It is only me. Here I am.",
+        {
+          "code": "Traceback (most recent call last):\n  File \"lost.py\", line 6, in <module>\n    open_office([\"hats\", \"gloves\"])\n  File \"lost.py\", line 3, in open_office\n    print(\"Shelves ready:\", shelvs)\n                            ^^^^^^\nNameError: name 'shelvs' is not defined.\nDid you mean: 'shelves'?",
+          "say": "I am eight lines long. My last lines say: Name Error. Name shelvs, spelled without its second e, is not defined. Did you mean shelves? Just above that, I name the file, and line three."
+        },
+        "One rule for this book: before you tap a choice, say your answer out loud. Wrong is allowed. Wrong is how I got this job. So, where do you look first?"
+      ],
+      "choices": [
+        {
+          "text": "At the top. Read all of me in order, carefully, so that nothing gets missed.",
+          "to": "names",
+          "outcome": "start-b"
+        },
+        {
+          "text": "At the bottom. Read my last line, then the line number just above it.",
+          "to": "names",
+          "outcome": "start-a"
+        },
+        {
+          "text": "At something else. Close the window and run it again, in case it was a passing mood.",
+          "to": "start-x",
+          "outcome": "start-c"
+        }
+      ]
+    },
+    {
+      "id": "start-x",
+      "station": "start",
+      "title": "The same mood",
+      "text": [
+        "You run it again. I say it again, in the same words, because I only have the ones that are true.",
+        "“I always say which line,” I tell you. “I have never once said whose fault.” You read to the end of me this time. Line 3. A missing E. You put it back, and forty thousand lost things come quietly up on the screen."
+      ],
+      "choices": [
+        {
+          "text": "Take your coat off.",
+          "to": "names"
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "station": "names",
+      "title": "The Tag",
+      "text": [
+        "This office has eight shapes in it. So does most Python you will ever be asked to read. You do not need to memorize the language. You need to see these eight so often that a wrong one looks wrong, the way a picture hangs crooked before you know why.",
+        "Here is the first. A name in Python is not a box. It is a luggage tag tied to a thing. Two tags can be tied to one suitcase.",
+        {
+          "code": "shelf = [\"hat\", \"glove\"]\nspare = shelf\nspare.append(\"cello\")\n\nprint(shelf)",
+          "say": "The code makes a list called shelf, with a hat and a glove in it. Then it says: spare equals shelf. Then it appends a cello to spare, and prints shelf."
+        },
+        "Arvid’s note says that `spare` is a safe copy to scribble on. It prints hat, glove, cello. The original has been scribbled on. How do you give him a real spare?"
+      ],
+      "choices": [
+        {
+          "text": "Leave the code alone. There are two names, so there must be two lists.",
+          "code": "spare = shelf",
+          "to": "names-x",
+          "outcome": "names-c"
+        },
+        {
+          "text": "Ask the list for a copy of itself.",
+          "code": "spare = shelf.copy()",
+          "to": "hatch",
+          "outcome": "names-a"
+        },
+        {
+          "text": "Bring in the deep copier, which duplicates everything all the way down.",
+          "code": "import copy\nspare = copy.deepcopy(shelf)",
+          "to": "hatch",
+          "outcome": "names-b"
+        }
+      ]
+    },
+    {
+      "id": "names-x",
+      "station": "names",
+      "title": "Two tags, one cello",
+      "text": [
+        "You scribble on the spare. You cross out the hat, for practice. On the shelf behind you, a hat stops existing.",
+        "“Follow the string,” I suggest. You follow both strings from both tags, and they arrive at the same suitcase. You make a copy. The hat comes back, looking no worse."
+      ],
+      "choices": [
+        {
+          "text": "Hang the first shape on its hook.",
+          "to": "hatch"
+        }
+      ]
+    },
+    {
+      "id": "hatch",
+      "station": "hatch",
+      "title": "The Hatch",
+      "text": [
+        "The second shape is the serving hatch in the wall. Something goes in one side. Something comes out the other. That is all a function is.",
+        "This one works out storage fees, at two crowns a day.",
+        {
+          "code": "def storage_fee(days):\n    print(days * 2)\n\ntotal = storage_fee(14) + storage_fee(3)",
+          "say": "The code defines a function called storage fee, which takes days. Its only line prints days times two. Then total equals storage fee of fourteen, plus storage fee of three."
+        },
+        "It shows 28. It shows 6. Then it shows me: I say that I cannot add `NoneType` and `NoneType`. The Announcer has a theory. “THE CLERK IS NOT A NUMBERS PERSON.” What does the hatch need?"
+      ],
+      "choices": [
+        {
+          "text": "To hand the number out, and let whoever asked decide what to do with it.",
+          "code": "def storage_fee(days):\n    return days * 2",
+          "to": "basket",
+          "outcome": "hatch-a"
+        },
+        {
+          "text": "To do both: show the number on the screen, and then hand it out as well.",
+          "code": "def storage_fee(days):\n    fee = days * 2\n    print(fee)\n    return fee",
+          "to": "basket",
+          "outcome": "hatch-b"
+        },
+        {
+          "text": "To have its answers turned into text first, since text can always be added together.",
+          "code": "total = (str(storage_fee(14))\n         + str(storage_fee(3)))",
+          "to": "hatch-x",
+          "outcome": "hatch-c"
+        }
+      ]
+    },
+    {
+      "id": "hatch-x",
+      "station": "hatch",
+      "title": "NoneNone",
+      "text": [
+        "The first customer of the evening is charged NoneNone crowns for a scarf. He looks at the receipt. He says it sounds like a village.",
+        "“I did mention it,” I say. Nothing came out of the hatch, twice. You change `print` to `return`, and he pays 28, and is almost disappointed."
+      ],
+      "choices": [
+        {
+          "text": "Hang up the second shape.",
+          "to": "basket"
+        }
+      ]
+    },
+    {
+      "id": "basket",
+      "station": "basket",
+      "title": "The Basket",
+      "text": [
+        "The third shape is the one you will see most often in your life. Start with an empty basket. Walk along the shelf. Put in what you want. Hand over the basket.",
+        "Arvid used it to find green things. It returns one green thing, or none, from a shop with hundreds.",
+        {
+          "code": "def find_green(items):\n    for item in items:\n        found = []\n        if item[\"color\"] == \"green\":\n            found.append(item)\n    return found",
+          "say": "The code defines find green, which takes items. For each item in items: found equals an empty list. If the item’s color is green, append it to found. After the loop, return found."
+        },
+        "Don’t read the words. Look at the outline, at what is indented under what. Which line is standing in the wrong place?"
+      ],
+      "choices": [
+        {
+          "text": "The basket, yes, and the loop should count positions while we’re at it.",
+          "code": "found = []\nfor i in range(len(items)):\n    if items[i][\"color\"] == \"green\":\n        found.append(items[i])\nreturn found",
+          "to": "call",
+          "outcome": "basket-b"
+        },
+        {
+          "text": "The return. It should be in the loop, so the basket goes out as soon as it has something in it.",
+          "code": "found = []\nfor item in items:\n    if item[\"color\"] == \"green\":\n        found.append(item)\n    return found",
+          "to": "basket-x",
+          "outcome": "basket-c"
+        },
+        {
+          "text": "The empty basket. It belongs above the loop, so there is only ever one.",
+          "code": "found = []\nfor item in items:\n    if item[\"color\"] == \"green\":\n        found.append(item)\nreturn found",
+          "to": "call",
+          "outcome": "basket-a"
+        }
+      ]
+    },
+    {
+      "id": "basket-x",
+      "station": "basket",
+      "title": "One item later",
+      "text": [
+        "The function looks at the first thing on the first shelf, which is a trombone, and comes straight back. No green, it reports. Very quick. Very sure.",
+        "“It left after one,” I say. You slide the `return` back to the edge, under the `for`, and move the basket above it. Two hundred and twelve green things. You needed two small moves, and both of them were sideways."
+      ],
+      "choices": [
+        {
+          "text": "Hang up the third shape.",
+          "to": "call"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "station": "basket",
+      "title": "The 8:50 call",
+      "text": [
+        "At ten to nine the telephone rings. It is an old one, and it means it.",
+        "“Good evening,” says a voice like a good coat. “Wilhelmina Oake. I’m calling about an umbrella. Green, with a duck’s head for a handle. My husband left it on the 8:15.” You ask when. “Nine years ago in March,” she says. “I call every evening. Arvid says I’m not to give up, so I haven’t.”",
+        "You have 212 green things. You look. You have no ducks. “Never mind,” says Mrs. Oake. “Most recent call last, dear. I’ll try you tomorrow.”"
+      ],
+      "choices": [
+        {
+          "text": "Write her name on the pad. Fourth shape.",
+          "to": "doorman"
+        }
+      ]
+    },
+    {
+      "id": "doorman",
+      "station": "doorman",
+      "title": "The Doorman",
+      "text": [
+        "The fourth shape stands at the door and deals with trouble first. No ticket? Sorry, sir. Not found? Sorry, madam. Everybody who gets past him is fine, and the rest of the function can relax.",
+        "Arvid did not have a doorman. He had this.",
+        {
+          "code": "def hand_over(ticket, item):\n    if ticket:\n        if item:\n            if not item[\"claimed\"]:\n                return \"Here you are.\"\n            else:\n                return \"Already claimed.\"\n        else:\n            return \"Not found.\"\n    else:\n        return \"Ticket, please.\"",
+          "say": "The code defines hand over, which takes a ticket and an item. If there is a ticket, then, one step in, if there is an item, then, another step in, if it is not claimed, return: here you are. Then come three elses, each stepping back out: already claimed, not found, and ticket please."
+        },
+        "It is correct. It is also shaped like an arrow, and by the time you reach the last `else` you have forgotten what it is the else of. What would you do with it?"
+      ],
+      "choices": [
+        {
+          "text": "Fold all three checks into one if, with a single else for everything that goes wrong.",
+          "code": "if ticket and item and not item[\"claimed\"]:\n    return \"Here you are.\"\nelse:\n    return \"No.\"",
+          "to": "doorman-x",
+          "outcome": "doorman-c"
+        },
+        {
+          "text": "Keep the shape, since it works, and write a comment beside each else to say which if it belongs to.",
+          "to": "cloak",
+          "outcome": "doorman-b"
+        },
+        {
+          "text": "Turn each problem away at the top, one line each, and leave the good case last.",
+          "code": "if not ticket:\n    return \"Ticket, please.\"\nif not item:\n    return \"Not found.\"\nif item[\"claimed\"]:\n    return \"Already claimed.\"\nreturn \"Here you are.\"",
+          "to": "cloak",
+          "outcome": "doorman-a"
+        }
+      ]
+    },
+    {
+      "id": "doorman-x",
+      "station": "doorman",
+      "title": "No",
+      "text": [
+        "“No,” the program tells a woman without a ticket. “No,” it tells a man whose hat is not here. “No,” it says to a boy whose kite was collected an hour ago, by his father, who is standing behind him.",
+        "There is a small, unhappy crowd. You post three doormen at the top of the function, each with one sentence to say. The crowd goes home knowing things."
+      ],
+      "choices": [
+        {
+          "text": "Hang up the fourth shape.",
+          "to": "cloak"
+        }
+      ]
+    },
+    {
+      "id": "cloak",
+      "station": "cloak",
+      "title": "The Cloakroom",
+      "text": [
+        "The fifth shape is a cloakroom. You don’t search a cloakroom. You hand in a number and out comes a coat. In Python that is a dictionary, and there is only one awkward moment in it.",
+        {
+          "code": "tickets = {\"T-104\": \"left glove\",\n           \"T-105\": \"tuba\"}\n\nitem = tickets[\"T-777\"]",
+          "say": "The code makes a dictionary called tickets. T one oh four is a left glove. T one oh five is a tuba. Then it asks the dictionary for T seven seven seven, using square brackets."
+        },
+        "There is no T-777. The man at the counter has written it himself, in crayon. Square brackets on a missing key get you a `KeyError`, which is to say, me, in front of the queue. What should the code do?"
+      ],
+      "choices": [
+        {
+          "text": "Ask in the way that allows for a no, then post a Doorman.",
+          "code": "item = tickets.get(ticket)\nif item is None:\n    return \"No such ticket.\"",
+          "to": "sieve",
+          "outcome": "cloak-a"
+        },
+        {
+          "text": "Ask with a fallback that also writes the new ticket into the records.",
+          "code": "item = tickets.setdefault(ticket,\n                          \"umbrella\")",
+          "to": "cloak-x",
+          "outcome": "cloak-c"
+        },
+        {
+          "text": "Walk through every ticket in the dictionary until one matches.",
+          "code": "item = None\nfor number, thing in tickets.items():\n    if number == ticket:\n        item = thing",
+          "to": "sieve",
+          "outcome": "cloak-b"
+        }
+      ]
+    },
+    {
+      "id": "cloak-x",
+      "station": "cloak",
+      "title": "T-778, T-779",
+      "text": [
+        "The man walks out with an umbrella. By seven o’clock there is a line of people with crayons.",
+        "“It’s in the records,” each of them says, and the dreadful thing is that it is. You take out forty tickets that were never issued, and you ask with `.get`, and you put a Doorman on it. The crayons are handed in. There is a shelf for them."
+      ],
+      "choices": [
+        {
+          "text": "Hang up the fifth shape.",
+          "to": "sieve"
+        }
+      ]
+    },
+    {
+      "id": "sieve",
+      "station": "sieve",
+      "title": "The Sieve",
+      "text": [
+        "The sixth shape: pour a list in, keep what you want, and let it land in a new list. You will need it tonight, because someone has been filing sandwiches.",
+        {
+          "code": "for item in shelf:\n    if item == \"sandwich\":\n        shelf.remove(item)",
+          "say": "The code says: for item in shelf, if the item is a sandwich, remove it from shelf."
+        },
+        "It looks like plain English. But with five sandwiches in a row, it leaves two. Each time one is removed, everything behind it shuffles up a place, and the loop steps forward over the one that just moved. You are sawing the shelf while walking on it. What do you write?"
+      ],
+      "choices": [
+        {
+          "text": "Walk along a copy, and take things off the real shelf.",
+          "code": "for item in shelf.copy():\n    if item == \"sandwich\":\n        shelf.remove(item)",
+          "to": "key",
+          "outcome": "sieve-b"
+        },
+        {
+          "text": "Keep the good ones in a new list, and leave the old one alone while you walk.",
+          "code": "shelf = [item for item in shelf\n         if item != \"sandwich\"]",
+          "to": "key",
+          "outcome": "sieve-a"
+        },
+        {
+          "text": "Run the same loop twice, so that the second pass catches what the first one missed.",
+          "to": "sieve-x",
+          "outcome": "sieve-c"
+        }
+      ]
+    },
+    {
+      "id": "sieve-x",
+      "station": "sieve",
+      "title": "One left",
+      "text": [
+        "Five, then two, then one. By Tuesday, the one has a smell, and by Wednesday it has a following.",
+        "Dov, the night porter, brings you tea and a clothes-peg. You build a new shelf from everything that isn’t a sandwich. It takes two lines and one deep breath, taken outside."
+      ],
+      "choices": [
+        {
+          "text": "Hang up the sixth shape.",
+          "to": "key"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "station": "key",
+      "title": "The Borrowed Key",
+      "text": [
+        "The seventh shape. If you borrow a key, hang it back up. Even if you trip. Especially if you trip. Files are like that: you open one, and somebody has to close it.",
+        {
+          "code": "ledger = open(\"ledger.txt\", \"a\")\nledger.write(row)",
+          "say": "The code opens the file ledger dot text for appending, and calls it ledger. Then it writes a row to it. That is all."
+        },
+        "Arvid’s program does this all day long and never closes anything. New rows wait in memory until Python gets around to writing them down. Dov unplugs the computer every night at ten, for the kettle. What do you change?"
+      ],
+      "choices": [
+        {
+          "text": "Leave it. Python tidies up files on its own when the program finishes.",
+          "to": "key-x",
+          "outcome": "key-c"
+        },
+        {
+          "text": "Add a line at the end that closes the file.",
+          "code": "ledger = open(\"ledger.txt\", \"a\")\nledger.write(row)\nledger.close()",
+          "to": "net",
+          "outcome": "key-b"
+        },
+        {
+          "text": "Open it in a block that hangs up the key by itself when the block ends.",
+          "code": "with open(\"ledger.txt\", \"a\") as ledger:\n    ledger.write(row)",
+          "to": "net",
+          "outcome": "key-a"
+        }
+      ]
+    },
+    {
+      "id": "key-x",
+      "station": "key",
+      "title": "The kettle",
+      "text": [
+        "At ten o’clock Dov makes tea. In the morning, the ledger has no record of eleven hats, a harp, or Tuesday.",
+        "“It’s only a kettle,” says Dov, stricken. It is not his fault. You put a `with` in front of the `open`, and now each row is on the disk before the water is even warm."
+      ],
+      "choices": [
+        {
+          "text": "One shape left.",
+          "to": "net"
+        }
+      ]
+    },
+    {
+      "id": "net",
+      "station": "net",
+      "title": "The Net",
+      "text": [
+        "The eighth and last shape is a net, and it is the one that I take personally. A net should catch one kind of fish.",
+        {
+          "code": "for row in rows:\n    try:\n        items.append(read_row(row))\n    except:\n        pass",
+          "say": "The code says: for each row in rows, try to read the row and append it to items. Then: except, with nothing after it. And under that, one word: pass."
+        },
+        "“This has run for thirty-one years without a single error,” says Arvid’s note, proudly. Of course it has. Look at the last two lines. Whatever I tried to tell him, for thirty-one years, he had arranged not to hear. What goes there instead?"
+      ],
+      "choices": [
+        {
+          "text": "Catch the one problem you expect, keep the row, and say so at the end.",
+          "code": "    except ValueError as error:\n        skipped.append((row, error))",
+          "to": "found",
+          "outcome": "net-a"
+        },
+        {
+          "text": "Nothing. It has worked for thirty-one years, and it is unwise to touch a thing like that.",
+          "to": "net-x",
+          "outcome": "net-c"
+        },
+        {
+          "text": "Catch everything, but at least print a message each time.",
+          "code": "    except Exception:\n        print(\"Bad row\")",
+          "to": "found",
+          "outcome": "net-b"
+        }
+      ]
+    },
+    {
+      "id": "net-x",
+      "station": "net",
+      "title": "What the quiet was",
+      "text": [
+        "You leave it. The program goes on not complaining. I go on not being heard. We are both very used to it.",
+        "But it nags at you, and at midnight you change the last line to count what it drops. It drops 311 rows. You write a proper net, with a name on it, and a list for whatever it catches."
+      ],
+      "choices": [
+        {
+          "text": "Read what the net caught.",
+          "to": "found"
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "station": "net",
+      "title": "Row 8,815",
+      "text": [
+        "The net brings up 311 rows that nobody has seen in years. You read down them. A bad date. A bad date. A date that is only the word “Lent.”",
+        "Row 8,815 has no date at all. In Arvid’s small square writing, typed: umbrella, green, duck. Then, under “place,” this:",
+        {
+          "code": "trunk [ hatbox ( umbrella )",
+          "say": "Trunk, open square bracket. Hatbox, open round bracket. Umbrella, close round bracket."
+        },
+        "It isn’t a shelf number. You read it to Dov, who has been here for twenty years and shakes his head. But it was here. All the time she was calling, it was here, and I knew, and I was told to pass."
+      ],
+      "choices": [
+        {
+          "text": "Put the row in your pocket.",
+          "to": "drill1"
+        }
+      ]
+    },
+    {
+      "id": "drill1",
+      "station": "net",
+      "title": "Make me appear",
+      "text": [
+        "Before you sleep, a two-minute drill. Open any Python prompt. Now make me appear, on purpose. Type each of these and press Enter.",
+        {
+          "code": "1 / 0\nint(\"ten\")\n[][0]\nprint(shelvs)",
+          "say": "One divided by zero. Int, of the word ten, in quotes. An empty list, asked for its first item. And print, of the word shelves, spelled wrong."
+        },
+        "Read only my last line, out loud, in a silly voice if you have one. Then do it again. It is hard to stay frightened of something that comes when you call it.",
+        "The Announcer dislikes this drill. “ATTENTION PLEASE,” it says, and then it can’t think of anything."
+      ],
+      "choices": [
+        {
+          "text": "Good night. Sleep. Then come in on Monday.",
+          "to": "barnaby"
+        }
+      ]
+    },
+    {
+      "id": "barnaby",
+      "station": "basket2",
+      "title": "A colleague who never worries",
+      "text": [
+        "On Monday Imke Sorrel, who manages the station and speaks mostly in departure times, brings a new screen. “Head Office has sent an assistant,” she says. “It writes code. You review it. 9:04.” And she is gone.",
+        "“Hi! I’m Barnaby!” says the screen. “I’ve finished!” He has. He has written eight functions while you were finding the socket. Barnaby is fast, polite and completely sure. He is sure when he is right, and he is sure in exactly the same voice when he is wrong.",
+        "You, on the other hand, are never sure. Please notice that this is not the same thing as being wrong. From here on your job is not to write the code. It is to look at a shape and say whether it’s good. Same eight shapes. Different coats."
+      ],
+      "choices": [
+        {
+          "text": "Open the first pull request.",
+          "to": "basket2"
+        }
+      ]
+    },
+    {
+      "id": "basket2",
+      "station": "basket2",
+      "title": "Pull request one: the fees",
+      "text": [
+        "“This adds up the fees on everything older than ninety days,” says Barnaby. “It’s perfect!”",
+        {
+          "code": "def overdue_fees(items):\n    total = 0\n    for item in items:\n        if item[\"days\"] > 90:\n            total += item[\"fee\"]\n        return total",
+          "say": "The code defines overdue fees, which takes items. Total starts at zero. For each item, if its days are over ninety, add its fee to total. Then return total. The return is indented to the same depth as the if."
+        },
+        "A number this time instead of a list, but you know the outline: start empty, walk, add, hand over. Squint until the words blur. What do you tell him?"
+      ],
+      "choices": [
+        {
+          "text": "“Send it back. I’d like to see a test with three items in it before I say yes.”",
+          "to": "cloak2",
+          "outcome": "basket2-b"
+        },
+        {
+          "text": "“Approved. It starts at zero, it loops, it adds and it returns. All four beats are there.”",
+          "to": "basket2-x",
+          "outcome": "basket2-c"
+        },
+        {
+          "text": "“Send it back. The return is one step too far in, so it leaves after the first item.”",
+          "to": "cloak2",
+          "outcome": "basket2-a"
+        }
+      ]
+    },
+    {
+      "id": "basket2-x",
+      "station": "basket2",
+      "title": "Four crowns",
+      "text": [
+        "The monthly report says the station is owed four crowns. Last month it was nine thousand.",
+        "“It’s perfect!” says Barnaby. Imke says a departure time that you have not heard before. You move `return` one step to the left, and the nine thousand comes back."
+      ],
+      "choices": [
+        {
+          "text": "Pull request two.",
+          "to": "cloak2"
+        }
+      ]
+    },
+    {
+      "id": "cloak2",
+      "station": "cloak2",
+      "title": "Pull request two: the count",
+      "text": [
+        "“How many of each kind of thing do we have?” says Barnaby. “I did this one in six lines. I could do it in one! Do you want it in one?”",
+        {
+          "code": "def count_kinds(items):\n    counts = {}\n    for item in items:\n        kind = item[\"kind\"]\n        counts[kind] = counts.get(kind, 0) + 1\n    return counts",
+          "say": "The code defines count kinds, which takes items. Counts starts as an empty dictionary. For each item, kind is the item’s kind, and counts of kind becomes counts dot get of kind, or zero, plus one. After the loop, return counts."
+        },
+        "The Announcer leans in. “THE CLERK HAS FOUND NOTHING WRONG. THE CLERK HAS THEREFORE MISSED SOMETHING.” Has the clerk? Look again, and then say."
+      ],
+      "choices": [
+        {
+          "text": "“Rejected. That get with a zero in it is hiding missing keys, and hiding things is what got us row 8,815.”",
+          "to": "cloak2-x",
+          "outcome": "cloak2-c"
+        },
+        {
+          "text": "“Approved. It’s clear and it’s right. The library has a Counter that does this too, if you’d like it.”",
+          "to": "sieve2",
+          "outcome": "cloak2-a"
+        },
+        {
+          "text": "“Not yet. Please rewrite it with Counter from the library, and then I’ll approve it.”",
+          "to": "sieve2",
+          "outcome": "cloak2-b"
+        }
+      ]
+    },
+    {
+      "id": "cloak2-x",
+      "station": "cloak2",
+      "title": "counts[kind] += 1",
+      "text": [
+        "“Okay!” says Barnaby, who is never offended, and takes it out. The new version adds one to a count that doesn’t exist yet. I appear at the first hat. `KeyError: 'hat'`.",
+        "“Zero hats, so far, is a perfectly good number of hats,” I say. You put the `.get` back. It’s all right. You were looking hard, and that is most of the job."
+      ],
+      "choices": [
+        {
+          "text": "Pull request three.",
+          "to": "sieve2"
+        }
+      ]
+    },
+    {
+      "id": "sieve2",
+      "station": "sieve2",
+      "title": "Pull request three: the clever one",
+      "text": [
+        "“You’ll love this!” says Barnaby. “One line!”",
+        {
+          "code": "def to_auction(rooms):\n    return [i for r in rooms for s in r[\"shelves\"] for i in s[\"items\"] if i[\"days\"] > 90 and not i[\"claimed\"] and i[\"kind\"] != \"letter\"]",
+          "say": "The code defines to auction, which takes rooms. Its whole body is one enormous line. A list of i, for r in rooms, for s in the shelves of r, for i in the items of s, if i’s days are over ninety, and it is not claimed, and its kind is not letter."
+        },
+        "You read it. By the end of it you have forgotten the beginning of it. The Announcer is delighted. “A REAL PROGRAMMER WOULD UNDERSTAND THIS AT ONCE.” For what it’s worth, the line is correct. I would have said."
+      ],
+      "choices": [
+        {
+          "text": "“It works, but I had to read it three times. Please unfold it into plain loops with one Basket.”",
+          "code": "ready = []\nfor room in rooms:\n    for shelf in room[\"shelves\"]:\n        for item in shelf[\"items\"]:\n            if can_auction(item):\n                ready.append(item)\nreturn ready",
+          "to": "doorman2",
+          "outcome": "sieve2-a"
+        },
+        {
+          "text": "“Approved. I can’t follow it, but that’s because it’s advanced.”",
+          "to": "sieve2-x",
+          "outcome": "sieve2-c"
+        },
+        {
+          "text": "“Approved, as long as you put a comment above it that explains what it does.”",
+          "to": "doorman2",
+          "outcome": "sieve2-b"
+        }
+      ]
+    },
+    {
+      "id": "sieve2-x",
+      "station": "sieve2",
+      "title": "The letters",
+      "text": [
+        "In June the rule changes: hold the musical instruments back, too. Three people open the clever line, look at it, and quietly close it again. A bassoon goes to auction. It had a name on it.",
+        "“Whoever wrote this must be very smart,” says Dov. That is the trouble with it. You unfold it into loops, with a small function called `can_auction`. Dov changes the rule himself, and he’s the porter."
+      ],
+      "choices": [
+        {
+          "text": "Pull request four.",
+          "to": "doorman2"
+        }
+      ]
+    },
+    {
+      "id": "doorman2",
+      "station": "doorman2",
+      "title": "Pull request four: day zero",
+      "text": [
+        "“This one has a Doorman!” says Barnaby. “You like those!” You do.",
+        {
+          "code": "def storage_fee(days):\n    if not days:\n        return None\n    return 5 + days * 2",
+          "say": "The code defines storage fee, which takes days. If not days, return None. Otherwise, return five, plus days times two."
+        },
+        "Five crowns to check a thing in, and two for each day it stays. If nobody wrote down the days, there is no fee to give. The shape is right. So look at the man on the door. Who, exactly, does he turn away? Think of an umbrella that came in this morning."
+      ],
+      "choices": [
+        {
+          "text": "“Close. Zero gets turned away. Add a line above for zero, and then leave the rest as it is.”",
+          "code": "if days == 0:\n    return 5\nif not days:\n    return None",
+          "to": "tag2",
+          "outcome": "doorman2-b"
+        },
+        {
+          "text": "“Close. In Python, zero counts as false too. Ask whether days is None.”",
+          "code": "if days is None:\n    return None",
+          "to": "tag2",
+          "outcome": "doorman2-a"
+        },
+        {
+          "text": "“Approved. It checks for trouble first and the normal path runs straight down.”",
+          "to": "doorman2-x",
+          "outcome": "doorman2-c"
+        }
+      ]
+    },
+    {
+      "id": "doorman2-x",
+      "station": "doorman2",
+      "title": "Free umbrellas",
+      "text": [
+        "Everything collected on the day it was lost now has no fee at all. Word gets round. A choir loses its hats at noon, on purpose, and collects them at one.",
+        "You try the Doorman on zero, on nothing and on one. He was turning away the zeros, along with the blanks. You teach him the difference, and the choir pays, in harmony."
+      ],
+      "choices": [
+        {
+          "text": "Pull request five.",
+          "to": "tag2"
+        }
+      ]
+    },
+    {
+      "id": "tag2",
+      "station": "tag2",
+      "title": "Pull request five: the shared bag",
+      "text": [
+        "“Every customer gets a bag!” says Barnaby. “And if they don’t bring one, I give them an empty one!”",
+        {
+          "code": "def check_in(item, bag=[]):\n    bag.append(item)\n    return bag\n\ncheck_in(\"scarf\")\ncheck_in(\"trumpet\")",
+          "say": "The code defines check in, which takes an item, and a bag. If no bag is given, the default is an empty list. It appends the item to the bag, and returns the bag. Then it is called twice: once with a scarf, once with a trumpet."
+        },
+        "The first customer gets a bag with a scarf in it. The second customer gets a bag with a scarf and a trumpet in it. The second customer is confused, but musical. You have seen this before. Where?"
+      ],
+      "choices": [
+        {
+          "text": "“Empty the bag at the start, so that each customer begins with a clean one.”",
+          "code": "def check_in(item, bag=[]):\n    bag.clear()\n    bag.append(item)\n    return bag",
+          "to": "tag2-x",
+          "outcome": "tag2-c"
+        },
+        {
+          "text": "“Take the default away, so that everybody who calls it has to bring their own bag.”",
+          "code": "def check_in(item, bag):\n    bag.append(item)\n    return bag",
+          "to": "hatch2",
+          "outcome": "tag2-b"
+        },
+        {
+          "text": "“It’s the Tag. That default list is made once and shared by every call. Make a new one inside.”",
+          "code": "def check_in(item, bag=None):\n    if bag is None:\n        bag = []\n    bag.append(item)\n    return bag",
+          "to": "hatch2",
+          "outcome": "tag2-a"
+        }
+      ]
+    },
+    {
+      "id": "tag2-x",
+      "station": "tag2",
+      "title": "One bag",
+      "text": [
+        "The trumpet goes in. In the café across the road, a man looks into his bag for his scarf and finds a trumpet. He has never been so happy or so worried.",
+        "“One bag,” I say. “Many tags.” You ask for a new bag inside the function, every time. The scarf is returned. The man asks if he can keep the trumpet."
+      ],
+      "choices": [
+        {
+          "text": "Pull request six.",
+          "to": "hatch2"
+        }
+      ]
+    },
+    {
+      "id": "hatch2",
+      "station": "hatch2",
+      "title": "Pull request six: oldest first",
+      "text": [
+        "“This hands you the items with the oldest first!” says Barnaby.",
+        {
+          "code": "def oldest_first(items):\n    items.sort(key=days_held, reverse=True)\n    return items",
+          "say": "The code defines oldest first, which takes items. It calls items dot sort, using days held as the key, in reverse. Then it returns items."
+        },
+        "It does give you the oldest first. Then Dov comes in, looking unwell. He was halfway along the shelves with a list in the old order, and the list has rearranged itself in his hands. Something goes into the Hatch and something comes out. What else happened?"
+      ],
+      "choices": [
+        {
+          "text": "“It rearranged the caller’s own list. Hand back a new sorted one, and leave theirs alone.”",
+          "code": "def oldest_first(items):\n    return sorted(items, key=days_held,\n                  reverse=True)",
+          "to": "key2",
+          "outcome": "hatch2-a"
+        },
+        {
+          "text": "“Make it shorter. Sort it and return it, all on the same line.”",
+          "code": "def oldest_first(items):\n    return items.sort(key=days_held,\n                      reverse=True)",
+          "to": "hatch2-x",
+          "outcome": "hatch2-c"
+        },
+        {
+          "text": "“Keep it, but rename it sort_oldest_first, and write a note saying that it changes the list.”",
+          "to": "key2",
+          "outcome": "hatch2-b"
+        }
+      ]
+    },
+    {
+      "id": "hatch2-x",
+      "station": "hatch2",
+      "title": "Nothing, sorted",
+      "text": [
+        "Barnaby makes it shorter. Out of the hatch comes `None`. Then I come out as well, to explain that nobody can loop over a `NoneType`.",
+        "Meanwhile Dov’s list has rearranged itself again. He has sat down. You use `sorted`, which hands you a fresh list and touches nobody else’s. Dov gets a biscuit and a printed copy."
+      ],
+      "choices": [
+        {
+          "text": "Pull request seven.",
+          "to": "key2"
+        }
+      ]
+    },
+    {
+      "id": "key2",
+      "station": "key2",
+      "title": "Pull request seven: the closed door",
+      "text": [
+        "“I used `with`!” says Barnaby. “So it’s safe!”",
+        {
+          "code": "def read_ledger(path):\n    with open(path, newline=\"\") as ledger:\n        rows = csv.reader(ledger)\n    return rows",
+          "say": "The code defines read ledger, which takes a path. With the file open as ledger, rows equals c s v dot reader of ledger. Then, outside the with block, return rows."
+        },
+        "The shape is lovely. Then the report tries to use the rows and I turn up, saying `I/O operation on closed file`. You need one fact: `csv.reader` doesn’t read the file when you make it. It reads one row at a time, when somebody asks. So when does somebody ask?"
+      ],
+      "choices": [
+        {
+          "text": "“After the door is shut. Let whoever calls it open the file, and pass the open file in.”",
+          "code": "def read_ledger(ledger):\n    return csv.reader(ledger)",
+          "to": "net2",
+          "outcome": "key2-b"
+        },
+        {
+          "text": "“It’s the with that closes it too early. Take that out and it’ll be fine.”",
+          "code": "ledger = open(path, newline=\"\")\nreturn csv.reader(ledger)",
+          "to": "key2-x",
+          "outcome": "key2-c"
+        },
+        {
+          "text": "“After the door is shut. Read all the rows into a list while the file is still open.”",
+          "code": "with open(path, newline=\"\") as ledger:\n    return list(csv.reader(ledger))",
+          "to": "net2",
+          "outcome": "key2-a"
+        }
+      ]
+    },
+    {
+      "id": "key2-x",
+      "station": "key2",
+      "title": "Too many open files",
+      "text": [
+        "It works all morning. In the afternoon I come back with a different sentence: `Too many open files`. Every report has kept its rows, and every set of rows has kept its file. Hundreds of keys are out, and there’s nothing on the hook.",
+        "You put the `with` back, and do the reading inside it, where it’s warm. The keys come home."
+      ],
+      "choices": [
+        {
+          "text": "Last one.",
+          "to": "net2"
+        }
+      ]
+    },
+    {
+      "id": "net2",
+      "station": "net2",
+      "title": "Pull request eight: the wide net",
+      "text": [
+        "“No bare `except` this time!” says Barnaby. “I named it, just like you said!” This runs once for every line in the ledger.",
+        {
+          "code": "try:\n    row = read_row(line)\n    fee = storage_fee(row[\"days\"])\n    charge(row[\"owner\"], fee)\nexcept KeyError:\n    print(\"Bad row, skipped\")",
+          "say": "The code says: try. Row equals read row of line. Fee equals storage fee of the row’s days. Then charge the row’s owner that fee. Except Key Error: print, bad row, skipped."
+        },
+        "He did name it. You’re oddly proud. But there are three fish in this pond, and one of them is `charge`, which has a dictionary of its own in it. Suppose that `charge` has a bug, and raises a `KeyError`. What does the screen say?"
+      ],
+      "choices": [
+        {
+          "text": "“It’s too narrow. Catch every exception, so that nothing can ever stop the run.”",
+          "code": "except Exception:\n    print(\"Bad row, skipped\")",
+          "to": "net2-x",
+          "outcome": "net2-c"
+        },
+        {
+          "text": "“It’ll say bad row, and it won’t be true. Put only the reading in the try.”",
+          "code": "try:\n    row = read_row(line)\nexcept KeyError as error:\n    skipped.append((line, error))\n    continue\nfee = storage_fee(row[\"days\"])\ncharge(row[\"owner\"], fee)",
+          "to": "train",
+          "outcome": "net2-a"
+        },
+        {
+          "text": "“It’ll say bad row. Keep the try as it is, but print the error with the message.”",
+          "code": "except KeyError as error:\n    print(\"Skipped:\", line, error)",
+          "to": "train",
+          "outcome": "net2-b"
+        }
+      ]
+    },
+    {
+      "id": "net2-x",
+      "station": "net2",
+      "title": "All rows are bad",
+      "text": [
+        "The run finishes beautifully. Every row was bad, it reports. All forty thousand. Skipped.",
+        "It was one missing letter in `charge`. I would have told you, by name, on the first row. You make the net one line wide. Barnaby says, “Great catch!” He says that about everything, but still."
+      ],
+      "choices": [
+        {
+          "text": "Close the laptop.",
+          "to": "train"
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "station": "net2",
+      "title": "The 8:15",
+      "text": [
+        "Imke comes in. She has read all eight reviews. “Head Office wants somebody who can look at code and know,” she says. “Every station on the line. Interview is Thursday. Take the 8:15.” It is by far the longest thing she has ever said.",
+        "So here you are, on the 8:15, with a flask from Dov. “ATTENTION PLEASE,” says the Announcer, from the luggage rack. “THIS PASSENGER HAS BEEN GUESSING.” Have you, though? Say the eight. Out loud, if the carriage is empty.",
+        "Tag: two names, one thing. Hatch: something in, something out. Basket: start empty, walk, add, hand over. Doorman: trouble first. Cloakroom: look it up, don’t search. Sieve: build new, don’t saw the shelf. Borrowed Key: `with`. Net: one fish, and keep it.",
+        "That wasn’t guessing. A guess doesn’t have a name."
+      ],
+      "choices": [
+        {
+          "text": "Second drill. There’s time.",
+          "to": "drill2"
+        }
+      ]
+    },
+    {
+      "id": "drill2",
+      "station": "net2",
+      "title": "Squint",
+      "text": [
+        "Here is a function with all its words rubbed out. Only the outline is left.",
+        {
+          "code": "def ______(______):\n    ____ = {}\n    for ____ in ______:\n        if not ____:\n            continue\n        ____[____] = ____\n    return ____",
+          "say": "The code is a function with blanks for words. An empty dictionary. A for loop. In the loop, if not something, continue. Then something is stored in the dictionary. After the loop, return."
+        },
+        "You can read it anyway. A Basket, made of a dictionary. A Doorman inside the loop, saying “not you, next.” The `return` out at the edge, where it belongs. You know what kind of thing this is, and whether it’s well built, and there isn’t a word in it.",
+        "Do this with any code you like, for two minutes a day. Shape first. Then the words. That’s how people do it who look as if they’re reading fast."
+      ],
+      "choices": [
+        {
+          "text": "The train stops. Go in.",
+          "to": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "station": "ask",
+      "title": "Parcels and a lift",
+      "text": [
+        "Head Office has a very quiet room with a very large screen. Dr. Ines Calloway runs engineering, and has a pencil behind each ear. Tomasz Bell will be on your team, if you have one.",
+        "“Here’s a warm-up,” says Ines. “You have a list of parcel weights, and a lift with a limit. Find two parcels that weigh exactly the limit together.” She hands you the keyboard.",
+        "“ATTENTION PLEASE,” says the Announcer. “THE CANDIDATE HAS FORGOTTEN PYTHON. ALL OF IT.” The cursor blinks. What do you do first?"
+      ],
+      "choices": [
+        {
+          "text": "“Find two that add up to the limit. Got it.” And start on the function.",
+          "to": "blank",
+          "outcome": "ask-b"
+        },
+        {
+          "text": "Start typing at once, without a word, so they can see that you’re quick.",
+          "to": "ask-x",
+          "outcome": "ask-c"
+        },
+        {
+          "text": "“Can I check with an example? Weights 4, 9 and 6, limit 10, gives 4 and 6. And if no pair fits, should I return None?”",
+          "to": "blank",
+          "outcome": "ask-a"
+        }
+      ]
+    },
+    {
+      "id": "ask-x",
+      "station": "ask",
+      "title": "Very quick",
+      "text": [
+        "You type for four minutes. It’s good code. It finds two parcels that weigh less than the limit.",
+        "“Exactly the limit,” says Tomasz, kindly. He’d have said so at the start, if there had been a start. You put your hands in your lap. You say, “Let me try an example.” Both pencils nod."
+      ],
+      "choices": [
+        {
+          "text": "4, 9 and 6. Limit 10.",
+          "to": "blank"
+        }
+      ]
+    },
+    {
+      "id": "blank",
+      "station": "blank",
+      "title": "White",
+      "text": [
+        "“Good,” says Ines. “Off you go.” And then it happens. Everything goes white. You know that you know this. You can see the place where it used to be.",
+        "“THIS IS THE FINAL ANNOUNCEMENT,” says the Announcer, and I’ll tell you something about the Announcer. It isn’t your enemy. It saw a crowd and a drop, and it wants you behind the yellow line. It just has only the one volume.",
+        "You have three numbers and a limit. What comes out of your mouth?"
+      ],
+      "choices": [
+        {
+          "text": "“The slow way is to try every pair. Let me say that first, and then see if I can do better.”",
+          "to": "cloak3",
+          "outcome": "blank-a"
+        },
+        {
+          "text": "“Sorry. I’m not really a programmer. I’d normally just look this up.”",
+          "to": "blank-x",
+          "outcome": "blank-c"
+        },
+        {
+          "text": "“Could I have a moment to think, please?” And then think, quietly.",
+          "to": "cloak3",
+          "outcome": "blank-b"
+        }
+      ]
+    },
+    {
+      "id": "blank-x",
+      "station": "blank",
+      "title": "Tomasz’s turn",
+      "text": [
+        "There’s a short silence. “In my interview,” says Tomasz, “I forgot the word ‘list.’ I called it a ‘many.’ I called it that for an hour.” Ines looks at him with great fondness.",
+        "“Pretend that you’ve got all day,” she says. “What’s the stupidest way to do it?” Oh. Well. The stupidest way is to try every pair. You say so. The white goes back to being a wall."
+      ],
+      "choices": [
+        {
+          "text": "Try every pair. Then do better.",
+          "to": "cloak3"
+        }
+      ]
+    },
+    {
+      "id": "cloak3",
+      "station": "cloak3",
+      "title": "The one they always ask",
+      "text": [
+        "You write two loops that try every pair. It works. “Nice,” says Ines. “Now, what if there are a million parcels?”",
+        "Every pair of a million is a great many pairs. But say what you’re doing at each parcel: you hold a 4, and you search all the others for a 6. You are searching. For one thing. You already know its number.",
+        "You’ve met this shape twice. It has coats in it. As you walk, keep the weights you’ve passed in a set, and ask it. Which loop is right?"
+      ],
+      "choices": [
+        {
+          "text": "Add this one, and then ask whether its partner has been seen.",
+          "code": "seen = set()\nfor weight in weights:\n    seen.add(weight)\n    if limit - weight in seen:\n        return limit - weight, weight\nreturn None",
+          "to": "cloak3-x",
+          "outcome": "cloak3-c"
+        },
+        {
+          "text": "Sort the weights, then close in from both ends until the pair adds up.",
+          "code": "weights = sorted(weights)\nlow, high = 0, len(weights) - 1\nwhile low < high:\n    total = weights[low] + weights[high]\n    if total == limit:\n        return weights[low], weights[high]\n    if total < limit:\n        low += 1\n    else:\n        high -= 1\nreturn None",
+          "to": "tests",
+          "outcome": "cloak3-b"
+        },
+        {
+          "text": "Ask whether the partner has been seen, and then add this one.",
+          "code": "seen = set()\nfor weight in weights:\n    if limit - weight in seen:\n        return limit - weight, weight\n    seen.add(weight)\nreturn None",
+          "to": "tests",
+          "outcome": "cloak3-a"
+        }
+      ]
+    },
+    {
+      "id": "cloak3-x",
+      "station": "cloak3",
+      "title": "5 and 5",
+      "text": [
+        "“Try 5 and 3, with a limit of 10,” says Tomasz. The screen says 5 and 5. Everybody looks at the single 5.",
+        "“It’s holding its own hand,” says Ines. You swap two lines: look first, then add. The 5 lets go of itself. “Good,” she says, and she means the fixing."
+      ],
+      "choices": [
+        {
+          "text": "“How do you know it’s right?”",
+          "to": "tests"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "station": "tests",
+      "title": "How do you know?",
+      "text": [
+        "“It looks right to me,” says Ines. “How would you know?”",
+        "This is the question that you’ve been afraid of since the first night, and it turns out to have an ordinary answer. Your function is a Hatch. Things go in. Things come out. So you can stand at the hatch and hand it things.",
+        "Which things?"
+      ],
+      "choices": [
+        {
+          "text": "“I’d run it on the example we started with, and check that I get 4 and 6.”",
+          "to": "live",
+          "outcome": "tests-b"
+        },
+        {
+          "text": "“I’ve read it through carefully a few times, and I’m confident in it.”",
+          "to": "tests-x",
+          "outcome": "tests-c"
+        },
+        {
+          "text": "“A normal case, then the edges: no pair, an empty list, and the same weight twice.”",
+          "code": "assert find_pair([4, 9, 6], 10) == (4, 6)\nassert find_pair([4, 9], 10) is None\nassert find_pair([], 10) is None\nassert find_pair([5, 5], 10) == (5, 5)\nassert find_pair([5], 10) is None",
+          "to": "live",
+          "outcome": "tests-a"
+        }
+      ]
+    },
+    {
+      "id": "tests-x",
+      "station": "tests",
+      "title": "The Barnaby answer",
+      "text": [
+        "“So was the last one,” says Tomasz, meaning the assistant that wrote their timetable. It was confident about a train on February 30th.",
+        "“Show me,” says Ines. So you hand things to the hatch. A pair. No pair. Nothing at all. Two fives, and then one five. Each time, the right thing comes out. It’s a much nicer feeling than confidence. It’s quieter."
+      ],
+      "choices": [
+        {
+          "text": "Run it for real.",
+          "to": "live"
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "station": "live",
+      "title": "An old friend",
+      "text": [
+        "“Run it on this morning’s parcels,” says Ines. You press Enter. And there, on the very large screen, in the very quiet room, in red:",
+        {
+          "code": "Traceback (most recent call last):\n  File \"lift.py\", line 12, in <module>\n    first, second = find_pair([4, 9], 10)\n    ^^^^^^^^^^^^^\nTypeError: cannot unpack non-iterable\nNoneType object",
+          "say": "It is a traceback. The last line says: Type Error. Cannot unpack non iterable None Type object. The line above it is line twelve: first, second, equals find pair, of four and nine, with a limit of ten."
+        },
+        "“ATTENTION,” begins the Announcer. Hello, I say. It’s only me. You look well. You know which end to start."
+      ],
+      "choices": [
+        {
+          "text": "Read my last line out loud: “It can’t unpack None. So no pair was found, and I didn’t check for that where I call it.”",
+          "code": "pair = find_pair(weights, limit)\nif pair is None:\n    print(\"No pair fits.\")\nelse:\n    first, second = pair",
+          "to": "key3",
+          "outcome": "live-a"
+        },
+        {
+          "text": "Apologize, delete the function, and start again more carefully.",
+          "to": "live-x",
+          "outcome": "live-c"
+        },
+        {
+          "text": "Say nothing, spot the problem, and fix it quickly before anybody has time to worry.",
+          "to": "key3",
+          "outcome": "live-b"
+        }
+      ]
+    },
+    {
+      "id": "live-x",
+      "station": "live",
+      "title": "Line 12",
+      "text": [
+        "You’ve deleted half of it when Ines puts out a hand. “Wait,” she says. “What did it say?”",
+        "You read me out. Line 12. That’s not even the function. That’s the line that uses it. “So the function’s fine,” you say slowly. “It’s fine,” says Ines. You undo, eleven times, and it all comes back. Undo is a wonderful invention. I wish that I had it."
+      ],
+      "choices": [
+        {
+          "text": "Post a Doorman on line 12.",
+          "to": "key3"
+        }
+      ]
+    },
+    {
+      "id": "key3",
+      "station": "key3",
+      "title": "The ledger of the whole line",
+      "text": [
+        "“Bigger,” says Tomasz, enjoying himself. “This is every item lost on every line since records began. It’s forty gigabytes. This laptop has eight. How many umbrellas?”",
+        "The Announcer starts to say something about gigabytes, and stops. It has noticed that you’re already saying it aloud: open the file, walk along it, count. That’s a Key and a Basket.",
+        "What matters now is how much you carry at once."
+      ],
+      "choices": [
+        {
+          "text": "Walk along the file, collect the umbrella lines in a list, and then count the list.",
+          "code": "with open(\"line.csv\") as ledger:\n    found = [row for row in ledger\n             if \"umbrella\" in row]\ncount = len(found)",
+          "to": "class",
+          "outcome": "key3-b"
+        },
+        {
+          "text": "Read all the lines into a list first, so that they’re handy, and then count.",
+          "code": "with open(\"line.csv\") as ledger:\n    rows = ledger.readlines()\ncount = 0\nfor row in rows:\n    if \"umbrella\" in row:\n        count += 1",
+          "to": "key3-x",
+          "outcome": "key3-c"
+        },
+        {
+          "text": "Walk along the open file one line at a time, and carry only the count.",
+          "code": "count = 0\nwith open(\"line.csv\") as ledger:\n    for row in ledger:\n        if \"umbrella\" in row:\n            count += 1",
+          "to": "class",
+          "outcome": "key3-a"
+        }
+      ]
+    },
+    {
+      "id": "key3-x",
+      "station": "key3",
+      "title": "Forty into eight",
+      "text": [
+        "The laptop thinks about it. The fan comes on. The fan has a good deal to say. Then the whole thing goes a peaceful gray.",
+        "“Everyone does that once,” says Tomasz, who has a second laptop ready, which tells you something. You loop over the file itself. It takes a few minutes. There are eleven million umbrellas."
+      ],
+      "choices": [
+        {
+          "text": "Eleven million. Next.",
+          "to": "class"
+        }
+      ]
+    },
+    {
+      "id": "class",
+      "station": "class",
+      "title": "The lockers",
+      "text": [
+        "“Read this one for me,” says Ines. “Lockers. Each has its own things in it.”",
+        {
+          "code": "class Locker:\n    items = []\n\n    def add(self, item):\n        self.items.append(item)",
+          "say": "The code defines a class called Locker. Directly under the class line, items equals an empty list. Then a method called add, which takes self and an item, and appends the item to self dot items."
+        },
+        "A class is a plan for making things, and `self` means “this particular one.” You haven’t seen this code before. But that empty list, made once, up there in the plan: you’ve seen that. It had a trumpet in it."
+      ],
+      "choices": [
+        {
+          "text": "“That’s fine. Each locker gets its own items, because add uses self.”",
+          "to": "class-x",
+          "outcome": "class-c"
+        },
+        {
+          "text": "“They all share one list. It’s made once, with the class. Each locker should make its own.”",
+          "code": "class Locker:\n    def __init__(self):\n        self.items = []",
+          "to": "stack",
+          "outcome": "class-a"
+        },
+        {
+          "text": "“They all share one list. After making each locker, I’d give it a new empty list.”",
+          "code": "locker = Locker()\nlocker.items = []",
+          "to": "stack",
+          "outcome": "class-b"
+        }
+      ]
+    },
+    {
+      "id": "class-x",
+      "station": "class",
+      "title": "Everybody’s sandwich",
+      "text": [
+        "“Try it,” says Ines. You make two lockers. You put a sandwich in the first. You look in the second. Sandwich.",
+        "“Haunted,” says Tomasz. It isn’t haunted. It’s one list with two tags. You move it into `__init__`, and the sandwich goes back to living in one place, which is already plenty."
+      ],
+      "choices": [
+        {
+          "text": "One more to write.",
+          "to": "stack"
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "station": "stack",
+      "title": "Boxes in boxes",
+      "text": [
+        "“Last one to write,” says Ines. “Our packers note down what’s inside what, with brackets. A box in a trunk. A tin in a box in a trunk. I want to know that everything that was opened got closed, in the right order.”",
+        {
+          "code": "trunk [ box ( tin ) ]     good\ntrunk [ box ( tin ] )     bad\ntrunk [ box ( tin )       bad",
+          "say": "Three examples. Trunk, open square, box, open round, tin, close round, close square: that’s good. The same, but closing the square one before the round one: bad. The same again, but the square one is never closed at all: bad."
+        },
+        "Think of your hands. You open the trunk, you open the box, you open the tin. Which do you close first? The one that you opened last. So keep a Basket of what’s open, and only ever take from the top."
+      ],
+      "choices": [
+        {
+          "text": "Put each opener in the basket. At each closer, take the top one off and see if it matches.",
+          "code": "pairs = {\")\": \"(\", \"]\": \"[\"}\nopened = []\nfor mark in text:\n    if mark in pairs.values():\n        opened.append(mark)\n    elif mark in pairs:\n        if not opened:\n            return False\n        if opened.pop() != pairs[mark]:\n            return False\nreturn not opened",
+          "to": "review",
+          "outcome": "stack-a"
+        },
+        {
+          "text": "Count the openers and the closers. If there are as many of each, everything was closed.",
+          "code": "return (text.count(\"(\") == text.count(\")\")\n        and text.count(\"[\") == text.count(\"]\"))",
+          "to": "stack-x",
+          "outcome": "stack-c"
+        },
+        {
+          "text": "Keep only the brackets, then keep deleting neighbors that match until nothing changes.",
+          "code": "marks = \"\".join(m for m in text\n                if m in \"()[]\")\nbefore = None\nwhile marks != before:\n    before = marks\n    marks = marks.replace(\"()\", \"\")\n    marks = marks.replace(\"[]\", \"\")\nreturn marks == \"\"",
+          "to": "review",
+          "outcome": "stack-b"
+        }
+      ]
+    },
+    {
+      "id": "stack-x",
+      "station": "stack",
+      "title": "The trunk closes first",
+      "text": [
+        "“Good,” says Ines. “Now try my second example.” The counts match. The program is happy. The tin is still open, inside a trunk that is shut.",
+        "“Poor tin,” says Tomasz. You think of your hands again. The last one opened is the first one closed. You keep a list, and take from the top."
+      ],
+      "choices": [
+        {
+          "text": "The keyboard goes away. Now, just look.",
+          "to": "review"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "station": "review",
+      "title": "What do you say first?",
+      "text": [
+        "Tomasz puts a page in front of you. “Somebody on the team wrote this,” he says. “What do you tell them?”",
+        {
+          "code": "def GetOverdue(items, report=[]):\n    for x in items:\n        try:\n            if x[\"days\"] > 90:\n                report.append(x[\"name\"])\n        except:\n            pass\n    return report",
+          "say": "The code defines Get Overdue, with capital letters. It takes items, and a report that defaults to an empty list. For each x in items, it tries: if x’s days are over ninety, append its name to the report. Except, with no name: pass. After the loop, it returns the report."
+        },
+        "You can see things. You can see several things. It’s a strange feeling, like finding that you can read the signs in a foreign town. Where do you begin?"
+      ],
+      "choices": [
+        {
+          "text": "“Let me go from the top, one line at a time, and tell you everything I notice.”",
+          "to": "good",
+          "outcome": "review-b"
+        },
+        {
+          "text": "“The bare except hides bad rows, and the default list is shared between calls. Those two first. The names are small.”",
+          "to": "good",
+          "outcome": "review-a"
+        },
+        {
+          "text": "“The function name should be in lowercase, with underscores, and x isn’t a good name.”",
+          "to": "review-x",
+          "outcome": "review-c"
+        }
+      ]
+    },
+    {
+      "id": "review-x",
+      "station": "review",
+      "title": "Beautifully named",
+      "text": [
+        "“Okay,” says Tomasz, and plays the author. He renames everything. It’s now `get_overdue`, and it’s still losing rows, very tidily.",
+        "“Is it good now?” he asks. You look at the last two lines before the `return`. You know those two lines. You spent a whole night with them. “No,” you say. “No, look. Here.”"
+      ],
+      "choices": [
+        {
+          "text": "One more page.",
+          "to": "good"
+        }
+      ]
+    },
+    {
+      "id": "good",
+      "station": "good",
+      "title": "Is it good?",
+      "text": [
+        "Ines takes the pencil from behind her left ear. She lays down one last page, and she doesn’t tell you anything about it.",
+        {
+          "code": "def overdue_names(path, limit=90):\n    names = []\n    skipped = []\n    with open(path, newline=\"\") as ledger:\n        for row in csv.DictReader(ledger):\n            try:\n                days = int(row[\"days\"])\n            except ValueError:\n                skipped.append(row)\n                continue\n            if days > limit:\n                names.append(row[\"name\"])\n    return names, skipped",
+          "say": "The code defines overdue names, which takes a path, and a limit of ninety. Names and skipped both start as empty lists. With the file open, for each row in the ledger, it tries to turn the row’s days into a number. Except Value Error: it appends the row to skipped, and continues. If days is over the limit, it appends the name to names. At the end, outside everything, it returns names and skipped."
+        },
+        "“Is it good?” she says. The Announcer takes a breath. So do you. Yours is better. Squint. Then say."
+      ],
+      "choices": [
+        {
+          "text": "“There must be something wrong with it, or you wouldn’t be asking. Is it the continue?”",
+          "to": "good-x",
+          "outcome": "good-c"
+        },
+        {
+          "text": "“Yes. It looks good to me.”",
+          "to": "dontknow",
+          "outcome": "good-b"
+        },
+        {
+          "text": "“Yes. The file closes itself, the try is one line and names its error, bad rows are kept, and the return is outside the loop.”",
+          "to": "dontknow",
+          "outcome": "good-a"
+        }
+      ]
+    },
+    {
+      "id": "good-x",
+      "station": "good",
+      "title": "The continue",
+      "text": [
+        "“What’s wrong with the `continue`?” asks Ines, with real interest. You look at it. You look at it for some time. Nothing is wrong with the `continue`.",
+        "“I think I wanted there to be something,” you say. She laughs, and it’s a nice laugh. “Everybody does. Look again. Tell me what’s right with it.” So you do. It takes a while. There’s a lot."
+      ],
+      "choices": [
+        {
+          "text": "“Last question.”",
+          "to": "dontknow"
+        }
+      ]
+    },
+    {
+      "id": "dontknow",
+      "station": "dontknow",
+      "title": "The thing you don’t know",
+      "text": [
+        "“And what can you tell me about the GIL?” says Ines.",
+        "You’ve heard of it. You could pick it out of a crowd. You couldn’t say what it does for a living. Barnaby, in your pocket, would answer at once, and at length.",
+        "The Announcer has gone very quiet. I think it wants to see what you’ll do."
+      ],
+      "choices": [
+        {
+          "text": "“I only know the outline. It’s a lock, so one thread runs Python code at a time. I’d read up before I relied on that.”",
+          "to": "last",
+          "outcome": "dontknow-a"
+        },
+        {
+          "text": "“I don’t know that one, I’m afraid.”",
+          "to": "last",
+          "outcome": "dontknow-b"
+        },
+        {
+          "text": "“Oh, the GIL, yes. It’s for managing memory across the network. I use it all the time.”",
+          "to": "dontknow-x",
+          "outcome": "dontknow-c"
+        }
+      ]
+    },
+    {
+      "id": "dontknow-x",
+      "station": "dontknow",
+      "title": "Across the network",
+      "text": [
+        "“Do you?” says Ines, politely. A pencil stops moving.",
+        "You listen to that sentence go by. It sounded sure. You know somebody who sounds like that. “No,” you say. “Sorry. I’ve heard of it, and I don’t know it well.” The pencil starts again. “Thank you,” says Ines, and she writes something down, and it doesn’t look like a cross."
+      ],
+      "choices": [
+        {
+          "text": "Shake hands. Catch the 8:15 home.",
+          "to": "last"
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "title": "Most recent call last",
+      "text": [
+        "Ten to nine. The stove is lit. Dov has left you a biscuit. You are back at the counter, still in your good shoes, when you find a scrap of paper in your pocket. Row 8,815.",
+        {
+          "code": "trunk [ hatbox ( umbrella )",
+          "say": "Trunk, open square bracket. Hatbox, open round bracket. Umbrella, close round bracket. And nothing more."
+        },
+        "You’ve seen this. You’ve seen this today. You think of your hands. The umbrella is closed inside the hatbox. And the trunk. The trunk was opened, and nobody ever closed it. It isn’t a shelf number at all. He was telling you what was inside what, and he was interrupted.",
+        "Beneath the counter, where you’ve been resting your feet since the first night, there is a trunk. On the wall, the telephone begins to ring."
+      ],
+      "final": true
+    },
+    {
+      "id": "end-a",
+      "title": "Exit code zero",
+      "text": [
+        "“Mrs. Oake,” you say, before she can. “Could you describe the duck?” There is a long silence, and then she does, down to the chip in its bill. You’re holding it. You’ve been holding it since the second ring.",
+        "She comes on the 8:15 the next morning, and puts it up indoors, which is unlucky, and none of us says a word. Head Office calls at nine. Ines says they’ve had many people who could find what was wrong with a page. You were the first all month who could say what was right with one.",
+        "The loudspeaker crackles. “The 8:15,” it says, quite softly, “was on time.” As for me, I’ve nothing to report. The program ran, and it finished, and nobody needed me. People think I’d mind. I’ve waited thirty-one years to have nothing to say."
+      ],
+      "ending": {
+        "min": 68
+      }
+    },
+    {
+      "id": "end-b",
+      "title": "One warning",
+      "text": [
+        "“Mrs. Oake,” you say, “I think I know where it is.” The trunk is locked. The key, says Arvid’s note, is in the hatbox. The hatbox, as you know, is in the trunk. It takes Dov until Saturday, with a hairpin.",
+        "But it’s there, and it’s green, and it has a duck on it. She cries a little, and so does Dov. Ines calls to say that they’d like you to come back for a second conversation. She says you have a good eye, and that you should trust it a bit sooner.",
+        "I’d say the same. Most of the shapes are yours now. Look through your debrief for the ones that got past you, and go and meet them again. They’ll be wearing the same coats."
+      ],
+      "ending": {
+        "min": 38
+      }
+    },
+    {
+      "id": "end-c",
+      "title": "Try, except, try again",
+      "text": [
+        "“Nothing yet, Mrs. Oake,” you say, because the trunk is stuck, and you don’t like to promise. “But I know that it’s here. I’ve seen the row.” Nobody has ever told her that before. “Well,” she says, and her voice isn’t quite steady. “Well. Then I’ll try you tomorrow.”",
+        "Head Office says not this time, and would you please apply again in spring. It’s an ordinary letter. The Announcer reads it out twice, and then, finding that you’re still here, stops.",
+        "You have now seen all eight shapes, and you’ve seen them go wrong, which is the more useful way round. She has called every night for nine years. You can go round again. I’ll keep the stove in."
+      ],
+      "ending": {
+        "min": 12
+      }
+    },
+    {
+      "id": "end-d",
+      "title": "Still here",
+      "text": [
+        "It rings and rings. You pick it up. “I haven’t found it,” you say. “I’ve got nearly everything wrong today.” “Oh, my dear,” says Mrs. Oake. “I’ve been wrong about this umbrella three thousand times. I call anyway. It’s hardly any trouble.”",
+        "You sit by the stove for a while. You’ve met some two dozen mistakes, and there’s something I should like to point out about them. The lights are on. The trains are running. Not one of them bit you.",
+        "I’m still here. I always say which line, and I’ve never once said whose fault. Shall we go again? Turn on Coach mode this time, and I’ll explain as we go. We’ll start at the bottom. It’s the best place to start. It’s where I keep the answer."
+      ],
+      "ending": {
+        "min": -999
+      }
+    }
+  ]
+}
