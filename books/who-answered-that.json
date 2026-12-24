@@ -1,0 +1,1655 @@
+{
+ "id": "who-answered-that",
+ "exam": "Thinking",
+ "vendor": "Interview",
+ "title": "Who Answered That?",
+ "tagline": "A branching story about job hunting, narrated by the half of your mind that nobody rings.",
+ "blurb": "Three companies, two offers, and a Front Desk in your head that answers everything before the phone has finished ringing. Learn when to trust the fast answer and when to send it upstairs, from first application to final number.",
+ "mapLabel": "Route map of your decisions",
+ "icon": "bell",
+ "factCheck": "An original practice story; every company and person in it is invented. The ideas (fast and slow thinking, anchoring, framing, base rates, loss aversion and the rest) are explained in our own words with our own examples; for the full treatment, read Thinking, Fast and Slow by Daniel Kahneman, which this book is not affiliated with. The opening puzzle is a variation on a well-known one by Shane Frederick. The premortem is Gary Klein’s, from Harvard Business Review, 2007. When you read further, know that some experiments in this field have not held up when repeated, above all those on subtle “priming” cues, so this book leaves those out. Checked December 2026. Coaching, not a guarantee of any job.",
+ "printSeed": 20261224,
+ "theme": {
+  "line": [
+   "#7a5a00",
+   "#e8c65a"
+  ],
+  "band": [
+   "#5f4700",
+   "#261c00"
+  ]
+ },
+ "points": {
+  "good": 3,
+  "okay": 1,
+  "bad": -2
+ },
+ "stations": [
+  {
+   "id": "dock",
+   "label": "The dock",
+   "short": "Dock",
+   "act": "The inbox"
+  },
+  {
+   "id": "ease",
+   "label": "The glossy one",
+   "short": "Glossy",
+   "act": "The inbox"
+  },
+  {
+   "id": "vivid",
+   "label": "The headline",
+   "short": "Headline",
+   "act": "The inbox"
+  },
+  {
+   "id": "swap",
+   "label": "The swap",
+   "short": "Swap",
+   "act": "The inbox"
+  },
+  {
+   "id": "small",
+   "label": "Three noes",
+   "short": "Noes",
+   "act": "The inbox"
+  },
+  {
+   "id": "halo",
+   "label": "The good coffee",
+   "short": "Coffee",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "missing",
+   "label": "What’s missing",
+   "short": "Missing",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "flag",
+   "label": "The red light",
+   "short": "Red light",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "detail",
+   "label": "The good story",
+   "short": "Story",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "usual",
+   "label": "The usual",
+   "short": "Usual",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "range",
+   "label": "How sure?",
+   "short": "Sure",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "shout",
+   "label": "The talking-to",
+   "short": "Talk",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "hindsight",
+   "label": "Looking back",
+   "short": "Back",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "premortem",
+   "label": "Before it fails",
+   "short": "Premortem",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "ending",
+   "label": "Last impressions",
+   "short": "Last",
+   "act": "Carousel Nine"
+  },
+  {
+   "id": "busy",
+   "label": "Hands full",
+   "short": "Busy",
+   "act": "The waiting"
+  },
+  {
+   "id": "sunk",
+   "label": "Round seven",
+   "short": "Round 7",
+   "act": "The waiting"
+  },
+  {
+   "id": "policy",
+   "label": "The ledger",
+   "short": "Ledger",
+   "act": "The waiting"
+  },
+  {
+   "id": "anchor",
+   "label": "The first number",
+   "short": "Number",
+   "act": "The offer"
+  },
+  {
+   "id": "flip",
+   "label": "The flip",
+   "short": "Flip",
+   "act": "The offer"
+  },
+  {
+   "id": "loss",
+   "label": "What you’d lose",
+   "short": "Losing",
+   "act": "The offer"
+  },
+  {
+   "id": "lottery",
+   "label": "The long shot",
+   "short": "Long shot",
+   "act": "The offer"
+  },
+  {
+   "id": "window",
+   "label": "The view",
+   "short": "View",
+   "act": "The offer"
+  }
+ ],
+ "outcomes": {
+  "dock-c": {
+   "station": "dock",
+   "grade": "bad",
+   "concept": "The answer that arrives first",
+   "why": "If the dock were $100, the laptop would be $1,300 and the pair $1,400. The Front Desk split the numbers where they split easily. The names for the two of us are System 1, which is fast and automatic, and System 2, which is slow and takes effort. System 2’s chief fault is laziness: it approves things without looking."
+  },
+  "dock-a": {
+   "station": "dock",
+   "grade": "good",
+   "concept": "Checking the easy answer",
+   "why": "“$100” turned up first, for you and for nearly everyone. You let it stand there while you added it up. That is the whole skill in this book: not having better first thoughts, but knowing which ones to send upstairs."
+  },
+  "dock-b": {
+   "station": "dock",
+   "grade": "okay",
+   "concept": "Doubt without the sum",
+   "why": "You noticed that the answer came too easily, which is most of the battle. But a doubt is a bell, and somebody still has to answer it. Checking takes one line: $100 plus $1,300 is not $1,300."
+  },
+  "ease-a": {
+   "station": "ease",
+   "grade": "good",
+   "concept": "Same questions for everyone",
+   "why": "A name you have met before, on a page that is easy to read, feels true and feels safe. That feeling is called cognitive ease, and it measures the page, not the company. Asking all three the same short questions takes the lighting out of it."
+  },
+  "ease-c": {
+   "station": "ease",
+   "grade": "bad",
+   "concept": "Familiar feels like good",
+   "why": "“Somewhere” is the clue. Seeing a thing often makes it feel familiar, and the Front Desk files familiar under good. An advertiser knows this better than you do. Ask what you know about Hexbury that did not come from Hexbury."
+  },
+  "ease-b": {
+   "station": "ease",
+   "grade": "okay",
+   "concept": "A head start for the poster",
+   "why": "Reading up is right. But the order you begin with tends to survive, because you will read about the favorite in a friendly mood and the others in a fair one. Leave the ranking blank until the facts are in."
+  },
+  "vivid-a": {
+   "station": "vivid",
+   "grade": "good",
+   "concept": "Count, don’t picture",
+   "why": "One story tells you that a thing can happen. A count tells you how often it does. You swapped the picture for a number, and you asked for it about the right company. Do the same check on the pretty one."
+  },
+  "vivid-b": {
+   "station": "vivid",
+   "grade": "okay",
+   "concept": "A small tax for a photograph",
+   "why": "You kept it, which is good, but you still charged Pellworth for another firm’s bad week. Nothing you read was about Pellworth. If you want a risk score, give all three the same check."
+  },
+  "vivid-c": {
+   "station": "vivid",
+   "grade": "bad",
+   "concept": "If I can picture it, it must be common",
+   "why": "The Front Desk judges how likely something is by how easily an example comes to mind. This is called availability. Vivid, recent and sad things come to mind easily. Four hundred people keeping their desks is not a photograph."
+  },
+  "swap-c": {
+   "station": "swap",
+   "grade": "bad",
+   "concept": "Answering an easier question",
+   "why": "“Would this job suit me?” is hard. “Do I like Chip?” is easy, and the answer was sitting right there. The Front Desk swaps the first for the second and doesn’t mention it. This is called substitution. You will be working at Pellworth, and Chip will not."
+  },
+  "swap-a": {
+   "station": "swap",
+   "grade": "good",
+   "concept": "Catching the swap",
+   "why": "When a hard question gets an instant answer, ask which question was really answered. Then go and get what the real one needs. The ordinary Tuesday is a fine tool, because no advert has ever described one."
+  },
+  "swap-b": {
+   "station": "swap",
+   "grade": "okay",
+   "concept": "The right homework, after the verdict",
+   "why": "You will read it, which is more than most people do. But you have already said “definitely,” and tonight you will be reading to agree with yourself. Try “I’m curious,” which costs nothing and leaves the door on its hinges."
+  },
+  "small-c": {
+   "station": "small",
+   "grade": "bad",
+   "concept": "Patterns in three dots",
+   "why": "With a reply rate of one in ten, a good résumé collects three noes in a row about seven times out of ten. You were looking at ordinary weather. Tiny samples swing wildly, and the Front Desk finds a cause for every swing. It’s known as the law of small numbers, and it is a joke, because there isn’t one."
+  },
+  "small-a": {
+   "station": "small",
+   "grade": "good",
+   "concept": "Waiting for enough",
+   "why": "Three is a mood. Thirty begins to be evidence: if one in ten is normal, thirty noes in a row would happen only about four times in a hundred. Deciding in advance when you will look stops you from tinkering after every envelope."
+  },
+  "small-b": {
+   "station": "small",
+   "grade": "okay",
+   "concept": "Good advice, wrong alarm",
+   "why": "Another pair of eyes is worth having at any time, and theirs are better informed than three form letters. But the three noes didn’t prove that anything was wrong. If your friend says it’s fine, believe your friend, and not the afternoon."
+  },
+  "halo-a": {
+   "station": "halo",
+   "grade": "good",
+   "concept": "One line at a time",
+   "why": "You scored what you saw. An empty line is a useful thing: it is a question you still have to ask today. Judging each part separately, before any overall verdict, is the best defense there is against a nice first hour."
+  },
+  "halo-b": {
+   "station": "halo",
+   "grade": "okay",
+   "concept": "The verdict on top",
+   "why": "Writing it down is a good habit. But tonight you will fill in five lines underneath a nine, and they will all lean toward it. Put the parts in first and let the total arrive last."
+  },
+  "halo-c": {
+   "station": "halo",
+   "grade": "bad",
+   "concept": "The halo",
+   "why": "One good thing spreads its light over everything near it. It’s called the halo effect. Rafe’s coffee has just given a five to a manager you haven’t met and a salary nobody has mentioned. It works on interviewers too, so your own first ten minutes are worth rehearsing."
+  },
+  "missing-b": {
+   "station": "missing",
+   "grade": "okay",
+   "concept": "True, and no help",
+   "why": "It is correct, and it shows more care than most. But she knows there isn’t enough, since she’s the one who left it out. Give her your best guess, labeled as a guess, and then the question that would test it."
+  },
+  "missing-a": {
+   "station": "missing",
+   "grade": "good",
+   "concept": "Asking for the missing facts",
+   "why": "You used the quick guess as a guess, and then went looking for what might sink it. If the release did it, other airports should have gone quiet too. A good question to carry anywhere is: what would I want to know that nobody has mentioned?"
+  },
+  "missing-c": {
+   "station": "missing",
+   "grade": "bad",
+   "concept": "The best story from the facts in hand",
+   "why": "The Front Desk builds the neatest story it can from whatever is on the counter, and never remarks on how little is there. The neater the story, the surer you feel. Kahneman’s name for it is a mouthful: “what you see is all there is.” Two facts make a very tidy story, because there’s nothing to get in the way."
+  },
+  "flag-c": {
+   "station": "flag",
+   "grade": "bad",
+   "concept": "Forgetting how rare it is",
+   "why": "Nine in ten is how often a bad bag gets a light. She asked how often a light means a bad bag, which is a different question. The Front Desk uses the detail in front of it and ignores how common the thing was to begin with. That is base rate neglect, and it’s why alerts wake people for nothing."
+  },
+  "flag-b": {
+   "station": "flag",
+   "grade": "okay",
+   "concept": "Moving, but not far enough",
+   "why": "You remembered the false alarms and moved in the right direction. Most people stop too soon. Do it with a crowd in place of percentages: picture a thousand bags, count the lights, and the answer walks up to you."
+  },
+  "flag-a": {
+   "station": "flag",
+   "grade": "good",
+   "concept": "Starting from the base rate",
+   "why": "Picture a thousand bags. Ten are going wrong, and nine of those light up. Of the 990 good ones, 99 light up by mistake. That’s 108 lights for nine bad bags, or about one in twelve. Ask first how common a thing is, and only then look at the evidence."
+  },
+  "detail-a": {
+   "station": "detail",
+   "grade": "good",
+   "concept": "The plain card",
+   "why": "The dull card includes the exciting one, and everything else as well. When you compare two chances, check whether one fits inside the other. The bigger box can’t be the less likely one, however good the smaller box’s soundtrack is."
+  },
+  "detail-b": {
+   "station": "detail",
+   "grade": "okay",
+   "concept": "Close, but one contains the other",
+   "why": "You resisted the pull of the good one, but they can’t be even. Every Friday contractor outage is also an outage. The plain card wins whenever the fancy one does, and on plenty of other days besides."
+  },
+  "detail-c": {
+   "station": "detail",
+   "grade": "bad",
+   "concept": "The more detail, the longer the odds",
+   "why": "It’s the best story and the worst bet. Every detail you add makes a thing easier to picture and less likely to happen, because they all have to come true together. This one is called the conjunction fallacy. It’s worth remembering whenever a plan comes with a very detailed future."
+  },
+  "usual-c": {
+   "station": "usual",
+   "grade": "bad",
+   "concept": "The plan where nothing goes wrong",
+   "why": "You added up the steps that you could see, and everything that will delay you is something you can’t. This is the planning fallacy: we forecast from our plan, which is always near to the best case, and forget how plans like it usually end."
+  },
+  "usual-a": {
+   "station": "usual",
+   "grade": "good",
+   "concept": "The outside view",
+   "why": "Look at a group of similar projects first, and at your own special case second. Ottoline’s last four were each planned for about two months and took between five and nine. That is your starting point. Details can move you from it a little, but not back to six weeks."
+  },
+  "usual-b": {
+   "station": "usual",
+   "grade": "okay",
+   "concept": "Padding a guess",
+   "why": "Padding admits that something will go wrong, which is wiser than the calendar. But ten came from nowhere. It is still your own plan in a bigger coat. The last four moves are recorded on her wall, and they cost nothing to ask about."
+  },
+  "range-a": {
+   "station": "range",
+   "grade": "good",
+   "concept": "A range you’d bet on",
+   "why": "A range says what you know and what you don’t in one breath. The test is whether you’d be surprised to find the answer outside it. Yours feels embarrassingly wide, and that is what honest usually feels like. Then you asked for a fact that shrinks it."
+  },
+  "range-b": {
+   "station": "range",
+   "grade": "okay",
+   "concept": "A guess with an apology",
+   "why": "It is honest that you aren’t certain, but he can’t tell how uncertain. Is it 390 or 40? “Only a guess” throws away what you do know. A range hands it to him."
+  },
+  "range-c": {
+   "station": "range",
+   "grade": "bad",
+   "concept": "Confidence is a feeling",
+   "why": "Sounding sure tells him about your voice. The Front Desk feels sure when a story hangs together, and that has little to do with whether it’s right. This is overconfidence, and it’s easily caught: say how sure you are, keep score, and see."
+  },
+  "shout-a": {
+   "station": "shout",
+   "grade": "good",
+   "concept": "Back toward the middle",
+   "why": "Every week is part skill and part luck. An extreme week usually had extreme luck in it, and luck doesn’t stay. So the next one drifts back toward average, with a talking-to or without. That’s regression to the mean, and it hands out credit and blame all day long to people who did nothing."
+  },
+  "shout-b": {
+   "station": "shout",
+   "grade": "okay",
+   "concept": "Sensible, on the wrong evidence",
+   "why": "It’s a kind and balanced answer. But you accepted that the talking-to worked, and nothing she said shows that. Before you choose a remedy, ask what would have happened if nobody had done anything."
+  },
+  "shout-c": {
+   "station": "shout",
+   "grade": "bad",
+   "concept": "A cause for every bounce",
+   "why": "The results would look just like that if she’d spent both weeks on a beach. The Front Desk sees one thing follow another, and writes “because” between them. The sad part is what it teaches her: that shouting works and kindness doesn’t."
+  },
+  "hindsight-b": {
+   "station": "hindsight",
+   "grade": "okay",
+   "concept": "Right, and closed",
+   "why": "It may well be true, and it takes nerve to say so. But “unlucky” on its own is also what everyone says after a bad decision. Show him the working, so that he can see for himself that it’s different this time."
+  },
+  "hindsight-a": {
+   "station": "hindsight",
+   "grade": "good",
+   "concept": "Judging the choice by what you knew",
+   "why": "A good decision can end badly, and a bad one can end well. You told him what you knew at the time, what you’d keep, and what you’d change. That’s a person who learns from the process and not just from the bruise."
+  },
+  "hindsight-c": {
+   "station": "hindsight",
+   "grade": "bad",
+   "concept": "We knew it all along",
+   "why": "Once you know the ending, the Front Desk rewrites the beginning to match. This is hindsight bias. It sounds humble, but it’s wrong about the past, and it teaches the wrong lesson: never take a sensible risk. It’s also how teams end up punishing people for bad luck."
+  },
+  "premortem-a": {
+   "station": "premortem",
+   "grade": "good",
+   "concept": "The premortem",
+   "why": "The trick belongs to the psychologist Gary Klein. Asking “any concerns?” invites a no. Saying that it has already failed makes the doubts into a puzzle, and gives everyone permission to be clever about it. Writing first keeps the loudest voice from setting the tune."
+  },
+  "premortem-c": {
+   "station": "premortem",
+   "grade": "bad",
+   "concept": "Agreement mistaken for evidence",
+   "why": "Eight people nodding feels like eight checks, but each of them was only looking at the others. When a plan has a head of steam, doubt starts to feel like disloyalty, and the one who knows about the problem studies the table."
+  },
+  "premortem-b": {
+   "station": "premortem",
+   "grade": "okay",
+   "concept": "One person’s doubts",
+   "why": "Useful, and braver than nodding. But you arrived this morning, and you can only list the risks that a visitor can see. The good ones are in the heads around the table. Find a way to get them out."
+  },
+  "ending-b": {
+   "station": "ending",
+   "grade": "okay",
+   "concept": "A pleasant blank",
+   "why": "It’s polite, and it does no harm. But you’ve been handed the part of the day that people remember best, and you’ve filled it with scheduling. Ask about the timing, by all means. Just don’t let it be the last thing."
+  },
+  "ending-a": {
+   "station": "ending",
+   "grade": "good",
+   "concept": "Ending on purpose",
+   "why": "Memory leans hard on the best moment and the last one. You tied the ending to what they care about, and kept it short. It works in the other direction too: check that today’s best coffee and best goodbye aren’t doing all of your own remembering."
+  },
+  "ending-c": {
+   "station": "ending",
+   "grade": "bad",
+   "concept": "Making the low point the last point",
+   "why": "They might have forgotten it by now. When people look back, they don’t average the minutes: they mostly keep the strongest moment and the final one. That’s the peak-end rule. You’ve just taken your lowest moment and made it both. If it truly matters, put one line in your thank-you note."
+  },
+  "busy-c": {
+   "station": "busy",
+   "grade": "bad",
+   "concept": "Nobody upstairs",
+   "why": "I have one small supply of attention, and the call and the soup had all of it. When I’m busy, the Front Desk answers everything, and nobody checks the tone. The feeling may be right. A person with a pan in one hand is in no state to know."
+  },
+  "busy-b": {
+   "station": "busy",
+   "grade": "okay",
+   "concept": "Quick and agreeable is still quick",
+   "why": "No harm done, and he’ll be pleased. But you agreed to a time without looking at tomorrow, to make a buzzing stop. Easy yeses come from the same counter as hot replies. Both of them can wait for ten minutes."
+  },
+  "busy-a": {
+   "station": "busy",
+   "grade": "good",
+   "concept": "Waiting until I’m back",
+   "why": "You can’t make the Front Desk slower, but you can choose when things are decided. Nothing that matters should be answered with your hands full. At the table you’ll probably notice that Chip is the messenger, and that 7:00 is in fact all right."
+  },
+  "sunk-a": {
+   "station": "sunk",
+   "grade": "good",
+   "concept": "Only the next twelve count",
+   "why": "The twenty-six hours are gone, whichever way you choose. The only live question is whether twelve more are worth what they might buy. It’s a fair question, and yes is allowed. A short reply that asks for the salary first would help you to answer it."
+  },
+  "sunk-c": {
+   "station": "sunk",
+   "grade": "bad",
+   "concept": "Paying to avoid the word “waste”",
+   "why": "This is the sunk cost fallacy. The Front Desk keeps an account open for Hexbury, and it can’t bear to close one at a loss. So it pays in twelve more hours to put off feeling bad about twenty-six. A round eight would work on you even better."
+  },
+  "sunk-b": {
+   "station": "sunk",
+   "grade": "okay",
+   "concept": "A smaller deposit in the same account",
+   "why": "A limit is a good instinct, and saying so is honest. But why four? You trimmed the cost without asking whether it was worth paying at all. Ask the fresh question first. If the answer is yes, then a limit is a fine way to do it."
+  },
+  "policy-b": {
+   "station": "policy",
+   "grade": "okay",
+   "concept": "Chasing the loss",
+   "why": "It’s better than brooding, and you kept moving. But tonight’s two are there to fix a feeling, and applications sent for that reason tend to read like it. Send them on their proper day, when you’re choosing and not chasing."
+  },
+  "policy-c": {
+   "station": "policy",
+   "grade": "bad",
+   "concept": "One loss at a time",
+   "why": "Rest if you need rest. But stopping because of the sting is letting one line close the whole book. Taken one by one, almost any fair gamble looks too painful to try. Taken together, the same gambles look like a good month. And if the others say no, you’ll be starting again from nothing."
+  },
+  "policy-a": {
+   "station": "policy",
+   "grade": "good",
+   "concept": "A policy instead of a mood",
+   "why": "A rule made on a calm day decides for you on a rainy one. It bundles the small losses together, so no single one gets a vote. This is broad framing. Look at the ledger once a month, because looking every evening is how to feel every no."
+  },
+  "anchor-b": {
+   "station": "anchor",
+   "grade": "okay",
+   "concept": "A good question about the wrong number",
+   "why": "A calm how-question is never wasted, and you might learn something. But the two of you are now discussing 128. The longer you stand beside a number, the more normal it looks. Put your own on the table, and then ask her how."
+  },
+  "anchor-a": {
+   "station": "anchor",
+   "grade": "good",
+   "concept": "Your number, from the envelope",
+   "why": "The first number pulls on every guess that follows, even when you know that it’s doing it. This is anchoring. Willpower is a weak defense. A number that you worked out beforehand, on your own evidence, is a strong one, and so is thinking hard about why hers might be wrong."
+  },
+  "anchor-c": {
+   "station": "anchor",
+   "grade": "bad",
+   "concept": "Adjusting from someone else’s start",
+   "why": "You began at 128 and walked until it felt fair, and people stop walking too early. Nothing about 138 came from you. It’s ten more than what someone else was paid. You’d done the homework, and the first number in the room still beat it."
+  },
+  "flip-a": {
+   "station": "flip",
+   "grade": "good",
+   "concept": "Turning it over",
+   "why": "When a fact pushes you, say it the other way round and see if it still pushes. If the feeling changes and the fact doesn’t, the feeling was about the wording. Then you asked them both the same thing, which is how one compares."
+  },
+  "flip-b": {
+   "station": "flip",
+   "grade": "okay",
+   "concept": "The right question to only one of them",
+   "why": "Why people leave is an excellent thing to ask. But it only occurred to you to ask the company that used the word. Hexbury loses people at the same rate. They’ve merely told you about the others."
+  },
+  "flip-c": {
+   "station": "flip",
+   "grade": "bad",
+   "concept": "The same fact in two coats",
+   "why": "Nine in ten stay. One in ten leaves. That is one number, wearing two coats. The Front Desk reacts to the word, “still here” or “leaves,” and never does the subtraction. This is a framing effect, and it catches experts too."
+  },
+  "loss-c": {
+   "station": "loss",
+   "grade": "bad",
+   "concept": "Losing weighs double",
+   "why": "Giving something up hurts more than gaining the same thing pleases. That’s loss aversion, and the usual estimate is around twice as much. It means that whatever you have today gets a head start for being in your hand. Staying can be right. It shouldn’t win by default."
+  },
+  "loss-a": {
+   "station": "loss",
+   "grade": "good",
+   "concept": "The reversal test",
+   "why": "Seen from the other side, the parking space is a small gain, and the better work is the thing you’d be losing. If you wouldn’t swap back, then it was the losing that held you, and not the job. If you would swap back, stay, and enjoy the crossword."
+  },
+  "loss-b": {
+   "station": "loss",
+   "grade": "okay",
+   "concept": "A list written from one side",
+   "why": "A list beats staring at the parking. But “leaving” is still the question, so every con is a loss and is written in ink. And length isn’t weight: a chair and a career take up one line each. Make the list from both sides."
+  },
+  "lottery-a": {
+   "station": "lottery",
+   "grade": "good",
+   "concept": "Weighing the if",
+   "why": "A tiny chance gets far more than its share of attention, simply because it’s possible. That’s the possibility effect, and it sells lottery tickets. Plenty of options end up worth little or nothing. Treat them as a nice maybe, and choose as if you’ll be paid the salary."
+  },
+  "lottery-b": {
+   "station": "lottery",
+   "grade": "okay",
+   "concept": "Measuring the prize",
+   "why": "Good questions, and you need the answers. But they only tell you how big the prize is, and you’re already dazzled by that. The missing number is the chance of getting it. Ask how often companies like this one pay out at all."
+  },
+  "lottery-c": {
+   "station": "lottery",
+   "grade": "bad",
+   "concept": "Hearing the million, missing the if",
+   "why": "The Front Desk is good at pictures and poor at small chances. It gives you either “no way” or “a boat,” with nothing in between. You’ve set a certain twenty thousand every year against a picture. They have sold you the same ticket they sold to everyone."
+  },
+  "window-b": {
+   "station": "window",
+   "grade": "okay",
+   "concept": "A fair point at a dizzy moment",
+   "why": "Surroundings do matter a bit, and keeping it to a point is disciplined. But you’re awarding it while standing in the lavender, where everything looks like more than a point. Give it tomorrow, at your own table, next to the other lines."
+  },
+  "window-a": {
+   "station": "window",
+   "grade": "good",
+   "concept": "The wet Wednesday",
+   "why": "Stand close to one feature, and it swells until it hides the others. That’s the focusing illusion. In a month you’d hardly see the bees. You’d still notice the work, the people and the trip home, every single day."
+  },
+  "window-c": {
+   "station": "window",
+   "grade": "bad",
+   "concept": "Living in the brochure",
+   "why": "You wouldn’t be up here. You’d be downstairs, in a meeting, like everyone else. There are four hundred people in this building, and I count two on the roof. One of them looks after the bees."
+  }
+ },
+ "sections": [
+  {
+   "id": "dock",
+   "station": "dock",
+   "title": "The bell on the desk",
+   "text": [
+    "Good morning. You have two of us working in here, and you have only ever noticed one.",
+    "Downstairs is the Front Desk: quick, charming, a hand on the bell. The Front Desk reads faces, catches falling cups, finishes your sentences and drives you home. It has never once said “I don’t know.” Upstairs is me, the Back Office. I have a pencil, a good chair and an objection to stairs. I check things, if somebody rings. Nobody rings.",
+    "House rule for this book: before you tap any choice, ask out loud, “Who answered that?” Let’s try it. You are looking for a new job, and the first application opens with a puzzle. A laptop and a dock cost $1,300 together. The laptop costs $1,200 more than the dock. What does the dock cost?"
+   ],
+   "choices": [
+    {
+     "text": "$100. The numbers fall straight out, and there’s a whole page of questions still to go.",
+     "to": "dock-x",
+     "outcome": "dock-c"
+    },
+    {
+     "text": "$50. Then the laptop is $1,250, and the two of them come to $1,300.",
+     "to": "ease",
+     "outcome": "dock-a"
+    },
+    {
+     "text": "It looks like $100. Write that, and add a note saying that you haven’t checked it.",
+     "to": "ease",
+     "outcome": "dock-b"
+    }
+   ]
+  },
+  {
+   "id": "dock-x",
+   "station": "dock",
+   "title": "Fourteen hundred dollars",
+   "text": [
+    "You are on question six when a small red number appears beside question one. The Front Desk is astonished. The Front Desk is always astonished.",
+    "I could have told you. I was upstairs with a pencil the whole time, feeling that somebody else probably had it."
+   ],
+   "choices": [
+    {
+     "text": "Ring the bell next time.",
+     "to": "ease"
+    }
+   ]
+  },
+  {
+   "id": "ease",
+   "station": "ease",
+   "title": "You’ve heard good things",
+   "text": [
+    "Three openings are worth a look. Pellworth Freight moves containers, and its advert was typed by someone in a hurry. Carousel Nine reunites airlines with lost suitcases. And then there is Hexbury.",
+    "Hexbury’s page is beautiful. The type is large. The sentences are short. The Front Desk lights up. “Oh, Hexbury! They’re good. Everybody knows they’re good.” I ask who everybody is. It turns out to be the side of a bus.",
+    "Which one goes to the top of your list?"
+   ],
+   "choices": [
+    {
+     "text": "None of them yet. Look up the same three facts for each: the pay, the work, and who you’d report to.",
+     "to": "vivid",
+     "outcome": "ease-a"
+    },
+    {
+     "text": "Hexbury. They’ve plainly got their act together, and you’ve heard good things about them somewhere.",
+     "to": "ease-x",
+     "outcome": "ease-c"
+    },
+    {
+     "text": "Hexbury for now, with the other two just behind it, and read up on all three over the weekend.",
+     "to": "vivid",
+     "outcome": "ease-b"
+    }
+   ]
+  },
+  {
+   "id": "ease-x",
+   "station": "ease",
+   "title": "The side of a bus",
+   "text": [
+    "You spend the evening on Hexbury. You learn their values. There are five, and one of them is “Brave.” You do not learn the salary, because they have not mentioned it.",
+    "I put a line under that in pencil. Things that aren’t there make very little noise."
+   ],
+   "choices": [
+    {
+     "text": "Look up all three.",
+     "to": "vivid"
+    }
+   ]
+  },
+  {
+   "id": "vivid",
+   "station": "vivid",
+   "title": "Four hundred desks",
+   "text": [
+    "Over breakfast, your phone shows you a freight company you have never heard of. It has let four hundred people go. There is a photograph: rain, a cardboard box, a potted plant in the box.",
+    "The Front Desk has already deleted Pellworth in its head. “Freight’s finished,” it says. “Did you see the plant?”",
+    "I did see the plant. What do you do about Pellworth?"
+   ],
+   "choices": [
+    {
+     "text": "Leave it where it is, and check how many people Pellworth itself has hired and lost this past year.",
+     "to": "swap",
+     "outcome": "vivid-a"
+    },
+    {
+     "text": "Keep Pellworth on the list, but mark it down as the risky one of the three.",
+     "to": "swap",
+     "outcome": "vivid-b"
+    },
+    {
+     "text": "Take it off. There’s no sense in joining an industry that’s laying people off by the hundred.",
+     "to": "vivid-x",
+     "outcome": "vivid-c"
+    }
+   ]
+  },
+  {
+   "id": "vivid-x",
+   "station": "vivid",
+   "title": "The plant recovers",
+   "text": [
+    "A week later you learn that Pellworth has been hiring steadily for six years. You also learn that Hexbury let a third of its people go in spring. There was no photograph. They called it “a new chapter.”",
+    "You put Pellworth back. The potted plant, I’m told, is doing well."
+   ],
+   "choices": [
+    {
+     "text": "Back to three.",
+     "to": "swap"
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "station": "swap",
+   "title": "Chip is delightful",
+   "text": [
+    "The recruiter for Pellworth is called Chip. Chip has a wonderful laugh. He remembers your name, and he asks after your weekend as though he had money on it.",
+    "“So,” says Chip, “do you think this job would suit you?” And up it comes, warm and immediate: yes!",
+    "That was quick. You have not yet been told what the job is."
+   ],
+   "choices": [
+    {
+     "text": "Say yes, and mean it. You’re a good judge of people, and this one feels right.",
+     "to": "swap-x",
+     "outcome": "swap-c"
+    },
+    {
+     "text": "“It might. What does the person in this job do on an ordinary Tuesday?”",
+     "to": "small",
+     "outcome": "swap-a"
+    },
+    {
+     "text": "“I’m definitely interested. Send me the full description, and I’ll read it tonight.”",
+     "to": "small",
+     "outcome": "swap-b"
+    }
+   ]
+  },
+  {
+   "id": "swap-x",
+   "station": "swap",
+   "title": "Tuesday",
+   "text": [
+    "You say yes to Chip for eleven minutes. At the end, Chip mentions that it is mostly night shifts, in a port, and that you will need boots.",
+    "“Ah,” says the Front Desk, and goes to find some paper to straighten. You ask what else happens on a Tuesday. There’s a better role on the day team, it turns out. You only had to ask."
+   ],
+   "choices": [
+    {
+     "text": "Ask before the yes.",
+     "to": "small"
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "station": "small",
+   "title": "Three in a row",
+   "text": [
+    "Three applications come back in one afternoon. No, no, and “not at this time.”",
+    "The Front Desk comes pounding up my stairs. It never comes up here. “It’s the résumé! It’s broken! Three! In a row! That’s a pattern!”",
+    "Some arithmetic, since you’re here. Suppose that a perfectly good résumé gets a reply one time in ten. What do you do with yours?"
+   ],
+   "choices": [
+    {
+     "text": "Rewrite it tonight from top to bottom. Three straight rejections is telling you something.",
+     "to": "small-x",
+     "outcome": "small-c"
+    },
+    {
+     "text": "Leave it alone for now. Keep a tally, and judge it once you’ve sent about thirty.",
+     "to": "hall1",
+     "outcome": "small-a"
+    },
+    {
+     "text": "Ask a friend who hires people to read it and tell you honestly what they’d change.",
+     "to": "hall1",
+     "outcome": "small-b"
+    }
+   ]
+  },
+  {
+   "id": "small-x",
+   "station": "small",
+   "title": "Version two",
+   "text": [
+    "By midnight, the résumé has a new font, a new opening and a section called “Passions.” In the morning, there’s a reply to the old one. It’s a yes.",
+    "You change it back. I have kept a copy, in pencil. I keep a copy of everything."
+   ],
+   "choices": [
+    {
+     "text": "Use the old one.",
+     "to": "hall1"
+    }
+   ]
+  },
+  {
+   "id": "hall1",
+   "station": "small",
+   "title": "Drill by the kettle",
+   "text": [
+    "Carousel Nine has written back. They’d like to see you on Thursday. That gives us time for some exercise. Go and pour a glass of water, and while you pour, count down from 200 in sevens, out loud.",
+    "Did the pouring slow down? Or did the counting stop? One of them usually gives way. That was me coming downstairs. I run on the same small supply of attention as everything else you do on purpose, and that is why I’m so careful with it. Some would say lazy.",
+    "So don’t try to send me everything. You’d never get your shoes on. Send me what matters, and what came suspiciously easily. And mop that up, would you?"
+   ],
+   "choices": [
+    {
+     "text": "Carousel Nine is on the third floor.",
+     "to": "halo"
+    }
+   ]
+  },
+  {
+   "id": "halo",
+   "station": "halo",
+   "title": "Rafe makes the coffee",
+   "text": [
+    "Carousel Nine has a real baggage carousel in the lobby, going round and round with one brown suitcase on it. Rafe Okoro, the first of your interviewers, makes you the best coffee you have had all year. He likes the same obscure band that you do.",
+    "You made yourself a score sheet for today, with five lines: the work, the manager, the team, the pay, the hours. You have a minute alone. The Front Desk picks up the pen. “Fives,” it says. “Fives all the way down.”",
+    "What do you write?"
+   ],
+   "choices": [
+    {
+     "text": "A mark for the team, because you’ve met one of them. Leave the other four lines empty.",
+     "to": "missing",
+     "outcome": "halo-a"
+    },
+    {
+     "text": "“Great first impression, nine out of ten” across the top, and fill in the five lines tonight.",
+     "to": "missing",
+     "outcome": "halo-b"
+    },
+    {
+     "text": "High marks on all five. You can tell a good place within an hour, and this is one.",
+     "to": "halo-x",
+     "outcome": "halo-c"
+    }
+   ]
+  },
+  {
+   "id": "halo-x",
+   "station": "halo",
+   "title": "A five for the hours",
+   "text": [
+    "Rafe comes back with a biscuit. “What have you put for the hours?” he asks. You look at your sheet. You have given them a five.",
+    "“They’re all right,” he says. “Apart from the airports. Airports don’t really close.” You turn the pencil round, and use the end with the eraser on it."
+   ],
+   "choices": [
+    {
+     "text": "Four empty lines.",
+     "to": "missing"
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "station": "missing",
+   "title": "Lisbon goes quiet",
+   "text": [
+    "Sunniva Dahl is the staff engineer. She has two sentences for you.",
+    "“On Tuesday we shipped a release. Ten minutes later, every bag scanner in Lisbon went silent.” She folds her hands. “What caused it?”",
+    "The Front Desk is already on its feet. It loves this. Two facts, side by side, and a lovely straight arrow between them."
+   ],
+   "choices": [
+    {
+     "text": "“I can’t really tell from that. There isn’t enough here to say what caused it.”",
+     "to": "flag",
+     "outcome": "missing-b"
+    },
+    {
+     "text": "“My first guess is the release. What else changed that day, and did any other airport go quiet?”",
+     "to": "flag",
+     "outcome": "missing-a"
+    },
+    {
+     "text": "“The release. Ten minutes is far too close to be a coincidence, so I’d start from what was in it.”",
+     "to": "missing-x",
+     "outcome": "missing-c"
+    }
+   ]
+  },
+  {
+   "id": "missing-x",
+   "station": "missing",
+   "title": "A forklift",
+   "text": [
+    "“It was a forklift,” says Sunniva. “It drove through a cable.” The release had gone out to sixty airports. Fifty-nine of them were fine. She had been waiting for you to ask about the fifty-nine.",
+    "You had a whole theory. It had a middle. I’m sorry to say that I’d initialed it."
+   ],
+   "choices": [
+    {
+     "text": "Ask about the fifty-nine.",
+     "to": "flag"
+    }
+   ]
+  },
+  {
+   "id": "flag",
+   "station": "flag",
+   "title": "Nine times out of ten",
+   "text": [
+    "Sunniva turns to the whiteboard. “One bag in a hundred goes to the wrong place. We have a detector for that. When a bag really is going wrong, the red light comes on nine times out of ten. When a bag is fine, it comes on by mistake one time in ten.”",
+    "She draws a suitcase. She draws a small red light on it. “So. The light’s on. How likely is it that this bag is going wrong?”",
+    "“Ninety percent!” calls the Front Desk, up the stairwell. I am going to need the pencil."
+   ],
+   "choices": [
+    {
+     "text": "“About ninety percent. The detector’s right nine times out of ten, so you’d want to pull the bag.”",
+     "to": "flag-x",
+     "outcome": "flag-c"
+    },
+    {
+     "text": "“Lower than ninety, because it does make mistakes. Maybe about even?”",
+     "to": "detail",
+     "outcome": "flag-b"
+    },
+    {
+     "text": "“Less than one in ten. Nearly all bags are fine, so most of the lights will be on good ones.”",
+     "to": "detail",
+     "outcome": "flag-a"
+    }
+   ]
+  },
+  {
+   "id": "flag-x",
+   "station": "flag",
+   "title": "The pile by the door",
+   "text": [
+    "Sunniva walks you to a window. Below is a mountain of suitcases, pulled aside by red lights. A man in a yellow vest is opening them one by one and finding nothing wrong.",
+    "“That’s ninety percent,” she says. The man waves. He has been at it since the detector was installed."
+   ],
+   "choices": [
+    {
+     "text": "Count a thousand bags.",
+     "to": "detail"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "station": "detail",
+   "title": "Rafe opens a book",
+   "text": [
+    "Rafe comes back with a tin of coins. The team bets on outages. “House rules,” he says. “I read out some cards, and you put your coin on whichever’s likeliest for next month.”",
+    "He lays down three cards. The Front Desk leans over the counter to see. It has a favorite at once. It can practically hear the rain.",
+    "The cards say: “The site goes down.” Then: “A tired contractor rushes a change through on a rainy Friday night, and the site goes down.” And: “Nothing goes down.” Where does your coin go?"
+   ],
+   "choices": [
+    {
+     "text": "“The site goes down.” It has no weather in it at all, and it covers every way that could happen.",
+     "to": "usual",
+     "outcome": "detail-a"
+    },
+    {
+     "text": "The two that mention an outage are about even, so split the coin between them.",
+     "to": "usual",
+     "outcome": "detail-b"
+    },
+    {
+     "text": "“A tired contractor rushes a change through on a rainy Friday night, and the site goes down.”",
+     "to": "detail-x",
+     "outcome": "detail-c"
+    }
+   ]
+  },
+  {
+   "id": "detail-x",
+   "station": "detail",
+   "title": "The third card",
+   "text": [
+    "The third card says “Nothing goes down.” Nobody has put a coin on it since the tin was opened.",
+    "The site did go down that month. It was a Wednesday morning, sunny, and the engineer was well rested. Rafe takes your coin with real sympathy."
+   ],
+   "choices": [
+    {
+     "text": "Next interview.",
+     "to": "usual"
+    }
+   ]
+  },
+  {
+   "id": "usual",
+   "station": "usual",
+   "title": "How long would it take?",
+   "text": [
+    "Ottoline Brandt would be your manager. She has a wall calendar with a great many arrows on it, all of them pointing right.",
+    "“We need to move bag tracking to a new platform,” she says. “You’d run it. You’ve seen the diagram. How long?”",
+    "You run through it: two weeks of setup, three weeks of moving, one of testing. The Front Desk has it done by spring. It has already ordered the cake."
+   ],
+   "choices": [
+    {
+     "text": "“Six weeks. I’ve walked through each of the steps in my head, and there’s some slack in there too.”",
+     "to": "usual-x",
+     "outcome": "usual-c"
+    },
+    {
+     "text": "“How long did your last few moves like this take? I’d start from there, and then adjust.”",
+     "to": "range",
+     "outcome": "usual-a"
+    },
+    {
+     "text": "“My steps come to six weeks, so let’s call it ten, to be on the safe side.”",
+     "to": "range",
+     "outcome": "usual-b"
+    }
+   ]
+  },
+  {
+   "id": "usual-x",
+   "station": "usual",
+   "title": "The cake",
+   "text": [
+    "“Six weeks,” says Ottoline. She takes you over to the calendar. The first arrow says “six weeks,” in somebody else’s handwriting, and so does the one after it. There are four of them.",
+    "There is also a photograph of a cake. The icing says “Welcome to the New Platform.” It has a date on it. The cake was eaten in the meantime, and there were two more."
+   ],
+   "choices": [
+    {
+     "text": "Ask how it usually goes.",
+     "to": "range"
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "station": "range",
+   "title": "Leopold wants a number",
+   "text": [
+    "Leopold Quist runs engineering. He has a firm handshake and a faint air of quiz night. “Quick one,” he says. “How many bags do we handle on a busy day? Give me a number I can trust.”",
+    "You know a little. Sixty airports. Some are big. The Front Desk says “four hundred thousand” in a splendid deep voice, and I have no idea where it got the voice."
+   ],
+   "choices": [
+    {
+     "text": "“Between a hundred thousand and two million. How big are the biggest airports?”",
+     "to": "shout",
+     "outcome": "range-a"
+    },
+    {
+     "text": "“Four hundred thousand, roughly. But that’s only a guess, so please don’t hold me to it.”",
+     "to": "shout",
+     "outcome": "range-b"
+    },
+    {
+     "text": "“Four hundred thousand,” in a firm voice. He asked for a number, and he’ll respect a clear one.",
+     "to": "range-x",
+     "outcome": "range-c"
+    }
+   ]
+  },
+  {
+   "id": "range-x",
+   "station": "range",
+   "title": "One point three million",
+   "text": [
+    "“One point three million,” says Leopold. He says it nicely. “It’s the voice that worries me. The last person with a voice like that bought us nine hundred servers.”",
+    "They are in a warehouse. He sometimes goes and looks at them."
+   ],
+   "choices": [
+    {
+     "text": "A wider answer.",
+     "to": "shout"
+    }
+   ]
+  },
+  {
+   "id": "shout",
+   "station": "shout",
+   "title": "Ottoline’s experiment",
+   "text": [
+    "Ottoline walks you to the canteen. “Let me try a theory on you,” she says. “When the team has a dreadful week, I give them a talking-to, and the next week’s always better. When they have a brilliant week I bring doughnuts, and the next week’s always worse.”",
+    "She lowers her voice. “So I’ve stopped the doughnuts.”",
+    "The Front Desk is nodding. It has never heard anything so well supported. What do you say?"
+   ],
+   "choices": [
+    {
+     "text": "“After a dreadful week, an ordinary one is likely anyway. I’d bring back the doughnuts.”",
+     "to": "hall2",
+     "outcome": "shout-a"
+    },
+    {
+     "text": "“I’d want a mix of the two: honest talks when it’s going badly, and praise when it’s going well.”",
+     "to": "hall2",
+     "outcome": "shout-b"
+    },
+    {
+     "text": "“It sounds as if they respond to firmness. I’d keep on doing what the results say is working.”",
+     "to": "shout-x",
+     "outcome": "shout-c"
+    }
+   ]
+  },
+  {
+   "id": "shout-x",
+   "station": "shout",
+   "title": "No doughnuts",
+   "text": [
+    "Behind you, three engineers are looking at an empty plate. One of them is Rafe. They had a brilliant week last week. They are beginning to connect the two.",
+    "“Mind you,” says Ottoline slowly, “it was better the week I was on vacation, too.” She stares at the plate. You can hear somebody coming downstairs in there."
+   ],
+   "choices": [
+    {
+     "text": "Leave her with that.",
+     "to": "hall2"
+    }
+   ]
+  },
+  {
+   "id": "hall2",
+   "station": "shout",
+   "title": "Drill in the canteen",
+   "text": [
+    "A word in the Front Desk’s defense. I’d be lost without it. A mechanic hears that an engine is unwell before the hood is up. You can tell that a server is in trouble from the shape of a graph. That isn’t magic. It is years of practice in a place where the same signs mean the same things, and where you soon found out if you were wrong.",
+    "So here is when to trust a hunch. Is this a regular sort of world? Have I had lots of practice in it? Did I get quick, clear answers about how I did? Three yeses, and I’ll stay in my chair.",
+    "Drill: think of the last strong hunch you had about a job. Ask it those three questions. Out loud, please. I’m a little deaf up here."
+   ],
+   "choices": [
+    {
+     "text": "Two more rooms.",
+     "to": "hindsight"
+    }
+   ]
+  },
+  {
+   "id": "hindsight",
+   "station": "hindsight",
+   "title": "The one that went wrong",
+   "text": [
+    "“Tell me about a decision of yours that went badly,” says Leopold.",
+    "You have one. You shipped a fix before a holiday. You’d tested it, you had a way to undo it, and you had put the chance of trouble at about one in twenty. It was the one in twenty. You had two hours of trouble.",
+    "The Front Desk remembers it differently now. “We knew,” it says darkly. “We always knew.”"
+   ],
+   "choices": [
+    {
+     "text": "“It was the right call, honestly. The odds were good, and we were just unlucky that day.”",
+     "to": "premortem",
+     "outcome": "hindsight-b"
+    },
+    {
+     "text": "“We put it at one in twenty, with a way back. I’d do it again, on a day with more of us around.”",
+     "to": "premortem",
+     "outcome": "hindsight-a"
+    },
+    {
+     "text": "“Looking back, all the signs were there. I should have known better than to ship it before a holiday.”",
+     "to": "hindsight-x",
+     "outcome": "hindsight-c"
+    }
+   ]
+  },
+  {
+   "id": "hindsight-x",
+   "station": "hindsight",
+   "title": "All the signs",
+   "text": [
+    "“Which signs?” asks Leopold, interested.",
+    "You open your mouth. The tests had passed. The plan was sound. The weather was fine. There were no signs. You had put them up afterward, along the whole road, with your own hammer."
+   ],
+   "choices": [
+    {
+     "text": "Say what you knew then.",
+     "to": "premortem"
+    }
+   ]
+  },
+  {
+   "id": "premortem",
+   "station": "premortem",
+   "title": "Everyone loves the plan",
+   "text": [
+    "Leopold has invited the others back in. There’s a plan on the screen: forty more airports, switched on in a single night. “We’re very excited,” he says. “Everybody’s on board. Any concerns?”",
+    "Everybody looks at the table. Sunniva looks at it hardest. The Front Desk finds agreement extremely comfortable. It would like to be on board too.",
+    "They’re all watching the candidate."
+   ],
+   "choices": [
+    {
+     "text": "“Say it’s a year from now, and this went horribly. Could we each take two minutes to write down what happened?”",
+     "to": "ending",
+     "outcome": "premortem-a"
+    },
+    {
+     "text": "“No, it looks solid. It’s great to see a team that’s so lined up behind something.”",
+     "to": "premortem-x",
+     "outcome": "premortem-c"
+    },
+    {
+     "text": "“I can see a few risks here. Would it be useful if I ran through them for you?”",
+     "to": "ending",
+     "outcome": "premortem-b"
+    }
+   ]
+  },
+  {
+   "id": "premortem-x",
+   "station": "premortem",
+   "title": "On board",
+   "text": [
+    "“Wonderful,” says Leopold, and moves to the next slide.",
+    "In the corridor afterward, Sunniva says quietly, “Nine of those airports share one cable.” You ask why she didn’t mention it. “He asked if we had concerns,” she says. “He didn’t ask what was going to happen.”"
+   ],
+   "choices": [
+    {
+     "text": "Remember the difference.",
+     "to": "ending"
+    }
+   ]
+  },
+  {
+   "id": "ending",
+   "station": "ending",
+   "title": "Ten minutes left",
+   "text": [
+    "It has been a long day. You got a question about storage wrong, back in the second hour. You also heard from Sunniva that nine airports share a single cable. In the last ten minutes, Leopold says, “Well. Is there anything you’d like to add?”",
+    "“The storage question!” hisses the Front Desk. It has been bleeding quietly about it since eleven o’clock.",
+    "How do you finish?"
+   ],
+   "choices": [
+    {
+     "text": "Ask when you’re likely to hear, thank them all, and leave them with a warm goodbye.",
+     "to": "busy",
+     "outcome": "ending-b"
+    },
+    {
+     "text": "“One thing. The shared cable, and the lights that cry wolf: that’s work I’d enjoy.” Then thank them.",
+     "to": "busy",
+     "outcome": "ending-a"
+    },
+    {
+     "text": "Go back to the storage question. Explain what you should have said, and why you got it wrong.",
+     "to": "ending-x",
+     "outcome": "ending-c"
+    }
+   ]
+  },
+  {
+   "id": "ending-x",
+   "station": "ending",
+   "title": "Storage, again",
+   "text": [
+    "You explain about storage. You explain it well. You are still explaining it in the elevator, to a woman from accounts.",
+    "In the lobby, the one brown suitcase goes by. You watch it go round. “They’ll remember the red lights,” I say. “Probably.” I don’t put it in writing."
+   ],
+   "choices": [
+    {
+     "text": "Home.",
+     "to": "busy"
+    }
+   ]
+  },
+  {
+   "id": "busy",
+   "station": "busy",
+   "title": "A message from Chip",
+   "text": [
+    "Two days later. You’re on a video call about something else. You are also, for reasons of your own, making soup. Your phone buzzes. It’s Chip. “So sorry! They’ve had to move your Pellworth interview AGAIN. Third time’s the charm! Can you do 7 tomorrow morning?”",
+    "I should tell you that I’m not at my desk. I’m counting the soup. So the Front Desk is on its own down there, and it has already typed something. It has the word “frankly” in it."
+   ],
+   "choices": [
+    {
+     "text": "Send it. It’s fair, it’s well put, and they ought to know what this looks like from your side.",
+     "to": "busy-x",
+     "outcome": "busy-c"
+    },
+    {
+     "text": "Reply “Sure, 7 works!” so that it’s dealt with, and go back to the call and the soup.",
+     "to": "sunk",
+     "outcome": "busy-b"
+    },
+    {
+     "text": "Leave it unsent. Finish the call, turn off the stove, and read his message again at the table.",
+     "to": "sunk",
+     "outcome": "busy-a"
+    }
+   ]
+  },
+  {
+   "id": "busy-x",
+   "station": "busy",
+   "title": "Frankly",
+   "text": [
+    "“Frankly,” Chip reads. There is a long row of dots. Then they stop. Chip has a wonderful laugh, but it’s not in evidence.",
+    "The soup boils over. On the video call, someone says your name, twice. You were on mute, which is the only thing that has gone right."
+   ],
+   "choices": [
+    {
+     "text": "Apologize to Chip.",
+     "to": "sunk"
+    }
+   ]
+  },
+  {
+   "id": "sunk",
+   "station": "sunk",
+   "title": "Twenty-six hours so far",
+   "text": [
+    "You are now six rounds into Hexbury. You’ve done the phone screen, the quiz, the panel, the other panel, the values chat and the chat about the values chat. You have kept a count: twenty-six hours.",
+    "An email arrives, beautifully set. Round seven is a project to do at home. “It should only take about twelve hours!” They still haven’t mentioned the salary.",
+    "“We can’t stop now,” says the Front Desk. “Think of the twenty-six!”"
+   ],
+   "choices": [
+    {
+     "text": "Ask yourself: if they’d first written today, wanting twelve hours, would you say yes?",
+     "to": "policy",
+     "outcome": "sunk-a"
+    },
+    {
+     "text": "Do the project. You’re nearly there, and stopping now would mean that all those hours were for nothing.",
+     "to": "sunk-x",
+     "outcome": "sunk-c"
+    },
+    {
+     "text": "Do the project, but give it four hours at the most, and tell them that’s what you did.",
+     "to": "policy",
+     "outcome": "sunk-b"
+    }
+   ]
+  },
+  {
+   "id": "sunk-x",
+   "station": "sunk",
+   "title": "Round eight",
+   "text": [
+    "You do the project. It takes nineteen hours. It’s the best thing you’ve made all year, and Hexbury writes to say they loved it.",
+    "They loved it so much that they’d like you to meet Barnaby, who will be asking about your values. You have now spent forty-five hours. “Well, we can’t stop now,” says the Front Desk."
+   ],
+   "choices": [
+    {
+     "text": "Ask the fresh question.",
+     "to": "policy"
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "station": "policy",
+   "title": "No, says Pellworth",
+   "text": [
+    "It’s Chip. He’s sorry, he truly is. Pellworth has given the job to someone from inside. It’s nothing that you did.",
+    "It hurts more than it ought to. The Front Desk counts them singly: this no, on this rainy evening, with this cold tea. And a no weighs about twice what a yes does. I have them all in one ledger, where it’s the eleventh line of a page that also has Carousel Nine on it, still open.",
+    "What’s the plan?"
+   ],
+   "choices": [
+    {
+     "text": "Send off two more applications tonight, to make up for losing this one.",
+     "to": "hall3",
+     "outcome": "policy-b"
+    },
+    {
+     "text": "Take a break from applying until you’ve heard from the others. You can’t take another of these this week.",
+     "to": "policy-x",
+     "outcome": "policy-c"
+    },
+    {
+     "text": "Keep the rule you made in week one: five good applications every week, and look at the totals monthly.",
+     "to": "hall3",
+     "outcome": "policy-a"
+    }
+   ]
+  },
+  {
+   "id": "policy-x",
+   "station": "policy",
+   "title": "The week off",
+   "text": [
+    "You take the week off. It’s quite pleasant for one afternoon. Then the Front Desk, having nothing else to do, goes back through the noes and begins to give them voices.",
+    "On Friday you send your five. You feel better by the third. The tea was never the problem."
+   ],
+   "choices": [
+    {
+     "text": "Back to the ledger.",
+     "to": "hall3"
+    }
+   ]
+  },
+  {
+   "id": "hall3",
+   "station": "policy",
+   "title": "Drill with an envelope",
+   "text": [
+    "There may be an offer coming, so do this now, while you’re calm.",
+    "Take an envelope. On the back, write three things. The pay you’d be glad of, which you’ve looked up and not merely felt. The lowest you’d take. And your answer to this: what would make me say no to a job I liked?",
+    "Now seal it. I mean it. In the next few pages, some people are going to say some numbers, and the first number in a room is like the first person in an elevator. Everybody else arranges themselves around it."
+   ],
+   "choices": [
+    {
+     "text": "The phone rings.",
+     "to": "anchor"
+    }
+   ]
+  },
+  {
+   "id": "anchor",
+   "station": "anchor",
+   "title": "One twenty-eight",
+   "text": [
+    "It’s Wendeline Oakes, from Carousel Nine. They loved you. Ottoline has brought back the doughnuts. “Now, just so you know where we are,” she says pleasantly, “the last person in this role was on 128.”",
+    "The envelope on your table says 150 to 165. That was a good week’s homework.",
+    "“Say 138,” whispers the Front Desk. “It’s ten more! It sounds so reasonable!” And it does. Notice how reasonable it has started to sound."
+   ],
+   "choices": [
+    {
+     "text": "“Thanks. How did you arrive at 128 for this role?” Then wait and hear what she says.",
+     "to": "flip",
+     "outcome": "anchor-b"
+    },
+    {
+     "text": "“Thanks. From what the role involves, I’m looking at 150 to 165. How close can you get to that?”",
+     "to": "flip",
+     "outcome": "anchor-a"
+    },
+    {
+     "text": "“Could you do 138?” It’s a real step up on 128, and it’s an easy thing for her to say yes to.",
+     "to": "anchor-x",
+     "outcome": "anchor-c"
+    }
+   ]
+  },
+  {
+   "id": "anchor-x",
+   "station": "anchor",
+   "title": "Yes, straight away",
+   "text": [
+    "“138? Yes, we can do that!” says Wendeline, at once. There’s a small, terrible silence. You both know what a fast yes means.",
+    "You look at the envelope. To her great credit, so does she, in a manner of speaking. “Was that the number you had in mind?” she asks. “No,” you say. “It was 150 to 165.” It’s late, but it’s allowed."
+   ],
+   "choices": [
+    {
+     "text": "Open the envelope.",
+     "to": "flip"
+    }
+   ]
+  },
+  {
+   "id": "flip",
+   "station": "flip",
+   "title": "Two welcome packs",
+   "text": [
+    "Hexbury has also sent an offer. It came out of nowhere, and it skipped at least one round. I can only suppose that somebody was on vacation.",
+    "So now you have two welcome packs. Hexbury’s says, in lovely big type: “Nine out of ten people who join us are still here a year later!” Carousel Nine’s says, on page four, in a plain table: “One new joiner in ten leaves within the first year.”",
+    "The Front Desk has a view."
+   ],
+   "choices": [
+    {
+     "text": "Cross it off, since it’s the same number. Then ask both companies why people leave.",
+     "to": "loss",
+     "outcome": "flip-a"
+    },
+    {
+     "text": "Ask Carousel Nine why so many of their new people leave. It’s best to know about it now.",
+     "to": "loss",
+     "outcome": "flip-b"
+    },
+    {
+     "text": "That’s a point to Hexbury. People obviously stay there, and at Carousel Nine there’s something they’re leaving.",
+     "to": "flip-x",
+     "outcome": "flip-c"
+    }
+   ]
+  },
+  {
+   "id": "flip-x",
+   "station": "flip",
+   "title": "Page four",
+   "text": [
+    "You write “people stay” beside Hexbury, and underline it. Then I ask you, as one does, for ten minus nine.",
+    "It’s quiet for a while. “Oh,” you say. Give a point back to Carousel Nine for putting it in a table, where one might trip over it."
+   ],
+   "choices": [
+    {
+     "text": "Subtract.",
+     "to": "loss"
+    }
+   ]
+  },
+  {
+   "id": "loss",
+   "station": "loss",
+   "title": "The parking space",
+   "text": [
+    "You already have a job, of course. It’s fine. It has been fine for six years. You have a good chair there, a parking space beside the door, and a woman named Pru who saves you the crossword.",
+    "Carousel Nine is better on nearly every line of your sheet. But the Front Desk has stopped looking at the sheet. It’s looking at the parking space as if it were a puppy.",
+    "How do you weigh it?"
+   ],
+   "choices": [
+    {
+     "text": "Stay put. The new job might be good, but what you’ve got is real, and you’d be giving it all up.",
+     "to": "loss-x",
+     "outcome": "loss-c"
+    },
+    {
+     "text": "If you already had the Carousel Nine job, would you give it up to get this one back?",
+     "to": "lottery",
+     "outcome": "loss-a"
+    },
+    {
+     "text": "Write out the pros and cons of leaving in two columns, and see which side comes out longer.",
+     "to": "lottery",
+     "outcome": "loss-b"
+    }
+   ]
+  },
+  {
+   "id": "loss-x",
+   "station": "loss",
+   "title": "Year seven",
+   "text": [
+    "You stay, for one more imaginary year. The chair is good. The parking is excellent. Pru retires in March, and they give the crossword to a committee.",
+    "“We never did anything wrong,” says the Front Desk. That’s true. It’s hard to see a thing you didn’t get. It doesn’t have a parking space."
+   ],
+   "choices": [
+    {
+     "text": "Turn it round.",
+     "to": "lottery"
+    }
+   ]
+  },
+  {
+   "id": "lottery",
+   "station": "lottery",
+   "title": "It could be worth a million",
+   "text": [
+    "Hexbury has noticed that you’re hesitating. They can’t move on the salary, which is twenty thousand a year lower. But they can add stock options. “If we go public,” says their recruiter, “those could be worth a million dollars.”",
+    "The Front Desk has left the building. It’s looking at boats.",
+    "I have just the one question about that sentence, and it’s about the first word."
+   ],
+   "choices": [
+    {
+     "text": "Ask how this usually ends for a company like theirs, and weigh that against the salary.",
+     "to": "window",
+     "outcome": "lottery-a"
+    },
+    {
+     "text": "Ask how many options there are, what share of the company that is, and what it was last valued at.",
+     "to": "window",
+     "outcome": "lottery-b"
+    },
+    {
+     "text": "Lean toward Hexbury. You can earn a salary anywhere, but chances like this don’t come along twice.",
+     "to": "lottery-x",
+     "outcome": "lottery-c"
+    }
+   ]
+  },
+  {
+   "id": "lottery-x",
+   "station": "lottery",
+   "title": "The boat",
+   "text": [
+    "You choose a boat. You name it. You’re deciding who may come on the boat when I ask how many Hexburys there are for every one that goes public.",
+    "The Front Desk doesn’t know. It says that this one feels different. I ask what all the others felt like."
+   ],
+   "choices": [
+    {
+     "text": "Return the boat.",
+     "to": "window"
+    }
+   ]
+  },
+  {
+   "id": "window",
+   "station": "window",
+   "title": "A garden on the roof",
+   "text": [
+    "Both of them have invited you back for a last look. Hexbury has a garden on the roof. There are bees. You can see the river.",
+    "Carousel Nine’s spare desk faces the baggage hall. The view is of a conveyor belt, and of the brown suitcase, which by now I think of as a colleague.",
+    "“How happy would we be,” sighs the Front Desk, among the lavender, “up here?”"
+   ],
+   "choices": [
+    {
+     "text": "Give Hexbury one extra point for the roof, because your surroundings do matter from day to day.",
+     "to": "last",
+     "outcome": "window-b"
+    },
+    {
+     "text": "Picture a wet Wednesday in March, at two in the afternoon. What are you doing at each place, and who with?",
+     "to": "last",
+     "outcome": "window-a"
+    },
+    {
+     "text": "Picture yourself up here every day. You’d be so much happier at work with something like this to come up to.",
+     "to": "window-x",
+     "outcome": "window-c"
+    }
+   ]
+  },
+  {
+   "id": "window-x",
+   "station": "window",
+   "title": "The gardener",
+   "text": [
+    "You ask the one with the bee veil how often people come up. She thinks. “There was a birthday,” she says.",
+    "She works for the building, as it happens. She says it’s a lovely job. She says you wouldn’t believe the hours they keep downstairs."
+   ],
+   "choices": [
+    {
+     "text": "Take the elevator down.",
+     "to": "last"
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "title": "Now ring the bell",
+   "final": true,
+   "text": [
+    "Evening. Your own table. Wendeline has come back with 155, and would like an answer tomorrow. The score sheet is in front of you with all five lines filled in, one at a time, for both.",
+    "Here’s everything I know, on the back of an envelope. When an answer comes easily and it matters, ask four things. Swapped: was that the question, or an easier one? Missing: what haven’t I been told? Usual: how does this generally go, for other people? Flipped: would I say the same if they’d worded it the other way?",
+    "And now, only now, close your eyes. I’d like to hear from the Front Desk. I mean it. It has been watching all these weeks, and it notices things that I don’t have a line for. It’s a very good judge, as long as it speaks last. Go on. Ring the bell."
+   ]
+  },
+  {
+   "id": "end-a",
+   "title": "Both of us",
+   "ending": {
+    "min": 56
+   },
+   "text": [
+    "You ring. There’s a pause, and that alone is remarkable. Then: “Carousel Nine,” says the Front Desk. “It’s the people. And I miss the suitcase.” I check it against the sheet. I check it again, for form’s sake. They agree.",
+    "You start on a Monday. In your first week, you open the brown suitcase. It has been going round for four years, and everybody had assumed that somebody else had looked. There’s a label inside, quite easy to read. A man in Oslo cries on the phone.",
+    "The Front Desk took that call, naturally. I wouldn’t have known what to say. But I was the one who asked who’d checked. We make a decent pair, you know. Ring any time. I’m getting used to the stairs."
+   ]
+  },
+  {
+   "id": "end-b",
+   "title": "Most of the stairs",
+   "ending": {
+    "min": 30
+   },
+   "text": [
+    "You ring. “Hexb—” says the Front Desk, and looks at the sheet, and stops. “No. Carousel Nine.” It’s the right answer, and it only needed one nudge.",
+    "You got me out of my chair for most of the big ones. A few slipped by, and they were the usual kind: they didn’t feel like mistakes. They never do. They feel like knowing.",
+    "Look through your debrief for the ones that surprised you. Those are worth more than the ones you got right, because now you know what they feel like from the inside. The bell’s on the desk."
+   ]
+  },
+  {
+   "id": "end-c",
+   "title": "First come, first served",
+   "ending": {
+    "min": 10
+   },
+   "text": [
+    "You reach for the bell, but the Front Desk has already answered. It answered on Tuesday. It was the lavender.",
+    "So it’s Hexbury, at twenty thousand less, with a boat pending. It isn’t a disaster. The work is all right. You go up to see the bees, once, on somebody’s birthday.",
+    "You did stop to check, now and then, and it showed when you did. Next time, choose three moments that matter before you start: a number, a yes and a no. Ring for me at those. I’ll leave my door open."
+   ]
+  },
+  {
+   "id": "end-d",
+   "title": "Nobody rang",
+   "ending": {
+    "min": -999
+   },
+   "text": [
+    "“Hello, Front Desk!” it says, brightly, before you have touched a thing. It has accepted Hexbury. It has accepted the parking space as well. It has said something to Chip with “frankly” in it, and it has never felt more certain in its life.",
+    "I heard it all through the floorboards. I thought, “That sounds confident. Somebody must have checked.” So some of this is my fault. I want that on record.",
+    "Shall we try it again? It’s the same stairs, and there’s the same bell. This time, before you tap anything, say it out loud: “Who answered that?” If the answer comes back in under a second, it wasn’t me."
+   ]
+  }
+ ]
+}
