@@ -63,6 +63,7 @@ const ICONS = {
   pulse: '<path d="M3 12.500h4l2.200-5.500 4 11 2.300-5.500H21"/>',
   radar: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5" opacity=".6"/><path d="M12 12l6-6"/><circle cx="15.5" cy="15" r="1.2" fill="currentColor"/>',
   pause: '<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M10 8v5M14 8v5"/>',
+  bell: '<path d="M4 16a8 8 0 0 1 16 0zM3 19h18M12 8V5.5M10 5.500h4"/>',
   umbrella: '<path d="M3 12.500a9 9 0 0 1 18 0z"/><path d="M12 3.500V2M12 12.500V19a2 2 0 0 0 4 0"/>',
   cluster: '<path d="M12 3l7.8 4.500v9L12 21l-7.8-4.500v-9z"/><path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9" opacity=".6"/>',
 };
