@@ -1,0 +1,1242 @@
+{
+  "id": "packets-for-pilots",
+  "exam": "AZ-104 networking",
+  "vendor": "Microsoft",
+  "title": "Packets for Pilots",
+  "tagline": "Just enough networking for AZ-104, narrated by a packet with sixty-four hops to live.",
+  "blurb": "A grounded seaplane pilot, a foggy Saturday and a booking system that has to reach Azure by tonight. A short book on the networking that AZ-104 expects you to have already: subnets, routes, ports, DNS and load balancing, and nothing that it doesn’t.",
+  "mapLabel": "Route map of your networking decisions",
+  "icon": "network",
+  "factCheck": "An original study story for the networking part of Microsoft’s AZ-104 exam (skills measured as of April 17, 2026). Kittiwake Air and everyone in it are invented. Facts checked against Microsoft Learn in December 2026; Azure changes, so confirm anything critical in the current docs. Setting up Azure Bastion is also on the exam and is covered in The Landing Zone.",
+  "printSeed": 20261226,
+  "theme": {
+    "line": [
+      "#1d5f8a",
+      "#8cc4e8"
+    ],
+    "band": [
+      "#1b5278",
+      "#10293c"
+    ]
+  },
+  "points": {
+    "good": 3,
+    "okay": 1,
+    "bad": -2
+  },
+  "stations": [
+    {
+      "id": "size",
+      "label": "Subnet size",
+      "act": "Addresses",
+      "short": "Size"
+    },
+    {
+      "id": "range",
+      "label": "Address range",
+      "act": "Addresses",
+      "short": "Range"
+    },
+    {
+      "id": "prefix",
+      "label": "Longest match",
+      "act": "Directions",
+      "short": "Match"
+    },
+    {
+      "id": "detour",
+      "label": "The detour",
+      "act": "Directions",
+      "short": "Detour"
+    },
+    {
+      "id": "forward",
+      "label": "Forwarding",
+      "act": "Directions",
+      "short": "Forward"
+    },
+    {
+      "id": "refused",
+      "label": "Refused or silent",
+      "act": "Doors",
+      "short": "Refused"
+    },
+    {
+      "id": "order",
+      "label": "Rule order",
+      "act": "Doors",
+      "short": "Order"
+    },
+    {
+      "id": "reply",
+      "label": "The reply",
+      "act": "Doors",
+      "short": "Reply"
+    },
+    {
+      "id": "two",
+      "label": "Two doors",
+      "act": "Doors",
+      "short": "Doors"
+    },
+    {
+      "id": "out",
+      "label": "The way out",
+      "act": "Doors",
+      "short": "Way out"
+    },
+    {
+      "id": "peer",
+      "label": "Peering",
+      "act": "Bridges and names",
+      "short": "Peer"
+    },
+    {
+      "id": "apex",
+      "label": "The bare name",
+      "act": "Bridges and names",
+      "short": "Apex"
+    },
+    {
+      "id": "names",
+      "label": "Private names",
+      "act": "Bridges and names",
+      "short": "Names"
+    },
+    {
+      "id": "vault",
+      "label": "Private endpoint",
+      "act": "Bridges and names",
+      "short": "Endpoint"
+    },
+    {
+      "id": "desk",
+      "label": "Load balancer",
+      "act": "The busy desk",
+      "short": "Balance"
+    },
+    {
+      "id": "probe",
+      "label": "Health probe",
+      "act": "The busy desk",
+      "short": "Probe"
+    },
+    {
+      "id": "last",
+      "label": "Last hop",
+      "act": "The busy desk",
+      "short": "Last"
+    }
+  ],
+  "outcomes": {
+    "size-a": {
+      "station": "size",
+      "grade": "bad",
+      "concept": "Forgetting the five reserved addresses",
+      "why": "A `/27` has 32 addresses, but Azure reserves five in every subnet (the first four and the last), which leaves 27. Do the sum in this order every time: 2 to the power of (32 minus the slash), then minus 5."
+    },
+    "size-b": {
+      "station": "size",
+      "grade": "good",
+      "concept": "Subnet sizing: total minus five",
+      "why": "64 minus 5 is 59 usable, which covers 30 now and 50 later. For the exam, know the ladder by heart: /24 is 251 usable, /25 is 123, /26 is 59, /27 is 27, /28 is 11, and /29, the smallest Azure allows, is 3."
+    },
+    "size-c": {
+      "station": "size",
+      "grade": "okay",
+      "concept": "Generous subnet sizing",
+      "why": "It works, and 251 usable addresses is comfortable. But exam questions often ask for the smallest subnet that fits, and that is a /26. Big subnets also eat the address space you may want for the next subnet, and you can only resize a subnet while nothing is deployed in it."
+    },
+    "range-a": {
+      "station": "range",
+      "grade": "good",
+      "concept": "Private ranges that do not overlap",
+      "why": "It is private, and its second number is 30, so it cannot collide with 10.20. The private ranges to memorize are 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31) and 192.168.0.0/16. Networks you plan to peer or join by VPN must not overlap."
+    },
+    "range-b": {
+      "station": "range",
+      "grade": "okay",
+      "concept": "Using public addresses as if they were private",
+      "why": "Azure will accept it, and it does not clash with the hangar. But the private 172 range stops at 172.31, so 172.40 belongs to real owners on the internet, and your servers could never reach them. The exam likes this one, because it looks private."
+    },
+    "range-c": {
+      "station": "range",
+      "grade": "bad",
+      "concept": "Overlapping address space",
+      "why": "A /16 locks only the first two numbers, so 10.20.0.0/16 already includes everything that starts with 10.20. The /17 is simply its top half. Overlapping networks cannot be peered, and across a VPN the two sides cannot tell whose address is whose."
+    },
+    "prefix-a": {
+      "station": "prefix",
+      "grade": "bad",
+      "concept": "Reading a route table top to bottom",
+      "why": "The order of a route table means nothing. That habit belongs to security rules, which do stop at the first match. For routes, compare the slashes: the longest matching prefix wins."
+    },
+    "prefix-b": {
+      "station": "prefix",
+      "grade": "bad",
+      "concept": "The default route",
+      "why": "0.0.0.0/0 matches everything, and that is exactly why it loses. It is the least specific route there is, used only when nothing else fits."
+    },
+    "prefix-c": {
+      "station": "prefix",
+      "grade": "good",
+      "concept": "Longest prefix match",
+      "why": "The most specific route wins: /24 beats /16, and /16 beats /0. Only when two routes have the same prefix does the source decide, in this order: your own user-defined route, then BGP, then the system route."
+    },
+    "detour-a": {
+      "station": "detour",
+      "grade": "bad",
+      "concept": "Deleting system routes",
+      "why": "You can’t remove system routes, and you can’t create them. You override one by adding your own route with the same prefix, because a user-defined route beats a system route."
+    },
+    "detour-b": {
+      "station": "detour",
+      "grade": "good",
+      "concept": "User-defined routes",
+      "why": "Three parts, and the exam checks all three: the prefix (0.0.0.0/0), the next hop type Virtual appliance with its private IP, and the route table associated to the subnet. A route table attached to nothing does nothing. Keep the appliance in a different subnet, or you can build a loop."
+    },
+    "detour-c": {
+      "station": "detour",
+      "grade": "bad",
+      "concept": "Next hop None",
+      "why": "None does not mean “no special route.” It means drop. Traffic sent to None is thrown away, which is useful for blocking a destination and useless for inspecting it."
+    },
+    "forward-a": {
+      "station": "forward",
+      "grade": "good",
+      "concept": "IP forwarding on a network appliance",
+      "why": "Azure normally drops traffic that isn’t addressed to, or from, the network interface it reaches. Enable IP forwarding turns that check off. The operating system usually needs its own forwarding setting too. If you use the managed Azure Firewall instead of your own VM, this is handled for you."
+    },
+    "forward-b": {
+      "station": "forward",
+      "grade": "bad",
+      "concept": "Public IP versus forwarding",
+      "why": "The Tower may well need a way out to the internet later, but a public IP doesn’t change the check that is dropping these packets. They’re addressed to somebody else, and only IP forwarding permits that."
+    },
+    "forward-c": {
+      "station": "forward",
+      "grade": "bad",
+      "concept": "Security rules versus forwarding",
+      "why": "Traffic inside the virtual network is already allowed by a default rule. A rule decides who may knock. It doesn’t let a machine carry mail that is addressed to somebody else. That is IP forwarding."
+    },
+    "refused-a": {
+      "station": "refused",
+      "grade": "bad",
+      "concept": "Refused is not blocked",
+      "why": "A network security group drops traffic silently, so a block looks like a timeout. An instant refusal is nearly always the machine itself answering. Changing rules here only opens doors you’ll have to remember to close."
+    },
+    "refused-b": {
+      "station": "refused",
+      "grade": "okay",
+      "concept": "Connection troubleshoot",
+      "why": "Network Watcher’s Connection troubleshoot is a good habit, and it will get you there. But the word “refused” had already told you that the path works. Read the error first, and you can skip straight to the server."
+    },
+    "refused-c": {
+      "station": "refused",
+      "grade": "good",
+      "concept": "Refused versus timed out",
+      "why": "Refused means that I arrived and nothing was listening at that port. Timed out means that I was dropped on the way, so check the security rules, the routes and the machine’s own firewall. Those two words cut the problem in half."
+    },
+    "order-a": {
+      "station": "order",
+      "grade": "good",
+      "concept": "Lower number wins, first match stops",
+      "why": "Rules run from the lowest number to the highest and stop at the first match. Your own rules can use 100 to 4096. At 200, the allow is read first, and the deny at 300 still catches everything else."
+    },
+    "order-b": {
+      "station": "order",
+      "grade": "bad",
+      "concept": "Bigger is not stronger",
+      "why": "It’s the other way round: a higher number means a lower priority. At 4000, the rule waits even further behind the deny at 300, and it’s never reached."
+    },
+    "order-c": {
+      "station": "order",
+      "grade": "okay",
+      "concept": "Relying on DenyAllInBound",
+      "why": "It works. The built-in rule at 65500 denies whatever wasn’t allowed. But somebody wrote that 300 for a reason, perhaps to stay safe from later, looser rules. Reorder first, and delete only when you know why it was there."
+    },
+    "reply-a": {
+      "station": "reply",
+      "grade": "okay",
+      "concept": "A redundant outbound rule",
+      "why": "It does no harm, and it does nothing. Security groups remember connections, so the reply was already allowed. You would think this way about an old-fashioned stateless access list, and the exam checks whether you know the difference."
+    },
+    "reply-b": {
+      "station": "reply",
+      "grade": "good",
+      "concept": "Stateful security rules",
+      "why": "A network security group is stateful. Allow the start of the conversation, and the replies are allowed in both directions. You only write an outbound rule for conversations that begin on your side."
+    },
+    "reply-c": {
+      "station": "reply",
+      "grade": "bad",
+      "concept": "Opening both directions",
+      "why": "An inbound allow-everything rule publishes every port on the server, remote desktop included. The reply never needed a rule at all, because security groups are stateful."
+    },
+    "two-a": {
+      "station": "two",
+      "grade": "bad",
+      "concept": "Two groups are not one list",
+      "why": "Priorities only compete inside a single security group. The subnet’s group and the network card’s group are read one after the other, and each has to say yes on its own."
+    },
+    "two-b": {
+      "station": "two",
+      "grade": "okay",
+      "concept": "Removing the subnet’s group",
+      "why": "It works, because no group means no filtering at that door. But every other machine in the subnet has just lost its protection as well. Add the one rule that you need instead."
+    },
+    "two-c": {
+      "station": "two",
+      "grade": "good",
+      "concept": "Subnet and NIC rules must both allow",
+      "why": "Inbound, the subnet’s group is checked first and then the network card’s. Outbound, it’s the reverse. Both must allow. Effective security rules shows you both groups together, and IP flow verify names the rule that decided."
+    },
+    "out-a": {
+      "station": "out",
+      "grade": "good",
+      "concept": "NAT gateway for outbound traffic",
+      "why": "Everything in the subnet goes out through the gateway’s public address, and nobody outside can start a conversation inward. It’s Microsoft’s recommended way out for most cases. New virtual networks made with API versions after March 31, 2026 have private subnets by default, and the portal does the same."
+    },
+    "out-b": {
+      "station": "out",
+      "grade": "okay",
+      "concept": "An instance-level public IP",
+      "why": "It gives the server a way out, but it also gives the internet an address to knock at, one server at a time. A Standard public IP is closed to inbound traffic until a security group allows it. That helps, but a NAT gateway covers the whole subnet with nothing to knock on."
+    },
+    "out-c": {
+      "station": "out",
+      "grade": "bad",
+      "concept": "Allowed is not the same as able",
+      "why": "The default rule AllowInternetOutBound was already there. A security rule is permission. It isn’t a road. A private subnet has no public address to leave from until you add an explicit way out."
+    },
+    "peer-a": {
+      "station": "peer",
+      "grade": "bad",
+      "concept": "Forwarded traffic needs a forwarder",
+      "why": "That setting only permits traffic that something in the middle has passed along. It doesn’t do the passing. You’d also need an appliance in Base and routes that point to it."
+    },
+    "peer-b": {
+      "station": "peer",
+      "grade": "okay",
+      "concept": "VPN between virtual networks",
+      "why": "It works, and it was the way to do it before peering existed. But you pay for two gateways, and the gateways limit your speed. Peering uses Microsoft’s backbone directly, with no gateway in between."
+    },
+    "peer-c": {
+      "station": "peer",
+      "grade": "good",
+      "concept": "Peering is not transitive",
+      "why": "A peered to B, and B peered to C, never means A to C. Either peer A and C directly, or send the traffic through a firewall or appliance in the hub, using routes. With many networks, the hub version is easier to run."
+    },
+    "apex-a": {
+      "station": "apex",
+      "grade": "okay",
+      "concept": "A plain A record",
+      "why": "It works today. But if the public IP is ever replaced, the record keeps pointing at the old address, and that address may belong to somebody else by then. An alias record follows the Azure resource instead."
+    },
+    "apex-b": {
+      "station": "apex",
+      "grade": "bad",
+      "concept": "No CNAME at the zone apex",
+      "why": "DNS doesn’t allow a CNAME at the bare name of a zone, which is called the apex. `www.kittiwake.example` can be a CNAME. `kittiwake.example` can’t."
+    },
+    "apex-c": {
+      "station": "apex",
+      "grade": "good",
+      "concept": "Azure DNS alias records",
+      "why": "An alias record set can point an A or AAAA record at an Azure resource, such as a Standard public IP, Traffic Manager or Front Door. It’s allowed at the apex, and it updates itself when the address changes."
+    },
+    "names-a": {
+      "station": "names",
+      "grade": "bad",
+      "concept": "Peering carries traffic, not names",
+      "why": "The peering is healthy, because the number works. Azure’s built-in name lookup stops at the edge of each virtual network, and it does so however many times you peer them."
+    },
+    "names-b": {
+      "station": "names",
+      "grade": "good",
+      "concept": "Private DNS zones and links",
+      "why": "Every linked network can look names up in the zone, and auto-registration writes the records for the virtual machines. A zone can have many links, but each network can auto-register into only one zone. Across networks, use the full name, such as web1.kittiwake.internal."
+    },
+    "names-c": {
+      "station": "names",
+      "grade": "okay",
+      "concept": "Hosts files",
+      "why": "It works, one machine at a time, until an address changes and nobody remembers the files. It’s a fair test on a foggy Saturday. A private DNS zone is the answer that lasts."
+    },
+    "vault-a": {
+      "station": "vault",
+      "grade": "okay",
+      "concept": "Service endpoints",
+      "why": "It’s free, it takes a minute, and it does limit the account to your subnet. But the account keeps its public address, and a service endpoint can’t be used from the hangar across the VPN. It solves half of this request."
+    },
+    "vault-b": {
+      "station": "vault",
+      "grade": "good",
+      "concept": "Private endpoints",
+      "why": "The account gets a private address inside your network, so the hangar can reach it over the VPN and public access can be turned off. The name has to resolve to that private address, which is the job of the privatelink zone. When a private endpoint “doesn’t work,” check DNS first."
+    },
+    "vault-c": {
+      "station": "vault",
+      "grade": "bad",
+      "concept": "Private addresses in IP rules",
+      "why": "Storage IP rules take public internet addresses only. Private ranges such as 10.x aren’t allowed in them. To admit a subnet, use a virtual network rule with a service endpoint, or use a private endpoint."
+    },
+    "desk-a": {
+      "station": "desk",
+      "grade": "bad",
+      "concept": "DNS is not a load balancer",
+      "why": "DNS will hand out both addresses, and it’ll keep doing it when one server is dead. It doesn’t check anybody’s health, and callers remember the old answer until it expires."
+    },
+    "desk-b": {
+      "station": "desk",
+      "grade": "okay",
+      "concept": "Public front end for private work",
+      "why": "You can make it safe with rules, but you’ve given a private service a public address, and now the rule must never be wrong. If the callers are all inside, the front end should be too."
+    },
+    "desk-c": {
+      "station": "desk",
+      "grade": "good",
+      "concept": "Internal versus public load balancer",
+      "why": "Internal means a private front-end address, for callers inside your networks. Public means a public address, for the internet. Both work at layer 4, by address and port. If the question mentions URLs, paths or a web firewall, the answer is Application Gateway instead."
+    },
+    "probe-a": {
+      "station": "probe",
+      "grade": "bad",
+      "concept": "Adding servers to a probe problem",
+      "why": "The third server would sit behind the same rule and fail the same probe. When every backend is unhealthy at once, suspect the thing they share: the probe settings, or the security rules."
+    },
+    "probe-b": {
+      "station": "probe",
+      "grade": "good",
+      "concept": "Health probes and the AzureLoadBalancer tag",
+      "why": "Azure’s own allow for the probe sits at 65001, so a deny-everything rule at 4000 is reached first. Whenever you write your own deny-all, let AzureLoadBalancer in above it. If the rules are fine, check the probe itself: the right port, a real path, and, for a web probe, an answer of exactly HTTP 200."
+    },
+    "probe-c": {
+      "station": "probe",
+      "grade": "okay",
+      "concept": "Removing a deny-all rule",
+      "why": "The probe gets in, because Azure’s rule at 65001 is reached at last. But so does everything else in the virtual network, through the default rule at 65000. The deny was keeping the neighbors out. Add one allow above it instead."
+    },
+    "last-a": {
+      "station": "last",
+      "grade": "good",
+      "concept": "Next hop: it’s the door or the road",
+      "why": "IP flow verify checks the doors, which are the security rules. Next hop checks the road, which is the route table. If one says Allow, ask the other. Here it answers None, from a test route that somebody left behind. Remove the route, and the packet flies."
+    },
+    "last-b": {
+      "station": "last",
+      "grade": "okay",
+      "concept": "Packet capture",
+      "why": "You’d see the packet leave and no answer return, which you already know. A capture is the right tool when you need to look inside a conversation. For “where does this go?”, Next hop answers in one line."
+    },
+    "last-c": {
+      "station": "last",
+      "grade": "bad",
+      "concept": "Opening rules that already allow",
+      "why": "IP flow verify has already told you that the rules allow this. Opening them wider can’t fix it, and “for a minute” is how temporary rules reach their third birthday."
+    }
+  },
+  "sections": [
+    {
+      "id": "start",
+      "station": "size",
+      "title": "Good morning, Captain",
+      "text": [
+        "I’m a packet. I’m about fifteen hundred bytes, luggage included. On my front is the address I’m going to. On my back is the address I came from. In my pocket is a number: sixty-four. Every router I pass takes one away, and when it reaches nothing, so do I. It’s a short life, but you see a lot of places.",
+        "You fly the mail for Kittiwake Air: three seaplanes, five islands, one kettle. This morning the fog is sitting on the water like a cat on a keyboard, and nobody is going anywhere. The bookings are moving to Azure this weekend. The person who was going to do it is on the far island. You once fixed the printer.",
+        "Don’t worry. You already know networking. An address is a mooring. A route is a flight plan. A firewall is a gate agent with a list. I’ll carry the rest. There’s something else in my luggage, too, but I’m not allowed to look."
+      ],
+      "choices": [
+        {
+          "text": "Pour a coffee. Taxi out.",
+          "to": "size"
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "station": "size",
+      "title": "The slash",
+      "text": [
+        "An address is thirty-two bits, written as four numbers. The slash after it says how many of those bits are painted on the dock. The rest are free moorings. So a bigger slash means a smaller dock.",
+        {
+          "code": "/24   256 addresses\n/25   128\n/26    64\n/27    32\n/28    16",
+          "say": "A slash twenty-four holds two hundred and fifty-six addresses. Every step up cuts it in half. A slash twenty-five holds one hundred and twenty-eight. Twenty-six holds sixty-four. Twenty-seven holds thirty-two. Twenty-eight holds sixteen."
+        },
+        "One more thing. In every subnet, Azure keeps five addresses for itself: the first four and the very last. It doesn’t mention this at parties.",
+        "The booking system needs a subnet for 30 servers, and nobody expects more than 50. Which slash?"
+      ],
+      "choices": [
+        {
+          "text": "A `/27`. It holds 32 addresses, so 30 servers will fit with two to spare.",
+          "to": "size-x",
+          "outcome": "size-a"
+        },
+        {
+          "text": "A `/26`. It holds 64, which leaves 59 once Azure has taken its five.",
+          "to": "range",
+          "outcome": "size-b"
+        },
+        {
+          "text": "A `/24`. It holds 256, and nobody ever got shouted at for having room.",
+          "to": "range",
+          "outcome": "size-c"
+        }
+      ]
+    },
+    {
+      "id": "size-x",
+      "station": "size",
+      "title": "Three servers in the water",
+      "text": [
+        "Twenty-seven servers moor. The twenty-eighth circles. Azure says there are no free addresses in this subnet, in the tone of a hotel clerk who can see that you’re wet.",
+        "Five were taken before you arrived: one for the network’s own name, one for the gateway, two for DNS, and one at the far end. You sail everybody out, resize it to a `/26`, and sail them back."
+      ],
+      "choices": [
+        {
+          "text": "Remember the five.",
+          "to": "range"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "station": "range",
+      "title": "Somebody else’s island",
+      "text": [
+        "Now the whole network needs a range. The hangar on the ground already uses `10.20.0.0/16`, which is every address from 10.20.0.0 to 10.20.255.255. One day soon the hangar and Azure will be joined by a VPN.",
+        "I care about this one personally. If two docks have the same address, I can only ever be sent to one of them. It’s never the one you meant.",
+        "What range do you give the new virtual network?"
+      ],
+      "choices": [
+        {
+          "text": "`10.30.0.0/16`",
+          "to": "prefix",
+          "outcome": "range-a"
+        },
+        {
+          "text": "`172.40.0.0/16`",
+          "to": "prefix",
+          "outcome": "range-b"
+        },
+        {
+          "text": "`10.20.128.0/17`",
+          "to": "range-x",
+          "outcome": "range-c"
+        }
+      ]
+    },
+    {
+      "id": "range-x",
+      "station": "range",
+      "title": "Two harbors, one name",
+      "text": [
+        "The VPN goes up. I set off from Azure for the hangar’s printer at 10.20.130.7. I travel no distance at all. Azure looks at my label, says “Oh, that’s one of ours,” and delivers me to a booking server that has never printed anything.",
+        "You rebuild it as `10.30.0.0/16` while it’s still empty. It’ll never be this cheap again."
+      ],
+      "choices": [
+        {
+          "text": "Lay out the flight plan.",
+          "to": "prefix"
+        }
+      ]
+    },
+    {
+      "id": "prefix",
+      "station": "prefix",
+      "title": "Three signs, all true",
+      "text": [
+        "Before I leave a subnet, I read its route table. It’s a list of signposts, and often more than one of them is right. Here’s ours.",
+        {
+          "code": "Address prefix   Next hop\n10.30.0.0/16     Virtual network\n10.30.2.0/24     Appliance 10.30.0.4\n10.20.0.0/16     Network gateway\n0.0.0.0/0        Internet",
+          "say": "The route table has four lines. Ten thirty, slash sixteen, goes to the virtual network. Ten thirty two, slash twenty-four, goes to an appliance at ten thirty zero four. Ten twenty, slash sixteen, goes to the network gateway. And zero slash zero, which means everything, goes to the internet."
+        },
+        "The appliance at 10.30.0.4 is a firewall that your colleague built and named the Tower. My label says `10.30.2.15`. Three of those four signs match me. Which one do I follow?"
+      ],
+      "choices": [
+        {
+          "text": "The `10.30.0.0/16` line, because it’s the first one in the table that matches me.",
+          "to": "prefix-x",
+          "outcome": "prefix-a"
+        },
+        {
+          "text": "The `0.0.0.0/0` line, because it matches everything, so it overrules the others.",
+          "to": "prefix-x",
+          "outcome": "prefix-b"
+        },
+        {
+          "text": "The `10.30.2.0/24` line, because it has the biggest slash of the three that match.",
+          "to": "detour",
+          "outcome": "prefix-c"
+        }
+      ]
+    },
+    {
+      "id": "prefix-x",
+      "station": "prefix",
+      "title": "The most particular sign",
+      "text": [
+        "I follow it. At the first corner, I’m gently turned around. “The most particular sign,” says the route table. “Always the most particular.”",
+        "If one sign says “islands,” one says “the third island” and one says “the blue door on the third island,” you take the blue door. I take the blue door. Fifty left."
+      ],
+      "choices": [
+        {
+          "text": "Take the blue door.",
+          "to": "detour"
+        }
+      ]
+    },
+    {
+      "id": "detour",
+      "station": "detour",
+      "title": "Everybody past the Tower",
+      "text": [
+        "Head office rings, from under a blanket. Any traffic leaving the booking subnet for the internet has to pass the Tower first, so that somebody can look at it.",
+        "Right now the booking subnet has the signs it was born with. Azure wrote those itself. They’re called system routes, and one of them sends `0.0.0.0/0` straight to the internet.",
+        "How do you bend me past the Tower?"
+      ],
+      "choices": [
+        {
+          "text": "Delete the system route to the internet, so there’s no other way out.",
+          "to": "detour-x",
+          "outcome": "detour-a"
+        },
+        {
+          "text": "Add your own route for `0.0.0.0/0` with the Tower’s private address as the next hop, and attach the table to the subnet.",
+          "to": "forward",
+          "outcome": "detour-b"
+        },
+        {
+          "text": "Add a route for `0.0.0.0/0` with the next hop set to None, so that nothing slips out unseen.",
+          "to": "detour-x",
+          "outcome": "detour-c"
+        }
+      ]
+    },
+    {
+      "id": "detour-x",
+      "station": "detour",
+      "title": "Nothing leaves, as requested",
+      "text": [
+        "It doesn’t help. Either Azure declines, politely, because those signs aren’t yours to pull down. Or I walk to a sign that says None, step through, and find that None is a very honest word.",
+        "I’m sent again. That’s the nice thing about being a packet: when one of us is lost, somebody notices, and there’s another. You write your own sign, with the Tower’s address on it, and nail it to the subnet."
+      ],
+      "choices": [
+        {
+          "text": "Climb the Tower.",
+          "to": "forward"
+        }
+      ]
+    },
+    {
+      "id": "forward",
+      "station": "forward",
+      "title": "The Tower keeps the mail",
+      "text": [
+        "Now we all arrive at the Tower. It’s a virtual machine at 10.30.0.4. We go in. We don’t come out.",
+        "I can see the trouble from here. My label says “the internet.” It doesn’t say “the Tower.” Azure, watching over the Tower’s network card, thinks: this isn’t yours, so you shouldn’t have it. It’s how you’d treat anybody opening somebody else’s mail.",
+        "What does the Tower need?"
+      ],
+      "choices": [
+        {
+          "text": "IP forwarding, switched on for its network interface in Azure, and also inside its operating system.",
+          "to": "refused",
+          "outcome": "forward-a"
+        },
+        {
+          "text": "A public IP address, since it’s passing messages to the public internet.",
+          "to": "forward-x",
+          "outcome": "forward-b"
+        },
+        {
+          "text": "An inbound security rule that allows everything from the booking subnet.",
+          "to": "forward-x",
+          "outcome": "forward-c"
+        }
+      ]
+    },
+    {
+      "id": "forward-x",
+      "station": "forward",
+      "title": "Return to nobody",
+      "text": [
+        "More of us arrive. More of us stay. The Tower is now the best-informed building in the North Atlantic, and it isn’t telling anybody.",
+        "You find the switch on its network interface: Enable IP forwarding. You find the other one, inside the machine. There’s a sort of sigh, and out we all go. Forty-one left."
+      ],
+      "choices": [
+        {
+          "text": "On to the doors.",
+          "to": "refused"
+        }
+      ]
+    },
+    {
+      "id": "refused",
+      "station": "refused",
+      "title": "A quick no",
+      "text": [
+        "Now, doors. Every machine has numbered ones, called ports. Web traffic knocks at 443. Remote desktop is 3389. SSH is 22. DNS is 53. SQL Server is 1433. It’s worth knowing those five the way you know your own callsign.",
+        "I knock at the booking server, port 443. The answer comes back at once: “Connection refused.”",
+        "Yesterday, before you opened the firewall, it was different. I knocked, and there was only quiet, until somebody gave up and called it a timeout. Where do you look now?"
+      ],
+      "choices": [
+        {
+          "text": "At the security rules. A refusal means that something is blocking me.",
+          "to": "refused-x",
+          "outcome": "refused-a"
+        },
+        {
+          "text": "At the whole path. Run a full connection test from another server, and read every step.",
+          "to": "order",
+          "outcome": "refused-b"
+        },
+        {
+          "text": "At the server. I reached it, so check that the booking program is running and listening on 443.",
+          "to": "order",
+          "outcome": "refused-c"
+        }
+      ]
+    },
+    {
+      "id": "refused-x",
+      "station": "refused",
+      "title": "Every door but the right one",
+      "text": [
+        "You open 443 wider. You open it from everywhere. I knock again, and I’m refused again, just as quickly, by somebody who sounds a bit hurt.",
+        "The program had never been started. A blocked door is silent. An empty room answers. You start the program and close the rules back up."
+      ],
+      "choices": [
+        {
+          "text": "Meet the gate agent.",
+          "to": "order"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "station": "order",
+      "title": "The gate agent’s list",
+      "text": [
+        "This is the gate agent. Its full name is network security group. It has a list, and it reads from the smallest number up. At the first line that fits me, it stops reading. It has never once wondered what was on the next line.",
+        {
+          "code": "Priority  Source    Port  Action\n300       Internet  Any   Deny\n400       Internet  443   Allow\n65500     Any       Any   Deny",
+          "say": "The list has three lines. Priority three hundred: from the internet, any port, deny. Priority four hundred: from the internet, port four four three, allow. And at sixty-five thousand five hundred, one that Azure wrote: anything, deny."
+        },
+        "Customers can’t reach the booking page on 443. What do you change?"
+      ],
+      "choices": [
+        {
+          "text": "Move the 443 allow rule to priority 200, so it’s read before the deny.",
+          "to": "reply",
+          "outcome": "order-a"
+        },
+        {
+          "text": "Move the 443 allow rule to priority 4000, so it outranks the deny.",
+          "to": "order-x",
+          "outcome": "order-b"
+        },
+        {
+          "text": "Delete the deny rule at 300, since the last line already denies whatever is left.",
+          "to": "reply",
+          "outcome": "order-c"
+        }
+      ]
+    },
+    {
+      "id": "order-x",
+      "station": "order",
+      "title": "Four thousandth in line",
+      "text": [
+        "The gate agent reads line 300. “Deny,” it says, pleasantly, and puts the list down. I point out that there’s a line 4000 with my name on it. “I’m sure there is,” says the agent.",
+        "In this airport, group one boards first. You move the rule to 200. The agent reads it, and beams at me as though we’d never met."
+      ],
+      "choices": [
+        {
+          "text": "Go through.",
+          "to": "reply"
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "station": "reply",
+      "title": "Do I need a ticket home?",
+      "text": [
+        "I’m in. I deliver the question: any seats on Tuesday? The server has an answer, and now a reply has to travel back out to the customer.",
+        "Your colleague calls from the far island, on a line like frying bacon. “Don’t forget the outbound rule for the replies!” Then the bacon wins.",
+        "What do the replies need?"
+      ],
+      "choices": [
+        {
+          "text": "An outbound rule that allows replies from port 443 back to the internet.",
+          "to": "two",
+          "outcome": "reply-a"
+        },
+        {
+          "text": "Nothing. The gate agent remembers that it let me in, and lets the answer out.",
+          "to": "two",
+          "outcome": "reply-b"
+        },
+        {
+          "text": "An outbound rule that allows everything, and an inbound one to match, to be safe.",
+          "to": "reply-x",
+          "outcome": "reply-c"
+        }
+      ]
+    },
+    {
+      "id": "reply-x",
+      "station": "reply",
+      "title": "Everyone is welcome",
+      "text": [
+        "The reply goes out. So it would have anyway. In the other direction come some new visitors, who’d like to try eleven thousand passwords.",
+        "You take both rules away. The replies keep flowing. The gate agent never forgets a face it has let in."
+      ],
+      "choices": [
+        {
+          "text": "Close up behind you.",
+          "to": "two"
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "station": "two",
+      "title": "The second door",
+      "text": [
+        "A second booking server, in a subnet of its own. You’ve been careful this time: its own network card has a security group, and that one allows 443. I knock. Silence.",
+        "Silence, so I’ve been dropped. You ask a tool called IP flow verify, which is wonderful, because it names the exact rule that stopped me. It says: `DenyAllInBound`, in the security group on the subnet.",
+        "I have to pass two gate agents on the way in: the subnet’s first, then the network card’s. How do you let me through?"
+      ],
+      "choices": [
+        {
+          "text": "Give the network card’s allow rule a smaller number, so that it beats the subnet’s deny.",
+          "to": "two-x",
+          "outcome": "two-a"
+        },
+        {
+          "text": "Take the security group off the subnet, and let the network card’s group do the work.",
+          "to": "out",
+          "outcome": "two-b"
+        },
+        {
+          "text": "Add an allow rule for 443 to the subnet’s security group as well.",
+          "to": "out",
+          "outcome": "two-c"
+        }
+      ]
+    },
+    {
+      "id": "two-x",
+      "station": "two",
+      "title": "Priority one hundred, outside",
+      "text": [
+        "You make it 100. The second agent is thrilled, and stands ready with the door held open. I never get that far. I’m still out on the dock with the first one, whose list hasn’t changed.",
+        "Two doors, two lists, two yeses. You add the rule to the subnet. I come in out of the fog. Twenty-nine left."
+      ],
+      "choices": [
+        {
+          "text": "Warm up. Then the way out.",
+          "to": "out"
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "station": "out",
+      "title": "No way to the sea",
+      "text": [
+        "You make a fresh subnet for a server that builds the timetable. It needs to fetch its updates from the internet. It doesn’t need anybody to visit.",
+        "It can’t get out. Not long ago, Azure would quietly have lent it a public address. New networks don’t get that any more: their subnets are private unless you say otherwise. The outbound security rules are the ordinary ones, and they already allow the internet.",
+        "What do you give it?"
+      ],
+      "choices": [
+        {
+          "text": "A NAT gateway, attached to the subnet.",
+          "to": "peer",
+          "outcome": "out-a"
+        },
+        {
+          "text": "A public IP address of its own.",
+          "to": "peer",
+          "outcome": "out-b"
+        },
+        {
+          "text": "An outbound security rule that allows it to reach the internet.",
+          "to": "out-x",
+          "outcome": "out-c"
+        }
+      ]
+    },
+    {
+      "id": "out-x",
+      "station": "out",
+      "title": "Permission to swim",
+      "text": [
+        "I’m allowed to go. I have it in writing, twice now. I stand at the edge with my permission, and there’s no boat.",
+        "A private address means nothing out there; nobody could ever write back. I need somebody to stamp a public one on me as I leave. You add a NAT gateway, and there it is: stamp, stamp, stamp."
+      ],
+      "choices": [
+        {
+          "text": "Build a bridge.",
+          "to": "peer"
+        }
+      ]
+    },
+    {
+      "id": "peer",
+      "station": "peer",
+      "title": "A friend of a friend",
+      "text": [
+        "There are three networks now. Base is in the middle. Cargo is peered to Base, and Weather is peered to Base. Peering is a bridge: private, quick, and built from both ends, so it’s only open when both sides say Connected.",
+        "Cargo would like to ask Weather about the fog. It’s a fair question. I set out from Cargo, cross to Base, and look for the second bridge. Nobody will let me on it.",
+        "What does Cargo need?"
+      ],
+      "choices": [
+        {
+          "text": "A tick in “allow forwarded traffic” on the two peerings that are already there.",
+          "to": "peer-x",
+          "outcome": "peer-a"
+        },
+        {
+          "text": "A VPN gateway in Cargo and another in Weather, with a tunnel between them.",
+          "to": "apex",
+          "outcome": "peer-b"
+        },
+        {
+          "text": "A peering of its own, straight from Cargo to Weather.",
+          "to": "apex",
+          "outcome": "peer-c"
+        }
+      ]
+    },
+    {
+      "id": "peer-x",
+      "station": "peer",
+      "title": "Permission, again",
+      "text": [
+        "The box is ticked. Forwarded traffic is welcome. Unfortunately, nobody is forwarding any. I sit on a bollard in Base and wait for someone to pick me up, like the last suitcase on the belt.",
+        "You build a small bridge from Cargo straight to Weather, both ends. I’m across before the kettle clicks. The answer, by the way, is “still foggy.”"
+      ],
+      "choices": [
+        {
+          "text": "Paint a name on it.",
+          "to": "apex"
+        }
+      ]
+    },
+    {
+      "id": "apex",
+      "station": "apex",
+      "title": "kittiwake.example",
+      "text": [
+        "Nobody books a seat on 203.0.113.9. They type a name, and DNS looks it up. An A record turns a name into an address. A CNAME turns a name into another name. An MX record says where the mail goes, which I take as a compliment.",
+        "The front desk has a public IP address in Azure. You want `kittiwake.example` to lead to it: the bare name, no www. The zone is already in Azure DNS.",
+        "Which record do you make?"
+      ],
+      "choices": [
+        {
+          "text": "An A record with the address typed into it: 203.0.113.9.",
+          "to": "names",
+          "outcome": "apex-a"
+        },
+        {
+          "text": "A CNAME record that points to the Azure name of the public IP address.",
+          "to": "apex-x",
+          "outcome": "apex-b"
+        },
+        {
+          "text": "An A record of the alias kind, which points at the public IP resource itself.",
+          "to": "names",
+          "outcome": "apex-c"
+        }
+      ]
+    },
+    {
+      "id": "apex-x",
+      "station": "apex",
+      "title": "Not at the top",
+      "text": [
+        "Azure DNS won’t save it. The bare name already holds the zone’s own papers, and a CNAME insists on having a name entirely to itself. They can’t share a mooring.",
+        "`www` can have a CNAME. The bare name needs an A record. You make it an alias, so it follows the address wherever the address goes. Eighteen left."
+      ],
+      "choices": [
+        {
+          "text": "Now the names indoors.",
+          "to": "names"
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "station": "names",
+      "title": "The bridge carries me, not my name",
+      "text": [
+        "Weather wants to reach a server in Base that’s called `web1`. By number, it works: I cross the bridge to 10.30.1.10 and I’m given a biscuit. By name, nothing. Weather has never heard of any web1.",
+        "Azure looks up names for you inside each virtual network. But each network keeps its own book, and peering doesn’t join the books together.",
+        "How do you teach Weather the name?"
+      ],
+      "choices": [
+        {
+          "text": "Delete the peering and make it again, since the names must have failed to cross.",
+          "to": "names-x",
+          "outcome": "names-a"
+        },
+        {
+          "text": "Make a private DNS zone, link it to both networks, and turn on auto-registration for Base.",
+          "to": "vault",
+          "outcome": "names-b"
+        },
+        {
+          "text": "Write web1 and its address into the hosts file on each server in Weather.",
+          "to": "vault",
+          "outcome": "names-c"
+        }
+      ]
+    },
+    {
+      "id": "names-x",
+      "station": "names",
+      "title": "Reintroductions",
+      "text": [
+        "You take the bridge down and put the bridge up. I cross it again. I get another biscuit. Weather still can’t find web1, because it’s still looking in its own book.",
+        "If the number works and the name doesn’t, it’s DNS. If neither works, it’s the road. You make one book that both can read."
+      ],
+      "choices": [
+        {
+          "text": "Open the shared book.",
+          "to": "vault"
+        }
+      ]
+    },
+    {
+      "id": "vault",
+      "station": "vault",
+      "title": "A door on our side",
+      "text": [
+        "The passenger lists live in a storage account. Its front door faces the whole internet, with a good lock on it, and head office can’t sleep.",
+        "The booking servers should reach it privately. So should the hangar, over the VPN, by the end of the month. And then the front door should close.",
+        "What do you use?"
+      ],
+      "choices": [
+        {
+          "text": "A service endpoint on the booking subnet, and a storage rule that admits only that subnet.",
+          "to": "desk",
+          "outcome": "vault-a"
+        },
+        {
+          "text": "A private endpoint for the storage account, with its private DNS zone, `privatelink.blob.core.windows.net`.",
+          "to": "desk",
+          "outcome": "vault-b"
+        },
+        {
+          "text": "A storage firewall rule that allows the booking subnet’s range, `10.30.1.0/26`.",
+          "to": "vault-x",
+          "outcome": "vault-c"
+        }
+      ]
+    },
+    {
+      "id": "vault-x",
+      "station": "vault",
+      "title": "Not that sort of address",
+      "text": [
+        "The storage account reads your rule and hands it back. It only takes public addresses in that box. A 10-something could be anybody. Half the world is 10-something. I’ve been 10-something.",
+        "So instead of telling the vault about your network, you put a door to the vault inside your network. It gets an address of its own, and the shared book learns its name."
+      ],
+      "choices": [
+        {
+          "text": "To the front desk.",
+          "to": "desk"
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "station": "desk",
+      "title": "Two desks, one queue",
+      "text": [
+        "Two servers price the cargo now, and something has to share out the work. A load balancer does it by address and port. It doesn’t open my envelope, so it can’t read web pages or sort by them. It’s layer 4, if you’d like to sound expensive.",
+        "Only the booking servers ever call these two. Nobody outside Azure should know they exist.",
+        "What do you put in front of them?"
+      ],
+      "choices": [
+        {
+          "text": "Two A records with the same name, one for each server.",
+          "to": "desk-x",
+          "outcome": "desk-a"
+        },
+        {
+          "text": "A public load balancer, with a security rule that admits only your own servers.",
+          "to": "probe",
+          "outcome": "desk-b"
+        },
+        {
+          "text": "An internal load balancer, with a private address as its front end.",
+          "to": "probe",
+          "outcome": "desk-c"
+        }
+      ]
+    },
+    {
+      "id": "desk-x",
+      "station": "desk",
+      "title": "Every second caller",
+      "text": [
+        "It works until teatime, when one of the servers has a little lie-down. After that, every second caller is sent to a desk with nobody at it. DNS is cheerful throughout. It gave them an address, didn’t it?",
+        "What you want is something that checks for a pulse. You set up an internal load balancer, with one private address in front of both."
+      ],
+      "choices": [
+        {
+          "text": "Check for a pulse.",
+          "to": "probe"
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "station": "probe",
+      "title": "Both of them are fine",
+      "text": [
+        "The load balancer says that both servers are dead. I’ve just been to see them. They’re fine. One of them is humming.",
+        "Every few seconds, the load balancer sends a small knock, called a health probe. It always comes from the same address, 168.63.129.16. No good answer, no traffic. Here’s the gate agent’s list on that subnet.",
+        {
+          "code": "Priority  Source         Port  Action\n100       10.30.1.0/26   443   Allow\n4000      Any            Any   Deny\n65001     LoadBalancer   Any   Allow",
+          "say": "The list has three lines. Priority one hundred: from the booking subnet, port four four three, allow. Priority four thousand: from anywhere, any port, deny. And at sixty-five thousand and one, one that Azure wrote: from the load balancer, allow."
+        },
+        "What’s wrong?"
+      ],
+      "choices": [
+        {
+          "text": "There aren’t enough servers. Add a third, so that at least one of them stays healthy.",
+          "to": "probe-x",
+          "outcome": "probe-a"
+        },
+        {
+          "text": "The deny at 4000 stops the probe. Add an allow above it for the `AzureLoadBalancer` tag.",
+          "to": "last",
+          "outcome": "probe-b"
+        },
+        {
+          "text": "The deny at 4000 is the trouble. Delete it, and let Azure’s own rules take over.",
+          "to": "last",
+          "outcome": "probe-c"
+        }
+      ]
+    },
+    {
+      "id": "probe-x",
+      "station": "probe",
+      "title": "Three healthy corpses",
+      "text": [
+        "The third server arrives, rosy and well, and is pronounced dead at once. They sit together in the subnet, all three of them, humming.",
+        "Then you read the list again, smallest number first. Four thousand comes long before sixty-five thousand. The poor little knock has been turned away at the gate all morning. You let it in, and everyone’s alive."
+      ],
+      "choices": [
+        {
+          "text": "One more hop.",
+          "to": "last"
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "station": "last",
+      "title": "Fog lifting",
+      "text": [
+        "It’s nearly four. You can see the end of the dock. There’s one thing left: the booking server has to send tonight’s passenger list to the hangar, at 10.20.5.9, over the VPN. It’s me. I’m the passenger list. The number in my pocket is down to three. I set out, and there’s silence.",
+        "The VPN says Connected. You ask IP flow verify, and it says Allow, so no gate agent stopped me. Silence, though. You know what silence means by now.",
+        "I’ve been dropped somewhere, and it wasn’t at a door. What do you ask next?"
+      ],
+      "choices": [
+        {
+          "text": "Ask Network Watcher’s Next hop where that server sends traffic for 10.20.5.9.",
+          "to": "final",
+          "outcome": "last-a"
+        },
+        {
+          "text": "Record the server’s traffic with a packet capture, and read through it.",
+          "to": "final",
+          "outcome": "last-b"
+        },
+        {
+          "text": "Allow everything in both of the security groups for a minute, to see if it helps.",
+          "to": "last-x",
+          "outcome": "last-c"
+        }
+      ]
+    },
+    {
+      "id": "last-x",
+      "station": "last",
+      "title": "Wide open and going nowhere",
+      "text": [
+        "Every door in the building stands open. A gull walks through. I’m still not getting to the hangar.",
+        "You close the doors. If it isn’t the door, it’s the road. You ask for the next hop, and it says None: a test route, left behind on a Thursday. You take it down."
+      ],
+      "choices": [
+        {
+          "text": "Clear for takeoff.",
+          "to": "final"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Delivered",
+      "final": true,
+      "text": [
+        "The road’s clear. Before I go, here’s all of it, small enough for a kneeboard. Is the address right? Is the name right? Is there a road? Is the door open? Is anybody listening? Ask in that order, and there isn’t much out there that can hide from you.",
+        "If it’s refused, I got there. If it’s silent, I didn’t. If the number works and the name doesn’t, it’s DNS. The biggest slash wins on the road. The smallest number wins at the door.",
+        "I’ve got one hop left. I can see the hangar, and there’s a light on. Would you like to know what I was carrying?"
+      ]
+    },
+    {
+      "id": "end-a",
+      "title": "Arrived, with luggage",
+      "text": [
+        "It’s a passenger list with one name on it. First flight in the morning, window seat, going home. She’s been waiting on the far island for three days. The hangar reads me, and prints her ticket on the printer you once fixed.",
+        "The fog has gone out with the tide. You didn’t learn the whole of networking today. You learned the part that carries people, and you know it well enough to be asked about it.",
+        "That was my last hop. Don’t be sad; it’s a good way to finish. You put the right address on me, and I got there. Go and book your exam, Captain."
+      ],
+      "ending": {
+        "min": 42
+      }
+    },
+    {
+      "id": "end-b",
+      "title": "Arrived, slightly damp",
+      "text": [
+        "It’s a passenger list with one name on it, a little creased. I took a few detours. We both did. But the hangar can read it, and somebody’s going home in the morning.",
+        "Your debrief lists the turns that cost us. Look for the pattern: is it the sums, the roads, the doors or the names? Whichever comes up twice, spend an hour there, and fly this again tomorrow.",
+        "There’ll be another packet. There always is. Tell them I said hello."
+      ],
+      "ending": {
+        "min": 22
+      }
+    },
+    {
+      "id": "end-c",
+      "title": "Sent again",
+      "text": [
+        "I ran out of numbers just short of the dock. It’s all right. The hangar noticed that something was missing and asked for it again, and another one of us is already on the way. That’s all reliability is: somebody notices, and you send it again.",
+        "So do that. Read the debrief slowly, then go round once more with Coach mode on. Start with the five reserved addresses and the smallest number at the door. Those two will carry you a surprisingly long way."
+      ],
+      "ending": {
+        "min": 4
+      }
+    },
+    {
+      "id": "end-d",
+      "title": "Lost at sea",
+      "text": [
+        "I’m in the sea. It’s quite nice. There’s a fish reading my header.",
+        "Every pilot has a first flight, and nobody frames the logbook page. Turn on Coach mode and start over. This time the reasons will be sitting right there beside each choice. The fog will wait. So will the kettle.",
+        "I’ll be on the dock. I’ll be a different packet, but you’ll know me. I’ll have sixty-four in my pocket."
+      ],
+      "ending": {
+        "min": -999
+      }
+    }
+  ]
+}
