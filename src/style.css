@@ -79,6 +79,7 @@ body.pe #print{display:block}
 code{font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
 p code,span code,td code,.coach code{background:color-mix(in srgb,var(--line) 13%,transparent);border-radius:5px;padding:1px 5px}
 .code{display:block;white-space:pre;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{overflow-wrap:anywhere} /* a long DNS name must not widen a phone page */
 pre.code{margin:0 0 16px;padding:12px 14px;border-left:4px solid var(--line);border-radius:0 10px 10px 0;background:var(--panel)}
 pre.code code{font:inherit}
 pre.code:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
