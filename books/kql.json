@@ -1,0 +1,2010 @@
+{
+  "id": "kql",
+  "exam": "KQL for AZ-104",
+  "vendor": "Microsoft",
+  "title": "Where Was I?",
+  "tagline": "Eight query shapes for people who open Log Analytics twice a year, told by the cursor in the empty box.",
+  "blurb": "Midnight at an aquarium. An octopus’s tank is warm, two machines have gone silent, and you haven’t written a log query since the spring. A book about the eight shapes that nearly every KQL query is made of, and how to know which one you need.",
+  "mapLabel": "Route map of your query decisions",
+  "icon": "prompt",
+  "factCheck": "An original practice story for the monitoring part of Microsoft’s AZ-104 exam (skills measured as of April 17, 2026). Pelican Point Aquarium and everyone in it are invented. The queries were run on Microsoft’s Kusto emulator with made-up data, and facts were checked against Microsoft Learn, in December 2026. Azure changes, so confirm anything critical in the current docs. The names of the eight shapes are ours, not standard terms. Azure Network Watcher and Backup are on the same part of the exam and aren’t covered here.",
+  "printSeed": 20261228,
+  "theme": {
+    "line": [
+      "#3a3f9e",
+      "#aab2fa"
+    ],
+    "band": [
+      "#2c3080",
+      "#191b45"
+    ]
+  },
+  "points": {
+    "good": 3,
+    "okay": 1,
+    "bad": -2
+  },
+  "stations": [
+    {
+      "id": "glance",
+      "label": "The Glance",
+      "act": "The empty box",
+      "short": "Glance"
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "act": "The empty box",
+      "short": "Scope"
+    },
+    {
+      "id": "window",
+      "label": "The Window",
+      "act": "The empty box",
+      "short": "Window"
+    },
+    {
+      "id": "sieve",
+      "label": "The Sieve",
+      "act": "The empty box",
+      "short": "Sieve"
+    },
+    {
+      "id": "chair",
+      "label": "The Empty Chair",
+      "act": "The shapes",
+      "short": "Chair"
+    },
+    {
+      "id": "tally",
+      "label": "The Tally",
+      "act": "The shapes",
+      "short": "Tally"
+    },
+    {
+      "id": "podium",
+      "label": "The Podium",
+      "act": "The shapes",
+      "short": "Podium"
+    },
+    {
+      "id": "units",
+      "label": "Mixed counters",
+      "act": "The shapes",
+      "short": "Units"
+    },
+    {
+      "id": "tide",
+      "label": "The Tide",
+      "act": "The shapes",
+      "short": "Tide"
+    },
+    {
+      "id": "latest",
+      "label": "The Latest",
+      "act": "The shapes",
+      "short": "Latest"
+    },
+    {
+      "id": "shake",
+      "label": "The Handshake",
+      "act": "The shapes",
+      "short": "Shake"
+    },
+    {
+      "id": "case",
+      "label": "Capital letters",
+      "act": "The same shapes, wet",
+      "short": "Case"
+    },
+    {
+      "id": "guess",
+      "label": "Guessing",
+      "act": "The same shapes, wet",
+      "short": "Guess"
+    },
+    {
+      "id": "diag",
+      "label": "The missing table",
+      "act": "The same shapes, wet",
+      "short": "Missing"
+    },
+    {
+      "id": "type",
+      "label": "Text or number",
+      "act": "The same shapes, wet",
+      "short": "Type"
+    },
+    {
+      "id": "distinct",
+      "label": "How many callers",
+      "act": "The same shapes, wet",
+      "short": "Callers"
+    },
+    {
+      "id": "metric",
+      "label": "Metric or log",
+      "act": "The same shapes, wet",
+      "short": "Metric"
+    },
+    {
+      "id": "anti",
+      "label": "Who isn’t here",
+      "act": "The same shapes, wet",
+      "short": "Absent"
+    },
+    {
+      "id": "dcr",
+      "label": "The collection rule",
+      "act": "The same shapes, wet",
+      "short": "Collect"
+    },
+    {
+      "id": "save",
+      "label": "Saving it",
+      "act": "Where you’ll find it again",
+      "short": "Save"
+    },
+    {
+      "id": "alert",
+      "label": "The alert",
+      "act": "Where you’ll find it again",
+      "short": "Alert"
+    },
+    {
+      "id": "action",
+      "label": "Who gets told",
+      "act": "Where you’ll find it again",
+      "short": "Action"
+    },
+    {
+      "id": "mute",
+      "label": "Quiet hours",
+      "act": "Where you’ll find it again",
+      "short": "Mute"
+    },
+    {
+      "id": "order",
+      "label": "The order",
+      "act": "Three months later",
+      "short": "Order"
+    },
+    {
+      "id": "which",
+      "label": "Which shape",
+      "act": "Three months later",
+      "short": "Which"
+    },
+    {
+      "id": "again",
+      "label": "The Latest again",
+      "act": "Three months later",
+      "short": "Again"
+    },
+    {
+      "id": "review",
+      "label": "Someone else’s",
+      "act": "Three months later",
+      "short": "Review"
+    }
+  ],
+  "outcomes": {
+    "glance-a": {
+      "station": "glance",
+      "grade": "bad",
+      "concept": "Searching every table first",
+      "why": "`search` with no table reads every column of every table it can see. It’s slow, it can cost real money on a big workspace, and it hands you a heap of rows with different shapes. Save it for when you truly don’t know which table to ask. When you know the table, name it."
+    },
+    "glance-b": {
+      "station": "glance",
+      "grade": "good",
+      "concept": "The Glance: `take 10`",
+      "why": "Always look before you ask. `take 10` returns ten rows in no particular order, quickly, and now you can see the real column names and what the values look like. Nearly every stuck query is stuck on a name you guessed. This is the shape to remember if you forget all the others."
+    },
+    "glance-c": {
+      "station": "glance",
+      "grade": "okay",
+      "concept": "Sorting the whole table to look at it",
+      "why": "You will see the columns, so it works. But `sort` doesn’t limit anything: it orders every row in the time range, then shows you as many as the portal allows. For a look, use `take 10`. For the newest ten, use `top 10 by TimeGenerated`."
+    },
+    "scope-a": {
+      "station": "scope",
+      "grade": "bad",
+      "concept": "Mistaking the scope for the truth",
+      "why": "Opening Logs from a resource limits every query to that resource’s own records. Nothing was wrong with the other five. When rows you expect are missing, check the scope shown at the top of the window before you check anything else."
+    },
+    "scope-b": {
+      "station": "scope",
+      "grade": "okay",
+      "concept": "Resource group scope",
+      "why": "This works tonight. It shows records from every resource in the group, even across workspaces. It leaves out anything in another group, though, and you can’t change scope from there. When the question is about everything, start from the workspace."
+    },
+    "scope-c": {
+      "station": "scope",
+      "grade": "good",
+      "concept": "Workspace scope",
+      "why": "The place you open Logs from decides what your queries can see. From a virtual machine you get that machine. From the workspace, or from Azure Monitor, you can reach every record in the workspace. It’s the same box and the same language, with a different ocean behind it."
+    },
+    "window-a": {
+      "station": "window",
+      "grade": "good",
+      "concept": "The Window: `where TimeGenerated > ago(3h)`",
+      "why": "Put the time filter first, right under the table. Less data comes through the first pipe, so everything below it is quicker. The query now carries its own time range, and the picker changes to “Set in query” to show it. Whoever runs it next gets the same three hours you did."
+    },
+    "window-b": {
+      "station": "window",
+      "grade": "okay",
+      "concept": "Using the time picker",
+      "why": "Fine for poking around, and the picker’s default is the last 24 hours. But the picker isn’t part of the query. Save it or paste it to a colleague, and it’ll run with whatever their picker says. If a query is going to travel, pack the time inside it."
+    },
+    "window-c": {
+      "station": "window",
+      "grade": "bad",
+      "concept": "Using `take` as a time filter",
+      "why": "`take` gives you arbitrary rows. A thousand of them may be from any part of the range, in any order, and may leave out the very minute you need. `take` is for looking at a table. It’s never for answering a question."
+    },
+    "sieve-a": {
+      "station": "sieve",
+      "grade": "bad",
+      "concept": "Trusting an empty result",
+      "why": "“No results” means nothing matched what you typed. It doesn’t mean nothing happened. `==` wants the whole value with the same capitals, and the column says `pump-03.pelicanpoint.example`. Before you believe an empty result, take the Glance again and compare your text with a real row."
+    },
+    "sieve-b": {
+      "station": "sieve",
+      "grade": "okay",
+      "concept": "Matching with `contains`",
+      "why": "It finds it. `contains` ignores case and looks for the letters anywhere, even in the middle of a word. That’s also why it’s slow on big tables, and why `contains \"art\"` would find “cart” and “started.” Try `has` first, and use `contains` when you really do need part of a word."
+    },
+    "sieve-c": {
+      "station": "sieve",
+      "grade": "good",
+      "concept": "The Sieve: `has` for whole words",
+      "why": "`has` matches whole words, ignores case, and can use the index, so it’s fast. Three tools to carry: `==` is the whole value with exact capitals, `has` is a whole word inside it, and `contains` is any scrap of text. Start with `has` unless you know the exact value."
+    },
+    "chair-a": {
+      "station": "chair",
+      "grade": "bad",
+      "concept": "Looking for old rows instead of a last row",
+      "why": "Every healthy machine also has heartbeats from more than five minutes ago, so this lists all of them. The question isn’t whether a machine ever spoke before then. It’s whether it has spoken since. Work out each one’s last time first, and then test that."
+    },
+    "chair-b": {
+      "station": "chair",
+      "grade": "good",
+      "concept": "The Empty Chair: last seen, then too long ago",
+      "why": "`summarize max(TimeGenerated) by` gives one row per machine with its last word, and the second `where` keeps the stale ones. The outer window has to be longer than the silence, or the machine drops off the list entirely. It works for anything that ought to check in: agents, backups, door locks."
+    },
+    "chair-c": {
+      "station": "chair",
+      "grade": "okay",
+      "concept": "Counting and looking for a low number",
+      "why": "A machine that’s been quiet for an hour and a half has a slightly smaller number than the rest, and you’d spot it in a list of six. In a list of six hundred you wouldn’t, and a machine built this afternoon would look guilty too. Ask for the last time, not the total."
+    },
+    "tally-a": {
+      "station": "tally",
+      "grade": "good",
+      "concept": "The Tally, then a filter on the total",
+      "why": "A pipe works on what the line above produced. Before `summarize` there are only rows. After it there’s a new, small table with a column called `Errors`, so that’s where you test it. SQL needs a separate word, HAVING, for this. KQL just uses `where` again, lower down."
+    },
+    "tally-b": {
+      "station": "tally",
+      "grade": "bad",
+      "concept": "Filtering on a total that doesn’t exist yet",
+      "why": "At that line nobody has counted anything, so `count()` can’t be used in `where`. It’s an error, not a wrong answer, which is kind of it. Read your query from the top and ask at each pipe: what does the table look like right here?"
+    },
+    "tally-c": {
+      "station": "tally",
+      "grade": "okay",
+      "concept": "Counting everything and reading the top",
+      "why": "Good enough for a person with eyes. You named the column, too, which saves you from one called `count_`. But an alert or a colleague can’t “read from the top.” Put the threshold in the query when the threshold is the question."
+    },
+    "podium-a": {
+      "station": "podium",
+      "grade": "bad",
+      "concept": "`take` when you meant `top`",
+      "why": "`take 5` is any five. It may even look right today, which is worse. When the question has “most,” “worst,” “biggest” or “latest” in it, the answer needs `top`, and `top` needs to be told by what."
+    },
+    "podium-b": {
+      "station": "podium",
+      "grade": "okay",
+      "concept": "`sort` and then `take`",
+      "why": "This gives the right five, because the rows are already in order when `take` arrives. `top 5 by Errors` is the same thing in one line, and it says what you mean. The danger is that one day you’ll delete the sort line and not notice."
+    },
+    "podium-c": {
+      "station": "podium",
+      "grade": "good",
+      "concept": "The Podium: `top N by`",
+      "why": "`top` sorts and cuts in one step, biggest first unless you say `asc`. Put it under a Tally for the worst offenders, or use it straight on a table: `top 10 by TimeGenerated` is the ten newest rows. `take` is for looking, `top` is for ranking."
+    },
+    "units-a": {
+      "station": "units",
+      "grade": "good",
+      "concept": "Sieve one counter, then average it",
+      "why": "`Perf` keeps every counter in one column, with its name in the column beside it. Percentages and megabytes sit in the same pile. Filter to one `CounterName` before you do any sums, and check `InstanceName` too, since a processor or a disk may report each part and a total."
+    },
+    "units-b": {
+      "station": "units",
+      "grade": "bad",
+      "concept": "Changing the sum instead of the input",
+      "why": "Now it’s the largest of a pile of percentages and megabytes, which is nearly always the memory. A different sum can’t rescue mixed input. When a number makes no sense, go back up the pipes and look at the rows that went in."
+    },
+    "units-c": {
+      "station": "units",
+      "grade": "okay",
+      "concept": "Splitting by counter",
+      "why": "A sensible look around, and nothing is mixed now, apart from instances. You’ll get a row for every counter on every machine, though, and you only wanted the processor. Use this to discover which counters exist. Then filter to the one you need."
+    },
+    "tide-a": {
+      "station": "tide",
+      "grade": "bad",
+      "concept": "Grouping by raw time",
+      "why": "Nearly every timestamp is different, so nearly every row becomes a group of its own. Nothing is averaged. You’ve asked for a summary and been handed the table back. When you group by time, wrap it in `bin()`."
+    },
+    "tide-b": {
+      "station": "tide",
+      "grade": "okay",
+      "concept": "One line for everybody",
+      "why": "The slices are right. But without `Computer` in the `by`, all the machines are averaged into one line, and a quiet one hides behind a busy one. Add whatever you want a separate line for. Leave it out only when the total is truly the question."
+    },
+    "tide-c": {
+      "station": "tide",
+      "grade": "good",
+      "concept": "The Tide: `bin()`, then `render timechart`",
+      "why": "`bin(TimeGenerated, 5m)` rounds each time down to its slice, so rows in the same five minutes share a group. Anything else after `by` becomes its own line. Remember it as three parts: the sum, the slice, the split. An empty slice makes no row, so a gap may be drawn as a straight line."
+    },
+    "latest-a": {
+      "station": "latest",
+      "grade": "good",
+      "concept": "The Latest: `arg_max(TimeGenerated, …) by`",
+      "why": "`arg_max` finds the row where the first thing is biggest and hands you the other columns from that same row. Biggest time means newest row. Use `*` to keep every column: `arg_max(TimeGenerated, *) by Computer`. Read it as “the latest row for each machine.”"
+    },
+    "latest-b": {
+      "station": "latest",
+      "grade": "bad",
+      "concept": "Two maximums from two different rows",
+      "why": "Each `max` looks for its own winner. You get the newest time, and beside it the most free space there ever was, from some other day. It looks like one row. It’s two rows in a coat. To keep the values together, use `arg_max`."
+    },
+    "latest-c": {
+      "station": "latest",
+      "grade": "okay",
+      "concept": "A recent average",
+      "why": "Close, for something as slow as a disk. But the two machines that stopped have no rows in the last ten minutes, so they vanish from the answer, and you weren’t told. `arg_max` over a longer window would have shown them, with the old time beside them."
+    },
+    "shake-a": {
+      "station": "shake",
+      "grade": "bad",
+      "concept": "A join with no kind",
+      "why": "In SQL, a plain JOIN is an inner join. In KQL, a plain `join` is `innerunique`: it keeps only one row from the left table for each key before matching. Five errors became two, and nothing told you. Always write `kind=`, every time, even when you’re sure."
+    },
+    "shake-b": {
+      "station": "shake",
+      "grade": "okay",
+      "concept": "An inner join, with its kind written down",
+      "why": "Right answer, and writing `kind=inner` is the habit to have. You only needed the list to filter, though, not to bring anything back. `in` is simpler and doesn’t add a second set of columns. Use a join when you want columns from both sides, like the time each machine was last seen."
+    },
+    "shake-c": {
+      "station": "shake",
+      "grade": "good",
+      "concept": "The Handshake, light version: `let` and `in`",
+      "why": "Name the list with `let`, then keep the rows that are `in` it. Microsoft suggests `in` over a join when you’re only filtering by one column. When you do need columns from both tables, use `join kind=inner … on`, with the smaller table first if you can."
+    },
+    "case-a": {
+      "station": "case",
+      "grade": "bad",
+      "concept": "Believing an empty result, again",
+      "why": "It’s the Sieve’s old trick. The value was there in capitals, and `==` minds capitals. “No results” means “nothing matched what you typed.” Glance at a real row first, every time, before you build a story on an empty screen."
+    },
+    "case-b": {
+      "station": "case",
+      "grade": "good",
+      "concept": "`=~` ignores case",
+      "why": "`=~` is “equals, whatever the capitals.” The activity log’s text can arrive in different cases, so Microsoft’s own advice is to compare it this way. `has \"deallocate\"` would have worked too, because `has` already ignores case."
+    },
+    "case-c": {
+      "station": "case",
+      "grade": "okay",
+      "concept": "Lowercasing the column",
+      "why": "It works, and it’s what most people do in other languages. But it changes every row before it compares any of them. `=~` does the same job, faster, with less to type."
+    },
+    "guess-a": {
+      "station": "guess",
+      "grade": "bad",
+      "concept": "Guessing a value",
+      "why": "One guess is never one guess. It’s Completed, then Complete, then Succeeded, then a walk. Even the documentation and the data don’t always agree on the word. The column knows its own values, and it’ll tell you in one line."
+    },
+    "guess-b": {
+      "station": "guess",
+      "grade": "okay",
+      "concept": "Reading them all",
+      "why": "With eight rows, that’s just being practical. `project` is worth knowing too: it picks the columns you want and drops the rest, like SELECT in SQL. With eight thousand rows, ask the column first."
+    },
+    "guess-c": {
+      "station": "guess",
+      "grade": "good",
+      "concept": "Tally a column to see its values",
+      "why": "`summarize count() by` a column is a Glance made out of a Tally. It lists every value that’s really there and how common each one is. (`distinct` gives the list without the counts.) Do it before you filter on any word you didn’t copy from a row."
+    },
+    "diag-a": {
+      "station": "diag",
+      "grade": "bad",
+      "concept": "Waiting for logs nobody asked for",
+      "why": "Resource logs, the ones about what happened inside a service, aren’t collected by default. Without a diagnostic setting there’s nothing on its way. You could wait until the building is a reef."
+    },
+    "diag-b": {
+      "station": "diag",
+      "grade": "okay",
+      "concept": "Using metrics in the meantime",
+      "why": "Good instinct. Platform metrics are collected by themselves, and transactions can be split by response type, so you can see how many requests fail and what sort of failure it is. Metrics won’t tell you who asked or for which file. You still need the diagnostic setting for that."
+    },
+    "diag-c": {
+      "station": "diag",
+      "grade": "good",
+      "concept": "A diagnostic setting sends resource logs",
+      "why": "Three sorts of data, and it’s a favorite exam question. Platform metrics and the activity log are collected automatically. Resource logs need a diagnostic setting that says which logs and where to. To query any of them with KQL, they have to be sent to a Log Analytics workspace. It starts from now, and doesn’t fill in the past."
+    },
+    "type-a": {
+      "station": "type",
+      "grade": "good",
+      "concept": "Convert, then compare",
+      "why": "Text has no “more than,” so make it a number first with `toint()`. When a comparison gets a red line for no clear reason, check the types: `| getschema` lists every column with its type. The other converters work the same way: `tostring()`, `todouble()`, `todatetime()`."
+    },
+    "type-b": {
+      "station": "type",
+      "grade": "okay",
+      "concept": "Listing the values",
+      "why": "It runs, and `in` is the tidy way to say “any of these.” Today it even finds everything, because they’re all 403. But it misses whatever you didn’t think of, such as a 409 or a 503. If the question is a range, ask for a range."
+    },
+    "type-c": {
+      "station": "type",
+      "grade": "bad",
+      "concept": "Making both sides text",
+      "why": "Now both sides match, but KQL doesn’t do “more than” on strings, so there’s still a red line. Quotes are right when you want one exact value: `StatusCode == \"403\"` is fine. For more, less or between, you need a number."
+    },
+    "distinct-a": {
+      "station": "distinct",
+      "grade": "bad",
+      "concept": "Counting the ports as people",
+      "why": "The number after the colon is a port, and it changes with nearly every connection. One caller looks like hundreds. You can only catch this by reading a real row before you count, which is the Glance again, earning its keep."
+    },
+    "distinct-b": {
+      "station": "distinct",
+      "grade": "good",
+      "concept": "`extend` to clean, `dcount` to count",
+      "why": "`extend` adds a column that you work out from the others. Clean the value first, then count it. `count()` is how many rows, and `dcount()` is how many different values. On very large sets `dcount` is a close estimate, which is fine for “one or hundreds?”"
+    },
+    "distinct-c": {
+      "station": "distinct",
+      "grade": "okay",
+      "concept": "A Tally by address",
+      "why": "You’ll see there’s only one address, and you’ll see which one it is, so this answers the director and the next question too. With hundreds of addresses you’d be counting the rows yourself. `dcount` answers “how many different?” directly."
+    },
+    "metric-a": {
+      "station": "metric",
+      "grade": "good",
+      "concept": "Metrics for “right now”",
+      "why": "Metrics are numbers taken at regular times. The platform collects them without being asked, and they’re quick to read, chart and alert on. Logs are records with details in them. If the question is “how much, right now?”, try metrics. If it’s “who, what, or why?”, write a query."
+    },
+    "metric-b": {
+      "station": "metric",
+      "grade": "okay",
+      "concept": "Using logs for a live number",
+      "why": "You know the shape, and it’s good practice. But the reading has to travel to the workspace first, so it’s a little behind, and it only works because an agent is sending that counter. Percentage CPU was already on the Metrics page."
+    },
+    "metric-c": {
+      "station": "metric",
+      "grade": "bad",
+      "concept": "Setting up what you already have",
+      "why": "A virtual machine’s host metrics, such as Percentage CPU, are collected with no setup at all. Diagnostic settings are for sending data somewhere, or for turning on resource logs. What the platform can’t see from outside is things like free memory by process and the event log. Those need the agent."
+    },
+    "anti-a": {
+      "station": "anti",
+      "grade": "okay",
+      "concept": "Left outer, then look for blanks",
+      "why": "This is how you’d do it in SQL, and it gives the right answer. KQL has a word for it: `kind=leftanti`. Do notice that when both tables have a `Computer` column, the right-hand one is renamed `Computer1`."
+    },
+    "anti-b": {
+      "station": "anti",
+      "grade": "bad",
+      "concept": "An inner join to find what’s missing",
+      "why": "An inner join keeps what matches, so the machine you’re looking for is the one it removes. You’re back to comparing lists by eye. When the question has “not,” “missing” or “never” in it, think `leftanti`."
+    },
+    "anti-c": {
+      "station": "anti",
+      "grade": "good",
+      "concept": "`leftanti`: in this list, not in that one",
+      "why": "It returns the left-hand rows that had no match on the right. Machines without counters, accounts without a sign-in, servers without a backup: it’s all one question. The Empty Chair finds what has stopped. This finds what never started."
+    },
+    "dcr-a": {
+      "station": "dcr",
+      "grade": "bad",
+      "concept": "Reinstalling a healthy agent",
+      "why": "A heartbeat means that the agent is running and can reach the workspace. The agent only sends what it’s told to. The same agent with the same instructions will send you the same silence."
+    },
+    "dcr-b": {
+      "station": "dcr",
+      "grade": "good",
+      "concept": "A data collection rule says what to collect",
+      "why": "Azure Monitor Agent collects nothing much until a data collection rule tells it what to gather and where to send it: these counters, those event logs, that workspace. The rule is then associated with machines. Same rule, one more machine, and it shows up in `Perf` like the rest."
+    },
+    "dcr-c": {
+      "station": "dcr",
+      "grade": "okay",
+      "concept": "VM insights",
+      "why": "Useful, and it’s on the exam: ready-made charts of a machine’s performance, set up through a data collection rule of its own. But that isn’t the rule your other machines use, and its log data goes to a different table, `InsightsMetrics`. Your saved `Perf` queries still wouldn’t see feed-01."
+    },
+    "save-a": {
+      "station": "save",
+      "grade": "bad",
+      "concept": "Leaving it in the history",
+      "why": "History is a drawer, not a shelf. It fills with every half-finished attempt, and nobody else can see it. This is the whole reason that KQL feels hard every time: the work gets done, and then it gets lost."
+    },
+    "save-b": {
+      "station": "save",
+      "grade": "good",
+      "concept": "Save to a query pack, named as a question",
+      "why": "Choose Save, then Save as query. The default query pack is fine for most people. Others with access can find it in the Queries window and run it. Name it the way you’ll look for it, as a question. The comment lines tell a stranger which number to change. The stranger will be you."
+    },
+    "save-c": {
+      "station": "save",
+      "grade": "okay",
+      "concept": "Your own notes",
+      "why": "Much better than nothing, and you’ll be glad of them. But your notes aren’t where the empty box is, and your colleagues can’t see them. A saved query is one click from the place where you’ll be stuck."
+    },
+    "alert-a": {
+      "station": "alert",
+      "grade": "okay",
+      "concept": "A dashboard",
+      "why": "Pleasant to have, and it helps people who are already looking. At ten past ten at night, the staff room has a kettle in it and nobody else. A chart waits to be seen. An alert goes and finds someone."
+    },
+    "alert-b": {
+      "station": "alert",
+      "grade": "bad",
+      "concept": "Alerting on total silence",
+      "why": "That’s zero rows from the whole table, so it fires only when every machine is quiet at once. With one machine down, the others keep the table busy and the alert stays asleep. Do the work by `Computer`, and alert when the list of quiet ones isn’t empty."
+    },
+    "alert-c": {
+      "station": "alert",
+      "grade": "good",
+      "concept": "Alert on the Empty Chair",
+      "why": "A good alert query returns rows only when something’s wrong, so the rule is simply “more than zero.” Choose how often it runs and how far back it looks, and split by `Computer` to get one alert each. A machine drops off the list once its last heartbeat is older than that look-back. For plain up or down, Azure also has a VM availability metric."
+    },
+    "action-a": {
+      "station": "action",
+      "grade": "good",
+      "concept": "An action group is who, and how",
+      "why": "The alert rule decides when. The action group decides who hears about it and how: a text, an email, a call, a webhook, a script. Many rules can share one group, so when Marisol gets a new phone, you change it in one place."
+    },
+    "action-b": {
+      "station": "action",
+      "grade": "bad",
+      "concept": "A rule with nobody attached",
+      "why": "The alert would fire, and be listed, and wait politely to be noticed. An alert rule doesn’t tell anyone anything unless an action group is attached, either to the rule or by an alert processing rule."
+    },
+    "action-c": {
+      "station": "action",
+      "grade": "okay",
+      "concept": "One group for every rule",
+      "why": "Everybody gets told, so it works. But it’s the same two people in five groups, and one day somebody will update four of them. Make groups for sets of people, not for alerts."
+    },
+    "mute-a": {
+      "station": "mute",
+      "grade": "okay",
+      "concept": "Turning the rule off and on",
+      "why": "It’s quiet, but there’s no record of what happened in that hour, and it depends on someone remembering at midnight. The night it’s forgotten will be the night that matters. Let a schedule do it."
+    },
+    "mute-b": {
+      "station": "mute",
+      "grade": "bad",
+      "concept": "Removing the person",
+      "why": "Now Thursday is quiet, and so are the other six days. The noise was a problem of time, not of people. Change the hours and leave the crew alone."
+    },
+    "mute-c": {
+      "station": "mute",
+      "grade": "good",
+      "concept": "An alert processing rule",
+      "why": "It works on alerts as they fire. This kind takes the action groups off during a window, once or every week, for whatever resources you choose. The alert still fires and still shows in the portal, but nobody’s phone rings. The other kind does the reverse, and adds an action group to many alerts at once."
+    },
+    "order-a": {
+      "station": "order",
+      "grade": "bad",
+      "concept": "Filtering on a column that’s gone",
+      "why": "After `summarize`, the only columns left are the ones you named: `Reader` and `Refusals`. `TimeGenerated` has gone, so the line fails. If you need to filter on it, do it above the Tally."
+    },
+    "order-b": {
+      "station": "order",
+      "grade": "good",
+      "concept": "Table, window, sieve, tally, podium",
+      "why": "This is the backbone of most of the queries you’ll ever write. Where is it, since when, which ones, how many of each, and which are the worst? Say those five questions out loud and the query nearly types itself."
+    },
+    "order-c": {
+      "station": "order",
+      "grade": "okay",
+      "concept": "Sieve before Window",
+      "why": "It’s the same answer. Putting time first is still the better habit, because it’s the filter that throws away the most data for the least effort, and because you’ll never forget it if it always goes in the same place."
+    },
+    "which-a": {
+      "station": "which",
+      "grade": "okay",
+      "concept": "The Tally, for silence",
+      "why": "It might point you at the right door. But a door that nobody uses has few rows too, and one that died an hour ago after a busy morning still has plenty. Fewest isn’t the same as stopped. Ask when each one last spoke."
+    },
+    "which-b": {
+      "station": "which",
+      "grade": "bad",
+      "concept": "The Tide, for one silent thing",
+      "why": "One quiet reader among twenty hardly dents the total, and if you split the chart into twenty lines, you’re hunting for the one that ends early. The Tide shows how much, over time. For who has stopped, you want the Empty Chair."
+    },
+    "which-c": {
+      "station": "which",
+      "grade": "good",
+      "concept": "The Empty Chair again",
+      "why": "It’s the query you saved, with the names changed: `summarize LastSeen = max(TimeGenerated) by Reader`, then `where LastSeen < ago(30m)`. It’s in the query pack, under the question you gave it. That’s what a pattern is. You learn it once, and recognize it for years."
+    },
+    "again-a": {
+      "station": "again",
+      "grade": "bad",
+      "concept": "One newest row for everybody",
+      "why": "`top 1` is one row in total, for whichever door spoke last. When you hear “for each,” there has to be a `by` somewhere. The latest for each one is `arg_max(TimeGenerated, …) by`."
+    },
+    "again-b": {
+      "station": "again",
+      "grade": "good",
+      "concept": "The Latest: `arg_max` with `by`",
+      "why": "“Now, for each” is this shape, whether it’s disks, batteries, versions or states. Swap `Battery` for `*` if you want the whole row. Add `| where Battery < 20` underneath, and it’s an alert."
+    },
+    "again-c": {
+      "station": "again",
+      "grade": "okay",
+      "concept": "Reading down the list",
+      "why": "You’ll get there, and with six doors it isn’t silly. But you’re doing the `by` in your head, and the door that’s been quiet since Tuesday is a very long way down."
+    },
+    "review-a": {
+      "station": "review",
+      "grade": "bad",
+      "concept": "It runs, so it’s right",
+      "why": "It counts refusals in a thousand arbitrary rows out of three thousand, so the numbers are too small and may change each time. Nothing goes red. The queries that hurt you aren’t the ones that fail. They’re the ones that answer."
+    },
+    "review-b": {
+      "station": "review",
+      "grade": "okay",
+      "concept": "A bigger limit",
+      "why": "Right today. On the day there are a hundred thousand and one rows, it’ll be quietly wrong again, and nobody will know which day that was. A limit doesn’t belong above a count at any size."
+    },
+    "review-c": {
+      "station": "review",
+      "grade": "good",
+      "concept": "Never `take` before you count",
+      "why": "You read it a pipe at a time and asked what was left after each one. That’s the whole skill, for your own queries and everyone else’s. `take` belongs on the end, for looking, and never above a `summarize`."
+    }
+  },
+  "sections": [
+    {
+      "id": "start",
+      "station": "glance",
+      "title": "I’m blinking",
+      "text": [
+        "I’m the cursor. I’m the thin line in the empty box, and I’ve been going on and off at you for four minutes. I don’t mean anything by it. It’s only that people take it personally.",
+        "This is Pelican Point Aquarium, at twenty to midnight. You look after the computers here, which mostly means the ticket printer. Marisol, the night keeper, is on the phone with wet sleeves. The water in Tank 9 is warm, and it shouldn’t be. Tank 9 is Gladys. Gladys is an octopus.",
+        "The answer is in here somewhere. This is Log Analytics, and it speaks a language called KQL, for Kusto. They say it was named after Jacques Cousteau, because it explores an ocean of data. You used it once, in the spring. You were quite good. Then you closed the tab.",
+        "That’s what happens to everybody. So tonight we won’t learn a language. We’ll learn eight shapes, and we’ll meet each of them more than once."
+      ],
+      "choices": [
+        {
+          "text": "Put your hands on the keys.",
+          "to": "glance"
+        }
+      ]
+    },
+    {
+      "id": "glance",
+      "station": "glance",
+      "title": "The first thing you type",
+      "text": [
+        "Here’s all the grammar there is. You name a table. Then you draw a pipe, which is the upright line, and say what to do with what came out. Then another pipe. It reads downward, like water through a filter.",
+        {
+          "code": "TableName\n| do something\n| then do something else",
+          "say": "A table name on the first line. Then a pipe and an instruction. Then another pipe, and another instruction, working on whatever the line above let through."
+        },
+        "Every machine at the aquarium runs an agent, and every minute each agent says “still here.” Those go in a table called `Heartbeat`. That’s all you remember about it. You don’t know what its columns are called. The cooling for Tank 9 is run by a machine named pump-03.",
+        "What do you type first?"
+      ],
+      "choices": [
+        {
+          "text": "Search everything for the machine’s name, and see what turns up.",
+          "code": "search \"pump-03\"",
+          "to": "glance-x",
+          "outcome": "glance-a"
+        },
+        {
+          "text": "Ask the table for any ten rows, just to see what it looks like.",
+          "code": "Heartbeat\n| take 10",
+          "to": "scope",
+          "outcome": "glance-b"
+        },
+        {
+          "text": "Ask for the whole table, newest first, and scroll.",
+          "code": "Heartbeat\n| sort by TimeGenerated desc",
+          "to": "scope",
+          "outcome": "glance-c"
+        }
+      ]
+    },
+    {
+      "id": "glance-x",
+      "station": "glance",
+      "title": "Everything, everywhere",
+      "text": [
+        "I blink for a long time. Then it all arrives at once: heartbeats, counters, a sign-in, an error about a printer. Forty columns wide, and mostly empty.",
+        "Marisol says something to Gladys that isn’t meant for you. You clear the box, name one table, and take ten rows. It’s back before you’ve put the phone down."
+      ],
+      "choices": [
+        {
+          "text": "Look at the ten rows.",
+          "to": "scope"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "station": "scope",
+      "title": "Where you’re standing",
+      "text": [
+        "That was the first shape, and it’s called the Glance. Here’s what it showed you.",
+        {
+          "code": "TimeGenerated   Computer\n6:14:02 PM      pump-03.pelicanpoint.example\n9:02:02 PM      pump-03.pelicanpoint.example\n3:40:02 PM      pump-03.pelicanpoint.example",
+          "say": "Two columns matter: Time Generated, and Computer. In every row, the computer is pump-03, dot, pelican point, dot, example. The times are from all over the day, in no order."
+        },
+        "The times are in no particular order, which is what you asked for. But notice something else: every row is pump-03. There are six machines in this building, and you’d like to see them all.",
+        "You got here by opening pump-03 in the portal and clicking Logs in its menu. What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "Conclude that the other five machines aren’t sending anything, and start with those.",
+          "to": "scope-x",
+          "outcome": "scope-a"
+        },
+        {
+          "text": "Open Logs from the resource group instead, since all six machines live in it.",
+          "to": "window",
+          "outcome": "scope-b"
+        },
+        {
+          "text": "Open Logs from the Log Analytics workspace, where all six machines send their data.",
+          "to": "window",
+          "outcome": "scope-c"
+        }
+      ]
+    },
+    {
+      "id": "scope-x",
+      "station": "scope",
+      "title": "Five healthy machines",
+      "text": [
+        "You ring the ticket office about tickets-01. A cleaner answers. The machine is on, he says, it’s showing a picture of a penguin.",
+        "The top of my window has said `pump-03` the whole time. That’s the scope. You were asking one machine about itself. You go out, and come back in through the workspace."
+      ],
+      "choices": [
+        {
+          "text": "Try again from the workspace.",
+          "to": "window"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "station": "window",
+      "title": "How far back",
+      "text": [
+        "The second shape is the Window. Every table in here has a column called `TimeGenerated`, and every question has a time in it, even when nobody says so out loud.",
+        "“Is it broken?” means now. “Has it been broken?” means some other time, and you have to say which. Marisol last checked the tank at about nine. You want the last three hours, and you’re going to send this query to someone else later.",
+        "Where do you put the time?"
+      ],
+      "choices": [
+        {
+          "text": "In the query, straight after the table name.",
+          "code": "Heartbeat\n| where TimeGenerated > ago(3h)",
+          "to": "sieve",
+          "outcome": "window-a"
+        },
+        {
+          "text": "In the time picker above the box. Set it to the last three hours and leave the query alone.",
+          "to": "sieve",
+          "outcome": "window-b"
+        },
+        {
+          "text": "Nowhere. Ask for a thousand rows, which is bound to cover it.",
+          "code": "Heartbeat\n| take 1000",
+          "to": "window-x",
+          "outcome": "window-c"
+        }
+      ]
+    },
+    {
+      "id": "window-x",
+      "station": "window",
+      "title": "A thousand of something",
+      "text": [
+        "A thousand heartbeats. They’re all perfectly good heartbeats. Some are from noon. You can’t tell what’s missing, because nobody promised you they were next to each other.",
+        "“Is that good?” says Marisol. You say it’s a sample. You put in the `where` line, and the rows line up like children."
+      ],
+      "choices": [
+        {
+          "text": "Pour it through the next pipe.",
+          "to": "sieve"
+        }
+      ]
+    },
+    {
+      "id": "sieve",
+      "station": "sieve",
+      "title": "Nothing found",
+      "text": [
+        "The third shape is the Sieve. It’s a `where` again, but on a value. You want pump-03 and nothing else, so you typed this.",
+        {
+          "code": "Heartbeat\n| where TimeGenerated > ago(3h)\n| where Computer == \"PUMP-03\"",
+          "say": "Heartbeat. Where time generated is within the last three hours. Where computer equals pump-03, in capital letters."
+        },
+        "“No results found.” I’ve seen people lose an evening to those three words. You looked at ten rows a minute ago. What did the names look like?"
+      ],
+      "choices": [
+        {
+          "text": "Believe it. pump-03 has sent nothing for three hours.",
+          "to": "sieve-x",
+          "outcome": "sieve-a"
+        },
+        {
+          "text": "Look for the piece of text anywhere inside the name.",
+          "code": "| where Computer contains \"pump-03\"",
+          "to": "chair",
+          "outcome": "sieve-b"
+        },
+        {
+          "text": "Look for it as a whole word in the name.",
+          "code": "| where Computer has \"pump-03\"",
+          "to": "chair",
+          "outcome": "sieve-c"
+        }
+      ]
+    },
+    {
+      "id": "sieve-x",
+      "station": "sieve",
+      "title": "She was talking all along",
+      "text": [
+        "You tell Marisol the machine’s been dead since before nine. She says that’s odd, because at half past nine she watched it switch the chiller on.",
+        "The machine isn’t called PUMP-03. It’s called pump-03, dot, pelicanpoint, dot, example, in small letters, and `==` is a very literal person. You change it to `has`. There it is, talking away, every minute until ten past ten. Then nothing."
+      ],
+      "choices": [
+        {
+          "text": "Ten past ten. Then nothing.",
+          "to": "chair"
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "station": "chair",
+      "title": "The one who isn’t talking",
+      "text": [
+        "pump-03 stopped at 10:10 PM. Marisol finds the big green lever that runs the chiller by hand, and pulls it. Gladys will be all right. Now there’s time to find out why, which is just as well, because whatever turned it off could do it again.",
+        "Is it only pump-03? You want a list of the machines that have gone quiet. This is the fourth shape, and it’s my favorite. It’s called the Empty Chair. The trouble is that a missing thing doesn’t leave a row. You can’t search for silence."
+      ],
+      "choices": [
+        {
+          "text": "Find the heartbeats that are more than five minutes old.",
+          "code": "Heartbeat\n| where TimeGenerated < ago(5m)\n| distinct Computer",
+          "to": "chair-x",
+          "outcome": "chair-a"
+        },
+        {
+          "text": "Find when each machine last spoke. Then keep the ones where that was too long ago.",
+          "code": "Heartbeat\n| where TimeGenerated > ago(1d)\n| summarize LastSeen = max(TimeGenerated)\n    by Computer\n| where LastSeen < ago(5m)",
+          "to": "tally",
+          "outcome": "chair-b"
+        },
+        {
+          "text": "Count each machine’s heartbeats today, and look for the small numbers.",
+          "code": "Heartbeat\n| where TimeGenerated > ago(1d)\n| summarize Beats = count() by Computer",
+          "to": "tally",
+          "outcome": "chair-c"
+        }
+      ]
+    },
+    {
+      "id": "chair-x",
+      "station": "chair",
+      "title": "Everybody’s guilty",
+      "text": [
+        "It returns all six machines. All six have, at some point in history, said something more than five minutes ago. So have I. So has Gladys.",
+        "You turn it round. When did each one last speak? Then, was that too long ago? Two lines, in that order. It returns two."
+      ],
+      "choices": [
+        {
+          "text": "Two?",
+          "to": "tally"
+        }
+      ]
+    },
+    {
+      "id": "tally",
+      "station": "tally",
+      "title": "Two empty chairs",
+      "text": [
+        {
+          "code": "Computer                         LastSeen\npump-03.pelicanpoint.example     10:10 PM\nlights-01.pelicanpoint.example   10:12 PM",
+          "say": "Two rows. Pump-03 was last seen at ten past ten. Lights-01 was last seen at twelve minutes past ten."
+        },
+        "Marisol goes to look. The jellyfish have been in the dark for ninety minutes. “They seem fine,” she says. “They don’t have a brain.” Two machines, two minutes apart. That isn’t a failure. That’s somebody going down a list.",
+        "The Windows error logs are in a table called `Event`. The fifth shape is the Tally: `summarize`, then a sum, then `by`. If you’ve ever met SQL, it’s GROUP BY with its shoes off. You want the sources that logged more than twenty errors today. Where does the “more than twenty” go?"
+      ],
+      "choices": [
+        {
+          "text": "After the count, in its own line.",
+          "code": "Event\n| where TimeGenerated > ago(1d)\n| where EventLevelName == \"Error\"\n| summarize Errors = count() by Source\n| where Errors > 20",
+          "to": "podium",
+          "outcome": "tally-a"
+        },
+        {
+          "text": "Before the count, with the other filters, where it’ll save work.",
+          "code": "Event\n| where TimeGenerated > ago(1d)\n| where EventLevelName == \"Error\"\n| where count() > 20\n| summarize count() by Source",
+          "to": "tally-x",
+          "outcome": "tally-b"
+        },
+        {
+          "text": "Nowhere. Count them all, sort, and read from the top.",
+          "code": "Event\n| where TimeGenerated > ago(1d)\n| where EventLevelName == \"Error\"\n| summarize Errors = count() by Source\n| sort by Errors desc",
+          "to": "podium",
+          "outcome": "tally-c"
+        }
+      ]
+    },
+    {
+      "id": "tally-x",
+      "station": "tally",
+      "title": "Before the counting",
+      "text": [
+        "I put a red line under `count()`. I’m right to, but I’m not very good at saying why.",
+        "Imagine standing at that line in the query. All you’re holding is a heap of errors. Nobody has counted them yet. You move the test down one pipe, to where the totals are, and the red line goes away."
+      ],
+      "choices": [
+        {
+          "text": "Move it down a pipe.",
+          "to": "podium"
+        }
+      ]
+    },
+    {
+      "id": "podium",
+      "station": "podium",
+      "title": "The noisiest five",
+      "text": [
+        "No single source stands out. The noisiest is the ticket printer’s driver, which has been unwell since March. Marisol would like it noted that she’s been saying so.",
+        "But which machines are noisiest? There’s a row for each one now, with a count beside it, and you’d like the worst five. This shape is a small one that usually rides on the back of the Tally. It’s the Podium. What’s your last line?",
+        {
+          "code": "Event\n| where TimeGenerated > ago(1d)\n| where EventLevelName == \"Error\"\n| summarize Errors = count() by Computer\n| ...",
+          "say": "The query so far. Event, for the last day, where the level is Error. Summarize errors equals count, by computer. Then the last line, which is yours."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Take five.",
+          "code": "| take 5",
+          "to": "podium-x",
+          "outcome": "podium-a"
+        },
+        {
+          "text": "Sort them with the biggest first, and then take five.",
+          "code": "| sort by Errors desc\n| take 5",
+          "to": "units",
+          "outcome": "podium-b"
+        },
+        {
+          "text": "Ask for the top five by the number of errors.",
+          "code": "| top 5 by Errors",
+          "to": "units",
+          "outcome": "podium-c"
+        }
+      ]
+    },
+    {
+      "id": "podium-x",
+      "station": "podium",
+      "title": "Any five",
+      "text": [
+        "It gives you five machines. There are six. The one it left out is tickets-01, which has the printer, which has more errors than all the others put together.",
+        "“Take” didn’t do anything wrong. You said any five. You say `top 5 by Errors`, and there’s the printer, up on the highest step."
+      ],
+      "choices": [
+        {
+          "text": "Leave the printer to its feelings.",
+          "to": "units"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "station": "units",
+      "title": "An average of what?",
+      "text": [
+        "So the errors don’t explain it. Were the two machines struggling before they stopped? Their performance counters are in a table called `Perf`. You average them.",
+        {
+          "code": "Perf\n| where TimeGenerated > ago(1d)\n| summarize avg(CounterValue) by Computer",
+          "say": "Perf. For the last day. Summarize the average of counter value, by computer."
+        },
+        "It says that pump-03 is running at 1,985. You ask me, 1,985 what? I just blink. What went wrong?"
+      ],
+      "choices": [
+        {
+          "text": "There are different counters mixed together. Keep one before averaging it.",
+          "code": "| where CounterName == \"% Processor Time\"\n| where InstanceName == \"_Total\"\n| summarize avg(CounterValue) by Computer",
+          "to": "tide",
+          "outcome": "units-a"
+        },
+        {
+          "text": "It’s an average, so one strange value is dragging it up. Use the maximum.",
+          "code": "| summarize max(CounterValue) by Computer",
+          "to": "units-x",
+          "outcome": "units-b"
+        },
+        {
+          "text": "There are different counters mixed together. Give each one its own row.",
+          "code": "| summarize avg(CounterValue)\n    by Computer, CounterName",
+          "to": "tide",
+          "outcome": "units-c"
+        }
+      ]
+    },
+    {
+      "id": "units-x",
+      "station": "units",
+      "title": "Four thousand and ninety",
+      "text": [
+        "Now it says 4,090. Marisol asks if that’s good. It’s the number of free megabytes of memory, compared with some percentages, and declared the winner.",
+        "You go up a pipe and take a Glance at the rows. There’s a column called `CounterName`. It’s been standing there the whole time with its hand up."
+      ],
+      "choices": [
+        {
+          "text": "Pick one counter.",
+          "to": "tide"
+        }
+      ]
+    },
+    {
+      "id": "tide",
+      "station": "tide",
+      "title": "The shape of an evening",
+      "text": [
+        "One average for a whole day is like one word for the sea. You want the line on the chart: the processor on both machines, through the evening. This is the sixth shape, the Tide. You chop time into slices, do your sum in each slice, and draw it.",
+        "The table is `Perf`, filtered to processor time. How do you slice it?"
+      ],
+      "choices": [
+        {
+          "text": "By time, exactly as it was recorded.",
+          "code": "| summarize avg(CounterValue)\n    by TimeGenerated, Computer\n| render timechart",
+          "to": "tide-x",
+          "outcome": "tide-a"
+        },
+        {
+          "text": "By time in five-minute slices.",
+          "code": "| summarize avg(CounterValue)\n    by bin(TimeGenerated, 5m)\n| render timechart",
+          "to": "latest",
+          "outcome": "tide-b"
+        },
+        {
+          "text": "By time in five-minute slices, and by machine.",
+          "code": "| summarize avg(CounterValue)\n    by bin(TimeGenerated, 5m), Computer\n| render timechart",
+          "to": "latest",
+          "outcome": "tide-c"
+        }
+      ]
+    },
+    {
+      "id": "tide-x",
+      "station": "tide",
+      "title": "Barbed wire",
+      "text": [
+        "I draw it. It looks like barbed wire. There’s a point for every reading that was ever taken, and none of them is an average of anything.",
+        "You put `bin` round the time, like a hand round a mug. Five minutes. The wire softens into two lines. They’re both very low, and very flat, and they both stop."
+      ],
+      "choices": [
+        {
+          "text": "Look at where they stop.",
+          "to": "latest"
+        }
+      ]
+    },
+    {
+      "id": "latest",
+      "station": "latest",
+      "title": "Low, flat, and stopped",
+      "text": [
+        "pump-03 was running at three percent. So was lights-01. They weren’t struggling. They were hardly doing anything: opening a valve now and then, and turning on a lamp. You’d almost think they were idle. Keep hold of that thought.",
+        "While you’re here, Marisol asks whether any machine is out of disk space, because one was, in June, and it was awful. You want each machine’s latest reading of free space on its C drive. This is the seventh shape, the Latest. The rows are already filtered to the right counter. What’s next?"
+      ],
+      "choices": [
+        {
+          "text": "Ask for the row with the newest time, for each machine.",
+          "code": "| summarize arg_max(TimeGenerated, CounterValue)\n    by Computer",
+          "to": "shake",
+          "outcome": "latest-a"
+        },
+        {
+          "text": "Ask for the largest time and the largest value, for each machine.",
+          "code": "| summarize max(TimeGenerated),\n    max(CounterValue) by Computer",
+          "to": "latest-x",
+          "outcome": "latest-b"
+        },
+        {
+          "text": "Average the last ten minutes, for each machine.",
+          "code": "| where TimeGenerated > ago(10m)\n| summarize avg(CounterValue) by Computer",
+          "to": "shake",
+          "outcome": "latest-c"
+        }
+      ]
+    },
+    {
+      "id": "latest-x",
+      "station": "latest",
+      "title": "A very healthy disk",
+      "text": [
+        "Every machine has plenty of space. It’s wonderful news. It’s also from last Tuesday, before the camera footage was copied over.",
+        "You asked for the newest time and the biggest number, and I found you both, and they’d never met. You change it to `arg_max`. feed-01 has nine percent left. You write that down for the morning."
+      ],
+      "choices": [
+        {
+          "text": "Get back to the two that stopped.",
+          "to": "shake"
+        }
+      ]
+    },
+    {
+      "id": "shake",
+      "station": "shake",
+      "title": "Two tables shake hands",
+      "text": [
+        "The eighth shape is the last one, and people are more afraid of it than they need to be. It’s the Handshake. You’ve got a list in one table and the details in another, and you want them introduced.",
+        "The list is the two quiet machines. You can give a list a name with `let`, and end it with a semicolon.",
+        {
+          "code": "let quiet = Heartbeat\n    | where TimeGenerated > ago(1d)\n    | summarize LastSeen = max(TimeGenerated)\n        by Computer\n    | where LastSeen < ago(5m);",
+          "say": "Let quiet equal the Empty Chair query from before, ending in a semicolon. From now on, the word quiet means that list of machines."
+        },
+        "They wrote five errors between them in the last day, and you want to read all five. Which way?"
+      ],
+      "choices": [
+        {
+          "text": "Join the errors to the list, and let it work out how.",
+          "code": "Event\n| where TimeGenerated > ago(1d)\n| where EventLevelName == \"Error\"\n| join (quiet) on Computer",
+          "to": "shake-x",
+          "outcome": "shake-a"
+        },
+        {
+          "text": "Join the errors to the list, and say what kind of join it is.",
+          "code": "Event\n| where TimeGenerated > ago(1d)\n| where EventLevelName == \"Error\"\n| join kind=inner (quiet) on Computer",
+          "to": "case",
+          "outcome": "shake-b"
+        },
+        {
+          "text": "Don’t join at all. Keep the errors whose machine is on the list.",
+          "code": "Event\n| where TimeGenerated > ago(1d)\n| where EventLevelName == \"Error\"\n| where Computer in (\n    (quiet | project Computer))",
+          "to": "case",
+          "outcome": "shake-c"
+        }
+      ]
+    },
+    {
+      "id": "shake-x",
+      "station": "shake",
+      "title": "Two out of five",
+      "text": [
+        "It gives you two errors. One from each machine. It’s so tidy that you nearly believe it.",
+        "There were five. If you don’t say what kind of join you want, I keep one row for each machine on the left, and quietly put the rest back. It’s in the manual. Nobody has ever been glad to find it there. You write `kind=inner`, and all five come in and sit down."
+      ],
+      "choices": [
+        {
+          "text": "Read all five.",
+          "to": "case"
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "station": "case",
+      "title": "The fingerprints",
+      "text": [
+        "Five errors, and they’re all the same: the time server didn’t answer. So the machines didn’t crash. They were told to stop. That’s all eight shapes, by the way. From now on, there aren’t any new ones. They only change their clothes.",
+        "When somebody stops a machine in Azure, it goes in the activity log. Yours is sent to this workspace, in a table called `AzureActivity`. Stopping one properly is called deallocating. You look up the name of the operation, paste it in, and get nothing.",
+        {
+          "code": "AzureActivity\n| where TimeGenerated > ago(6h)\n| where OperationNameValue ==\n    \"Microsoft.Compute/virtualMachines/deallocate/action\"",
+          "say": "Azure Activity, for the last six hours, where operation name value equals Microsoft dot Compute, slash, virtual machines, slash, deallocate, slash, action. The machines’ M is a capital, and so are the first letters of Microsoft and Compute."
+        },
+        "You’ve met this before, in a different hat. What now?"
+      ],
+      "choices": [
+        {
+          "text": "So nobody deallocated anything. The machines must have shut themselves down.",
+          "to": "case-x",
+          "outcome": "case-a"
+        },
+        {
+          "text": "Compare it without caring about capitals.",
+          "code": "| where OperationNameValue =~\n    \"Microsoft.Compute/virtualMachines/deallocate/action\"",
+          "to": "guess",
+          "outcome": "case-b"
+        },
+        {
+          "text": "Turn the column into small letters first, then compare.",
+          "code": "| where tolower(OperationNameValue) ==\n    \"microsoft.compute/virtualmachines/deallocate/action\"",
+          "to": "guess",
+          "outcome": "case-c"
+        }
+      ]
+    },
+    {
+      "id": "case-x",
+      "station": "case",
+      "title": "A haunted building",
+      "text": [
+        "“They turned themselves off,” you say. There’s a pause. “Both of them,” says Marisol. “Two minutes apart.” Something large moves in Tank 9.",
+        "You take a Glance at the table, ten rows. `MICROSOFT.COMPUTE/VIRTUALMACHINES/DEALLOCATE/ACTION`. It’s been shouting the whole time. You change two characters, and the results fill in."
+      ],
+      "choices": [
+        {
+          "text": "Turn on the light.",
+          "to": "guess"
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "station": "guess",
+      "title": "Start, and what else?",
+      "text": [
+        "There are rows now. Several for each machine, because the log records an operation starting and finishing, each on its own line. You only want the ones that finished and worked. The column is `ActivityStatusValue`.",
+        "You don’t remember what it calls that. What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "Type the word it probably is, and see.",
+          "code": "| where ActivityStatusValue == \"Completed\"",
+          "to": "guess-x",
+          "outcome": "guess-a"
+        },
+        {
+          "text": "Don’t filter. Read all the rows and ignore the ones that say they’re starting.",
+          "code": "| project TimeGenerated, Caller,\n    ActivityStatusValue, _ResourceId",
+          "to": "who",
+          "outcome": "guess-b"
+        },
+        {
+          "text": "Ask the column what values it’s got.",
+          "code": "| summarize count() by ActivityStatusValue",
+          "to": "who",
+          "outcome": "guess-c"
+        }
+      ]
+    },
+    {
+      "id": "guess-x",
+      "station": "guess",
+      "title": "Completed. Complete. Done?",
+      "text": [
+        "Nothing. You try “Complete.” You try “Succeeded.” You try it with a small s. I go on, I go off. This is the bit where people decide they’re bad at this. They aren’t. They’re guessing somebody else’s word for something.",
+        "You ask the column instead. It says Start, and it says Success. It doesn’t even make you feel silly about it."
+      ],
+      "choices": [
+        {
+          "text": "Filter on Success.",
+          "to": "who"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "station": "guess",
+      "title": "Gladys is cleared",
+      "text": [
+        {
+          "code": "TimeGenerated  Caller                            Resource\n10:09 PM       night-saver@pelicanpoint.example  pump-03\n10:11 PM       night-saver@pelicanpoint.example  lights-01",
+          "say": "Two rows. At nine minutes past ten, night-saver, at pelican point, deallocated pump-03. At eleven minutes past ten, night-saver deallocated lights-01."
+        },
+        "It wasn’t Gladys. I mention it because there was a feeling in the room. She’s opened a filter before, and she’s been seen near the switches.",
+        "It was a script. Someone set it up this week to save money: every night at ten, turn off any machine that’s been under five percent for an hour. It was doing what it was told. It looked at a machine that keeps an octopus alive, and saw three percent.",
+        "You switch the script off and start both machines. The jellyfish light up without comment. Marisol says goodnight, and then, after a moment, she says it to you as well."
+      ],
+      "choices": [
+        {
+          "text": "Go home. Come back at eight.",
+          "to": "diag"
+        }
+      ]
+    },
+    {
+      "id": "diag",
+      "station": "diag",
+      "title": "No such table",
+      "text": [
+        "Good morning. I’ve been here all night. It’s eight o’clock, a school party of four hundred is coming at ten, and people who bought tickets online can’t open them. The tickets are PDFs, and they’re kept in a storage account.",
+        "You know what to do now. You go for the Glance: `StorageBlobLogs | take 10`. I put a red line under it. As far as this workspace knows, there’s no such table. The storage account has been running for a year."
+      ],
+      "choices": [
+        {
+          "text": "Wait a while. The logs are probably just slow to arrive.",
+          "to": "diag-x",
+          "outcome": "diag-a"
+        },
+        {
+          "text": "Look at the storage account’s metrics, which are already there, and count the failures.",
+          "to": "type",
+          "outcome": "diag-b"
+        },
+        {
+          "text": "Add a diagnostic setting to the blob service, and send its logs to this workspace.",
+          "to": "type",
+          "outcome": "diag-c"
+        }
+      ]
+    },
+    {
+      "id": "diag-x",
+      "station": "diag",
+      "title": "Still nothing",
+      "text": [
+        "Ten minutes. I blink about six hundred times. A teacher rings to ask if there’s somewhere to put forty wet coats.",
+        "There’s nothing on the way, because nobody ever asked for it. You open the storage account, find Diagnostic settings, choose the blob service, and tick the box for this workspace. It takes a minute to do. It’d have been nice to have a year of it."
+      ],
+      "choices": [
+        {
+          "text": "Give it something to log.",
+          "to": "type"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "station": "type",
+      "title": "Four hundred and up",
+      "text": [
+        "With the setting in place, the rows start to come in. It can take a while the first time, up to ninety minutes, but it’s kind to us today. You Glance. Every request has a `StatusCode`. 200 means it went well. Anything from 400 up means it didn’t.",
+        "You want everything that didn’t, so you ask for 400 or more. I underline it in red.",
+        {
+          "code": "StorageBlobLogs\n| where TimeGenerated > ago(1h)\n| where StatusCode >= 400",
+          "say": "Storage Blob Logs, for the last hour, where status code is greater than or equal to four hundred, written as a number."
+        },
+        "I don’t like comparing those two things, I say, and I’m vague about why. You ask me for the table’s columns with `| getschema`, and there it is: `StatusCode` is a string. It’s text that looks like a number. What do you change?"
+      ],
+      "choices": [
+        {
+          "text": "Turn the column into a number, and then compare it.",
+          "code": "| where toint(StatusCode) >= 400",
+          "to": "distinct",
+          "outcome": "type-a"
+        },
+        {
+          "text": "List the codes you can think of, as text.",
+          "code": "| where StatusCode in (\"400\", \"403\", \"404\")",
+          "to": "distinct",
+          "outcome": "type-b"
+        },
+        {
+          "text": "Put quotes round the 400, so that both sides are text.",
+          "code": "| where StatusCode >= \"400\"",
+          "to": "type-x",
+          "outcome": "type-c"
+        }
+      ]
+    },
+    {
+      "id": "type-x",
+      "station": "type",
+      "title": "Is “cat” more than “dog”?",
+      "text": [
+        "Another red line. You’ve asked me whether one word is more than another word. I’m a cursor. I wouldn’t know.",
+        "The quotes were half right: it is text. But “or more” is a question for numbers. You wrap the column in `toint()`, and nine hundred rows come in, every one of them a 403. That’s the code for “I know what you want, and no.”"
+      ],
+      "choices": [
+        {
+          "text": "Count the refused.",
+          "to": "distinct"
+        }
+      ]
+    },
+    {
+      "id": "distinct",
+      "station": "distinct",
+      "title": "Nine hundred strangers",
+      "text": [
+        "There are 900 failures in the last hour, all of them 403, which means refused. The director would like to know if we’re being hacked. She’s standing behind you, which I know because you’ve started typing better.",
+        "So who’s asking? If it’s hundreds of different addresses, that’s one kind of morning. If it’s one, it’s another. Here’s a row.",
+        {
+          "code": "CallerIpAddress     StatusCode  StatusText\n10.40.2.6:49817     403         AuthenticationFailed",
+          "say": "The caller I P address is ten, forty, two, six, then a colon, then forty-nine thousand, eight hundred and seventeen. The status code is four hundred and three. The status text is Authentication Failed."
+        },
+        "How do you count the different callers?"
+      ],
+      "choices": [
+        {
+          "text": "Count the different values in the address column.",
+          "code": "| summarize dcount(CallerIpAddress)",
+          "to": "distinct-x",
+          "outcome": "distinct-a"
+        },
+        {
+          "text": "Cut off everything after the colon, and count the different values of what’s left.",
+          "code": "| extend Ip = tostring(\n    split(CallerIpAddress, \":\")[0])\n| summarize dcount(Ip)",
+          "to": "metric",
+          "outcome": "distinct-b"
+        },
+        {
+          "text": "Cut off everything after the colon, and tally how many refusals each address got.",
+          "code": "| extend Ip = tostring(\n    split(CallerIpAddress, \":\")[0])\n| summarize count() by Ip",
+          "to": "metric",
+          "outcome": "distinct-c"
+        }
+      ]
+    },
+    {
+      "id": "distinct-x",
+      "station": "distinct",
+      "title": "We are under attack",
+      "text": [
+        "“Nine hundred,” you say, “different addresses.” The director says a word that the school party mustn’t hear, and reaches for the phone that rings the insurance people.",
+        "Then you see the colon. `10.40.2.6:49817`. `10.40.2.6:49818`. That’s not nine hundred strangers. That’s one person, knocking nine hundred times. You cut the ends off and count again. One."
+      ],
+      "choices": [
+        {
+          "text": "Tell her it’s one.",
+          "to": "metric"
+        }
+      ]
+    },
+    {
+      "id": "metric",
+      "station": "metric",
+      "title": "The caller is inside the building",
+      "text": [
+        "It’s one address, and it’s ours. 10.40.2.6 is tickets-01. The night-saver person also changed the storage account’s keys this week, to be tidy, and nobody told the ticket server. You give it the new key. The PDFs open. Four hundred children are let in, and the noise begins.",
+        "The ticket server’s now very popular. The director wants to know if its processor is coping, right now, this minute. What’s the quickest honest answer?"
+      ],
+      "choices": [
+        {
+          "text": "Metrics, in the machine’s own menu. Choose Percentage CPU.",
+          "to": "anti",
+          "outcome": "metric-a"
+        },
+        {
+          "text": "A log query on `Perf`, with the Tide.",
+          "to": "anti",
+          "outcome": "metric-b"
+        },
+        {
+          "text": "Add a diagnostic setting to the machine first, so that its CPU starts being collected.",
+          "to": "metric-x",
+          "outcome": "metric-c"
+        }
+      ]
+    },
+    {
+      "id": "metric-x",
+      "station": "metric",
+      "title": "A form for the weather",
+      "text": [
+        "The director watches you fill in a page of settings. She asks, politely, whether the number is nearly ready. It’s been ready since the machine was built.",
+        "You click Metrics. Percentage CPU. There’s a line, and it’s at forty-one percent, and it’s in no trouble at all."
+      ],
+      "choices": [
+        {
+          "text": "Let her go back to the penguins.",
+          "to": "anti"
+        }
+      ]
+    },
+    {
+      "id": "anti",
+      "station": "anti",
+      "title": "The one who isn’t in the picture",
+      "text": [
+        "It’s quiet for a minute. You’re looking at last night’s chart again, and you count the lines. Five. There are six machines. One of them has a heartbeat, but it isn’t sending any processor readings.",
+        "This is the Handshake, turned inside out. You want the machines that are in the first list and not in the second.",
+        {
+          "code": "let measured = Perf\n    | where TimeGenerated > ago(1h)\n    | where CounterName == \"% Processor Time\"\n    | distinct Computer;\nHeartbeat\n| where TimeGenerated > ago(1h)\n| distinct Computer\n| ...",
+          "say": "Let measured equal the different computers in Perf over the last hour that sent processor time. Then, Heartbeat, for the last hour, distinct computer. Then one more line, which is yours."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Join them, keeping every machine on the left, then look for the blanks on the right.",
+          "code": "| join kind=leftouter measured on Computer\n| where isempty(Computer1)",
+          "to": "dcr",
+          "outcome": "anti-a"
+        },
+        {
+          "text": "Join them, keeping the machines that are in both, and see who’s missing.",
+          "code": "| join kind=inner measured on Computer",
+          "to": "anti-x",
+          "outcome": "anti-b"
+        },
+        {
+          "text": "Join them, keeping only the machines on the left that found no match.",
+          "code": "| join kind=leftanti measured on Computer",
+          "to": "dcr",
+          "outcome": "anti-c"
+        }
+      ]
+    },
+    {
+      "id": "anti-x",
+      "station": "anti",
+      "title": "Five friends",
+      "text": [
+        "It gives you five machines, all of whom are present and well. You read the names out. Then you count on your fingers for the sixth.",
+        "You asked who was in both. The one you want is the one who isn’t. You change one word to `leftanti`, and there’s a single row, looking a bit surprised to be noticed."
+      ],
+      "choices": [
+        {
+          "text": "Who is it?",
+          "to": "dcr"
+        }
+      ]
+    },
+    {
+      "id": "dcr",
+      "station": "dcr",
+      "title": "A heartbeat and nothing else",
+      "text": [
+        "It’s feed-01. That’s the one that measures out the fish. It has the agent, and the agent’s alive, because it says so every minute. It just isn’t sending any counters, and you’d like it to send the same ones the others do, into `Perf`.",
+        "What does it need?"
+      ],
+      "choices": [
+        {
+          "text": "A new agent. Uninstall this one and put it on again.",
+          "to": "dcr-x",
+          "outcome": "dcr-a"
+        },
+        {
+          "text": "Its place on the list. Associate it with the data collection rule that the other machines use.",
+          "to": "save",
+          "outcome": "dcr-b"
+        },
+        {
+          "text": "VM insights. Turn it on for that machine.",
+          "to": "save",
+          "outcome": "dcr-c"
+        }
+      ]
+    },
+    {
+      "id": "dcr-x",
+      "station": "dcr",
+      "title": "A brand-new silence",
+      "text": [
+        "You take the agent off. The heartbeat stops. You put it on again. The heartbeat starts. No counters.",
+        "It isn’t broken. It’s waiting to be told. You find the data collection rule, open its list of resources, and add feed-01 at the bottom. In a few minutes there are six lines on the chart. The sixth has nine percent of its disk left, and you’d forgotten about that."
+      ],
+      "choices": [
+        {
+          "text": "Clear some space on the disk.",
+          "to": "save"
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "station": "save",
+      "title": "Before you close the tab",
+      "text": [
+        "It’s nearly noon. You’ve got three queries that work, and you understand them. You feel wonderful. I’ve seen that face before. I saw it in the spring.",
+        "You won’t do this again for months. The person who comes back won’t be you. It’ll be somebody with your name who’s forgotten everything. What do you leave for them?"
+      ],
+      "choices": [
+        {
+          "text": "Nothing. It’s all in the query history, and it makes sense now.",
+          "to": "save-x",
+          "outcome": "save-a"
+        },
+        {
+          "text": "Save them to the query pack, named as questions, with a comment on the first line.",
+          "code": "// Which machines have stopped reporting?\n// Change 5m to how long is too long.\nHeartbeat\n| where TimeGenerated > ago(1d)\n| summarize LastSeen = max(TimeGenerated)\n    by Computer\n| where LastSeen < ago(5m)",
+          "to": "alert",
+          "outcome": "save-b"
+        },
+        {
+          "text": "Paste them into your own notes, with the date.",
+          "to": "alert",
+          "outcome": "save-c"
+        }
+      ]
+    },
+    {
+      "id": "save-x",
+      "station": "save",
+      "title": "A letter to nobody",
+      "text": [
+        "You reach for the corner of the tab. I don’t usually do this, but I stop blinking.",
+        "You look at me. I look at you. You go back, choose Save, and call it “Which machines have stopped reporting?” You put a comment on the top line. That’s a kind thing to do for someone you haven’t met yet."
+      ],
+      "choices": [
+        {
+          "text": "Start blinking again, please.",
+          "to": "alert"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "station": "alert",
+      "title": "While everyone’s asleep",
+      "text": [
+        "Marisol comes in early, to look at the tank. She puts one hand flat on the glass, and an arm comes up and puts itself against the other side. Then she says that next time, she’d rather not be the alarm.",
+        "That’s fair. You want Azure to notice when any machine goes quiet. What do you build?"
+      ],
+      "choices": [
+        {
+          "text": "A dashboard with the Empty Chair on it, on the screen in the staff room.",
+          "to": "action",
+          "outcome": "alert-a"
+        },
+        {
+          "text": "A log search alert that fires when the `Heartbeat` table returns no rows at all.",
+          "code": "Heartbeat\n// alert when: number of rows = 0",
+          "to": "alert-x",
+          "outcome": "alert-b"
+        },
+        {
+          "text": "A log search alert that runs the Empty Chair, and fires when it returns any rows.",
+          "code": "Heartbeat\n| summarize LastSeen = max(TimeGenerated)\n    by Computer\n| where LastSeen < ago(10m)\n// alert when: number of rows > 0",
+          "to": "action",
+          "outcome": "alert-c"
+        }
+      ]
+    },
+    {
+      "id": "alert-x",
+      "station": "alert",
+      "title": "The sound of five machines",
+      "text": [
+        "You test it. You stop lights-01 and wait. The jellyfish go dark again, and bear it well. Nothing fires. Nothing will. The other five machines are chatting away, so the table’s never empty.",
+        "You’ve built an alarm for the end of the world. You swap in the Empty Chair, and fire when there’s more than nothing in the list. This time it goes off."
+      ],
+      "choices": [
+        {
+          "text": "But who hears it?",
+          "to": "action"
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "station": "action",
+      "title": "If an alert fires in the forest",
+      "text": [
+        "The rule works. It fires, it’s in the portal, and it’s got a small red mark. At night, nobody’s in the portal. The alert has to reach Marisol’s phone, and yours, and next week you’ll be adding four more alerts that should do the same."
+      ],
+      "choices": [
+        {
+          "text": "Make an action group with both phones and an email address in it, and attach it to the rule.",
+          "to": "mute",
+          "outcome": "action-a"
+        },
+        {
+          "text": "Put the phone numbers in the query, as a comment, so whoever sees it knows who to call.",
+          "to": "action-x",
+          "outcome": "action-b"
+        },
+        {
+          "text": "Make a new action group for each alert rule, so they can’t affect each other.",
+          "to": "mute",
+          "outcome": "action-c"
+        }
+      ]
+    },
+    {
+      "id": "action-x",
+      "station": "action",
+      "title": "A comment in the dark",
+      "text": [
+        "At 2 AM, in a test, it fires. It’s beautiful. There’s a comment in the query that says “ring Marisol.” Nobody reads it, because Marisol, who’d have read it, hasn’t been rung.",
+        "You make an action group. Two phones, one email. You give it a name that’s about people: Night Crew. Somewhere in the building, a phone buzzes against a bucket."
+      ],
+      "choices": [
+        {
+          "text": "That’s her.",
+          "to": "mute"
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "station": "mute",
+      "title": "Thursdays, eleven till midnight",
+      "text": [
+        "One more thing. On Thursdays, from eleven to midnight, every machine is patched and restarted. All of them will go quiet, and all of them will text Marisol. By the third Thursday she’ll have stopped reading them. That’s how alarms die.",
+        "You’d still like a record that they fired. What do you do about Thursdays?"
+      ],
+      "choices": [
+        {
+          "text": "Turn the alert rule off on Thursday evening, and turn it on again afterward.",
+          "to": "months",
+          "outcome": "mute-a"
+        },
+        {
+          "text": "Take Marisol out of the action group.",
+          "to": "mute-x",
+          "outcome": "mute-b"
+        },
+        {
+          "text": "Add an alert processing rule that suppresses notifications in that hour, every week.",
+          "to": "months",
+          "outcome": "mute-c"
+        }
+      ]
+    },
+    {
+      "id": "mute-x",
+      "station": "mute",
+      "title": "A very quiet week",
+      "text": [
+        "Thursday’s peaceful. So is Friday. On Saturday the seal pool’s pump stops for an hour, and nobody hears about it, except the seals, who are very clear.",
+        "You put her back. Then you add an alert processing rule: suppress, weekly, Thursday, eleven until midnight. That was the thing you meant."
+      ],
+      "choices": [
+        {
+          "text": "Close the tab.",
+          "to": "months"
+        }
+      ]
+    },
+    {
+      "id": "months",
+      "station": "order",
+      "title": "Hello again",
+      "text": [
+        "It’s been three months. You’ve been doing other things. I’ve been here, on and off.",
+        "There are new locks on the staff doors, with a little reader by each one, and somebody’s been standing outside in the rain. You open the box. It’s empty. You’ve forgotten all of it, haven’t you? I can tell by the way you’re holding the mouse.",
+        "But look at your hands. They’ve typed `DoorReads_CL`, which is the name of the new table, and then a pipe, and then `take 10`. Nobody told you to do that.",
+        {
+          "code": "TimeGenerated   Reader       Result    Battery\n8:01:14 AM      seal-gate    Refused   71\n8:01:02 AM      staff-door   Opened    88\n8:00:40 AM      seal-gate    CheckIn   71",
+          "say": "Four columns. Time Generated, Reader, Result, and Battery. The seal gate refused someone just after eight, with its battery at seventy-one. The staff door opened. The seal gate also has a row that says Check In."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Oh. I know this.",
+          "to": "order"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "station": "order",
+      "title": "Put them in order",
+      "text": [
+        "First question. Which five readers refused the most people in the last day? You know the pieces: a Window, a Sieve, a Tally and a Podium. I’ve got them here in three different orders. No help this time. Which one?"
+      ],
+      "choices": [
+        {
+          "text": "Table, tally, window, podium.",
+          "code": "DoorReads_CL\n| where Result == \"Refused\"\n| summarize Refusals = count() by Reader\n| where TimeGenerated > ago(1d)\n| top 5 by Refusals",
+          "to": "order-x",
+          "outcome": "order-a"
+        },
+        {
+          "text": "Table, window, sieve, tally, podium.",
+          "code": "DoorReads_CL\n| where TimeGenerated > ago(1d)\n| where Result == \"Refused\"\n| summarize Refusals = count() by Reader\n| top 5 by Refusals",
+          "to": "which",
+          "outcome": "order-b"
+        },
+        {
+          "text": "Table, sieve, window, tally, podium.",
+          "code": "DoorReads_CL\n| where Result == \"Refused\"\n| where TimeGenerated > ago(1d)\n| summarize Refusals = count() by Reader\n| top 5 by Refusals",
+          "to": "which",
+          "outcome": "order-c"
+        }
+      ]
+    },
+    {
+      "id": "order-x",
+      "station": "order",
+      "title": "Where did the time go?",
+      "text": [
+        "I underline `TimeGenerated`. I’ve never heard of it, I say. You had it a moment ago. You summarized it away: after a Tally, you’re left with the reader and the number, and that’s all.",
+        "You pick the line up and put it back under the table’s name, where it lives. The seal gate comes first, with 41 refusals. The new volunteer’s been using her library card."
+      ],
+      "choices": [
+        {
+          "text": "Give her a badge.",
+          "to": "which"
+        }
+      ]
+    },
+    {
+      "id": "which",
+      "station": "which",
+      "title": "Pick the shape",
+      "text": [
+        "Second question. Each reader sends a `CheckIn` row every ten minutes, whether or not anyone uses the door. The fish kitchen’s door has been wedged open with a bucket, and nobody knows since when. Have any readers stopped working?",
+        "I won’t show you code. Just tell me the shape."
+      ],
+      "choices": [
+        {
+          "text": "The Tally. Count each door’s rows today, and see which has the fewest.",
+          "to": "again",
+          "outcome": "which-a"
+        },
+        {
+          "text": "The Tide. Chart all the rows by the hour, and look for a dip.",
+          "to": "which-x",
+          "outcome": "which-b"
+        },
+        {
+          "text": "The Empty Chair. Find each reader’s last row, and keep the ones that are too old.",
+          "to": "again",
+          "outcome": "which-c"
+        }
+      ]
+    },
+    {
+      "id": "which-x",
+      "station": "which",
+      "title": "A very gentle dip",
+      "text": [
+        "I draw you the tide of doors. It goes up at eight and down at six. Somewhere in there, one door has stopped speaking, and nineteen others are covering for it.",
+        "You say the question again, slowly. Who has stopped? Your hands go to the Queries window. “Which machines have stopped reporting?” You wrote that. You change `Computer` to `Reader`. The fish kitchen, since Tuesday."
+      ],
+      "choices": [
+        {
+          "text": "Move the bucket.",
+          "to": "again"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "station": "again",
+      "title": "How are the batteries?",
+      "text": [
+        "Third question. The readers run on batteries, and every row carries the level. You want one line for each reader, with its level now."
+      ],
+      "choices": [
+        {
+          "text": "The newest row in the table.",
+          "code": "DoorReads_CL\n| where TimeGenerated > ago(1d)\n| top 1 by TimeGenerated",
+          "to": "again-x",
+          "outcome": "again-a"
+        },
+        {
+          "text": "The newest row for each reader.",
+          "code": "DoorReads_CL\n| where TimeGenerated > ago(1d)\n| summarize arg_max(TimeGenerated, Battery)\n    by Reader",
+          "to": "review",
+          "outcome": "again-b"
+        },
+        {
+          "text": "All the rows, newest first, and read down until you’ve seen every door.",
+          "code": "DoorReads_CL\n| where TimeGenerated > ago(1d)\n| project TimeGenerated, Reader, Battery\n| sort by TimeGenerated desc",
+          "to": "review",
+          "outcome": "again-c"
+        }
+      ]
+    },
+    {
+      "id": "again-x",
+      "station": "again",
+      "title": "One door’s opinion",
+      "text": [
+        "The staff door has 88 percent. Splendid. You ask about the other nineteen, and I haven’t got them. You asked for one row.",
+        "“For each,” you say to yourself, and then your hands do it: `arg_max`, time, battery, `by Reader`. The seal gate’s on eleven percent, so you send someone out with batteries and a fish."
+      ],
+      "choices": [
+        {
+          "text": "One more.",
+          "to": "review"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "station": "review",
+      "title": "Somebody else’s query",
+      "text": [
+        "The last one isn’t yours. A new colleague has saved a query called “Refusals by reader, today,” and the director’s been quoting it in meetings. Would you look it over?",
+        {
+          "code": "DoorReads_CL\n| where TimeGenerated > ago(1d)\n| take 1000\n| where Result == \"Refused\"\n| summarize Refusals = count() by Reader",
+          "say": "Door Reads, for the last day. Take one thousand. Where result equals refused. Summarize refusals equals count, by reader."
+        },
+        "It runs. It gives numbers. The readers send about three thousand rows a day. Read it one pipe at a time. What do you say?"
+      ],
+      "choices": [
+        {
+          "text": "“It’s fine. The shapes are all there, and it gives an answer.”",
+          "to": "review-x",
+          "outcome": "review-a"
+        },
+        {
+          "text": "“The limit’s too low. Raise it to a hundred thousand.”",
+          "code": "| take 100000",
+          "to": "final",
+          "outcome": "review-b"
+        },
+        {
+          "text": "“Take out the `take`. It throws rows away before you’ve counted them.”",
+          "to": "final",
+          "outcome": "review-c"
+        }
+      ]
+    },
+    {
+      "id": "review-x",
+      "station": "review",
+      "title": "A smaller truth",
+      "text": [
+        "On Monday the director says refusals are down by two thirds. She thanks everybody. There’s cake. You’re holding a piece of it when you see the `take`.",
+        "A thousand rows, any thousand, and only then the counting. You take the line out. The number triples. You tell her yourself, and you bring her some cake."
+      ],
+      "choices": [
+        {
+          "text": "Finish the cake.",
+          "to": "final"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Off, and on",
+      "final": true,
+      "text": [
+        "That’s everything. Here are the eight, small enough to stick on the edge of a screen. If you ever forget the lot, start with the first one. It’ll remind you of the others.",
+        {
+          "code": "// 1 The Glance: what does it look like?\nT | take 10\n\n// 2 The Window: since when?\n| where TimeGenerated > ago(1h)\n\n// 3 The Sieve: which ones?\n| where Computer has \"pump\"\n\n// 4 The Empty Chair: who has stopped?\n| summarize Last = max(TimeGenerated)\n    by Computer\n| where Last < ago(5m)\n\n// 5 The Tally: how many of each?\n| summarize N = count() by Computer\n| top 5 by N\n\n// 6 The Tide: how much, over time?\n| summarize avg(V)\n    by bin(TimeGenerated, 5m), Computer\n| render timechart\n\n// 7 The Latest: what is each one now?\n| summarize arg_max(TimeGenerated, *)\n    by Computer\n\n// 8 The Handshake: who’s in both?\n| join kind=inner (Other) on Computer\n// or in this one and not in that one?\n| join kind=leftanti (Other) on Computer",
+          "say": "One, the Glance. Take ten. Two, the Window. Where time generated is greater than ago, one hour. Three, the Sieve. Where a column has a word. Four, the Empty Chair. Summarize the max of time, by something, then keep the ones that are too old. Five, the Tally. Summarize count, by something, and top five if you want the worst. Six, the Tide. Summarize an average by bin of time, and render a time chart. Seven, the Latest. Summarize arg max of time, by something. Eight, the Handshake. Join, and always say the kind."
+        },
+        "You didn’t learn a language. You learned to ask eight questions, and that no answer isn’t the same as no. Marisol’s at the tank. She says there’s something you should see."
+      ]
+    },
+    {
+      "id": "end-a",
+      "title": "Fluent, underwater",
+      "ending": {
+        "min": 66
+      },
+      "text": [
+        "It’s Gladys. She’s holding something up against the glass, in two arms, the way you’d hold up a drawing. It’s the night-saver person’s badge. It’s been missing since the week it all happened. Nobody’s going to ask her how she got it.",
+        "You read a table before you trusted it, and you read somebody else’s query one pipe at a time. That’s not remembering commands. That’s knowing what you’re looking at. When the exam shows you four queries that nearly do the same thing, go down the pipes and ask what’s left after each one.",
+        "You can close the tab. I’ll be here, going on and off. I’m not waiting for anything in particular. But if you come back, you’ll know what to type."
+      ]
+    },
+    {
+      "id": "end-b",
+      "title": "Treading water nicely",
+      "ending": {
+        "min": 38
+      },
+      "text": [
+        "It’s Gladys. She’s taken the lid off her puzzle box, eaten the crab, and put the lid back on. She did it in more moves than she needed. She doesn’t seem to mind.",
+        "You’ve got the shapes. A few of them slipped when they came back in different clothes. Look down your debrief for the ones that cost you, and see if they’re from the same family: is it reading an empty result, or the order of the pipes, or picking the shape? Whichever comes up twice, say its question out loud, and play again in a day or two.",
+        "I’ll be here. I’m very reliable. It’s half of what I do."
+      ]
+    },
+    {
+      "id": "end-c",
+      "title": "Holding the side",
+      "ending": {
+        "min": 12
+      },
+      "text": [
+        "It’s Gladys, asleep, with one arm round the thermometer. She’s turned the color of the rocks. The water’s cold, and she’s all right.",
+        "So are you. Everybody’s first time through is mostly red lines and empty screens. Don’t try to hold all eight. Take three: the Glance, the Window and the Tally. You can answer more than half of what you’ll ever be asked with those. Turn Coach mode on, and go round again.",
+        "I’ll blink more slowly this time."
+      ]
+    },
+    {
+      "id": "end-d",
+      "title": "No results found",
+      "ending": {
+        "min": -999
+      },
+      "text": [
+        "It’s Gladys. She’s looking at you with one eye, sideways. She learned to open jars by failing to open jars. Nobody wrote down how many.",
+        "You know what “no results” means by now. It doesn’t mean there’s nothing there. It means the question needs changing a little. Turn on Coach mode, so that the reasons sit beside the choices, and start with one thing: name a table, draw a pipe, take ten.",
+        "The box is empty. That’s all right. It’s how all of them started. Whenever you’re ready."
+      ]
+    }
+  ]
+}

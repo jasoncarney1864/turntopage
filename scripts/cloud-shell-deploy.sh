@@ -23,6 +23,15 @@ echo "== Narrating $BOOK"
 az account set --subscription TurnToPage
 SPEECH_KEY=$(az cognitiveservices account keys list -n turntopage-speech -g rg-turntopage --query key1 -o tsv)
 SPEECH_REGION=westus2 SPEECH_KEY=$SPEECH_KEY node scripts/audio.mjs --book "$BOOK" --voice "$VOICE"
+# A book can be live with narration that never reached GitHub. The deploy replaces the whole site, so
+# without this its Listen button would disappear.
+NARRATED=("audio/$BOOK")
+for f in books/*.json; do
+  id=$(basename "$f" .json)
+  [ ! -f "audio/$id/manifest.json" ] || continue
+  NARRATED+=("audio/$id")
+  SPEECH_REGION=westus2 SPEECH_KEY=$SPEECH_KEY node scripts/audio.mjs --book "$id" --voice "$VOICE"
+done
 
 echo "== Building"
 node scripts/check.mjs
@@ -51,7 +60,7 @@ export SWA_CLI_DEPLOYMENT_TOKEN
 (cd "$HOME" && npx -y @azure/static-web-apps-cli deploy "$ROOT/dist" --env production) # the CLI must run outside the site folder
 
 echo "== Saving the narration to GitHub"
-git add "audio/$BOOK"
+git add "${NARRATED[@]}"
 git diff --cached --quiet || git -c user.name=jasoncarney1864 -c user.email=jasoncarney1864@users.noreply.github.com commit -qm "Add narration for $BOOK"
 gh auth setup-git 2>/dev/null || true
 if GIT_TERMINAL_PROMPT=0 git push -q; then echo "ALL DONE: $LIVE/$BOOK/"
