@@ -1,0 +1,2447 @@
+{
+  "id": "room-255",
+  "exam": "fundamentals",
+  "vendor": "Networking",
+  "title": "Nobody Stays in Room 255",
+  "tagline": "The networking everybody guesses at, worked out over one night in a hotel.",
+  "blurb": "It’s your first night as manager of a very large hotel. The network keeper has eloped, a hundred lighthouse keepers arrive at seven, and a voice on the house phone won’t let you guess. Subnets, switches, routes, NAT and access lists, at the level of an associate network engineer’s exam.",
+  "mapLabel": "Route map of your networking decisions",
+  "icon": "key",
+  "factCheck": "An original study story on vendor-neutral networking fundamentals, at about the level of an associate network certification. The Grand Perpetual Hotel and everyone in it are invented. Standards such as 802.1Q, OSPF, VRRP, TCP and RFC 5952 behave as described; defaults such as administrative distances follow common router software and can differ by maker. Azure comparisons checked against Microsoft Learn in December 2026. It is a companion to Packets for Pilots, which covers the networking on Microsoft’s AZ-104 exam.",
+  "printSeed": 20261228,
+  "theme": {
+    "line": [
+      "#8a3b5c",
+      "#e79ab8"
+    ],
+    "band": [
+      "#6f2c49",
+      "#3a1626"
+    ]
+  },
+  "points": {
+    "good": 3,
+    "okay": 1,
+    "bad": -2
+  },
+  "stations": [
+    {
+      "id": "step",
+      "label": "The step",
+      "act": "The floors",
+      "short": "Step"
+    },
+    {
+      "id": "local",
+      "label": "My floor or not",
+      "act": "The floors",
+      "short": "Local"
+    },
+    {
+      "id": "envelope",
+      "label": "Two addresses",
+      "act": "The floors",
+      "short": "Envelope"
+    },
+    {
+      "id": "mask",
+      "label": "The wrong mask",
+      "act": "The floors",
+      "short": "Mask"
+    },
+    {
+      "id": "carve",
+      "label": "Carving a range",
+      "act": "The floors",
+      "short": "Carve"
+    },
+    {
+      "id": "wide",
+      "label": "The wall moves left",
+      "act": "The floors",
+      "short": "Wide"
+    },
+    {
+      "id": "learn",
+      "label": "How a switch learns",
+      "act": "The corridors",
+      "short": "Learn"
+    },
+    {
+      "id": "vlan",
+      "label": "VLANs",
+      "act": "The corridors",
+      "short": "VLAN"
+    },
+    {
+      "id": "trunk",
+      "label": "Trunks",
+      "act": "The corridors",
+      "short": "Trunk"
+    },
+    {
+      "id": "between",
+      "label": "Between VLANs",
+      "act": "The corridors",
+      "short": "Between"
+    },
+    {
+      "id": "loop",
+      "label": "Loops",
+      "act": "The corridors",
+      "short": "Loop"
+    },
+    {
+      "id": "bundle",
+      "label": "Bundled links",
+      "act": "The corridors",
+      "short": "Bundle"
+    },
+    {
+      "id": "duplex",
+      "label": "Duplex mismatch",
+      "act": "The corridors",
+      "short": "Duplex"
+    },
+    {
+      "id": "match",
+      "label": "Which sign wins",
+      "act": "The stairs",
+      "short": "Match"
+    },
+    {
+      "id": "neighbor",
+      "label": "Routers that gossip",
+      "act": "The stairs",
+      "short": "OSPF"
+    },
+    {
+      "id": "backup",
+      "label": "A floating route",
+      "act": "The stairs",
+      "short": "Backup"
+    },
+    {
+      "id": "back",
+      "label": "The road back",
+      "act": "The stairs",
+      "short": "Back"
+    },
+    {
+      "id": "gateway",
+      "label": "A spare gateway",
+      "act": "The stairs",
+      "short": "Gateway"
+    },
+    {
+      "id": "trace",
+      "label": "Reading a trace",
+      "act": "The stairs",
+      "short": "Trace"
+    },
+    {
+      "id": "sum",
+      "label": "One sign for four",
+      "act": "The stairs",
+      "short": "Sum"
+    },
+    {
+      "id": "lease",
+      "label": "Handing out addresses",
+      "act": "The front desk",
+      "short": "Lease"
+    },
+    {
+      "id": "impostor",
+      "label": "A false front desk",
+      "act": "The front desk",
+      "short": "Impostor"
+    },
+    {
+      "id": "name",
+      "label": "Names that linger",
+      "act": "The front desk",
+      "short": "Name"
+    },
+    {
+      "id": "nat",
+      "label": "One door to the street",
+      "act": "The front desk",
+      "short": "NAT"
+    },
+    {
+      "id": "inward",
+      "label": "Letting the street in",
+      "act": "The front desk",
+      "short": "Inward"
+    },
+    {
+      "id": "ack",
+      "label": "TCP keeps count",
+      "act": "The front desk",
+      "short": "Count"
+    },
+    {
+      "id": "voice",
+      "label": "Traffic that can’t wait",
+      "act": "The front desk",
+      "short": "Voice"
+    },
+    {
+      "id": "wildcard",
+      "label": "Backwards masks",
+      "act": "The doorman",
+      "short": "Wildcard"
+    },
+    {
+      "id": "order",
+      "label": "The silent no",
+      "act": "The doorman",
+      "short": "Order"
+    },
+    {
+      "id": "reply",
+      "label": "The doorman’s memory",
+      "act": "The doorman",
+      "short": "Memory"
+    },
+    {
+      "id": "six",
+      "label": "IPv6",
+      "act": "The small hours",
+      "short": "IPv6"
+    },
+    {
+      "id": "radio",
+      "label": "Sharing the air",
+      "act": "The small hours",
+      "short": "Radio"
+    },
+    {
+      "id": "ask",
+      "label": "From the cable up",
+      "act": "The small hours",
+      "short": "Ask"
+    },
+    {
+      "id": "room",
+      "label": "Room 255",
+      "act": "The small hours",
+      "short": "Room 255"
+    }
+  ],
+  "outcomes": {
+    "step-a": {
+      "station": "step",
+      "grade": "bad",
+      "concept": "Using the wrong step",
+      "why": "That is a /25 floor, with a step of 128. A /26 has a step of 64, so the floors are 0, 64, 128 and 192. Write the starts down until one goes past your number, then step back one."
+    },
+    "step-b": {
+      "station": "step",
+      "grade": "bad",
+      "concept": "Starting a subnet at the host",
+      "why": "A subnet never starts wherever a host happens to be. It starts on a multiple of the step: 0, 64, 128 or 192 for a /26. The host is simply somewhere inside."
+    },
+    "step-c": {
+      "station": "step",
+      "grade": "good",
+      "concept": "Rule one: find the step",
+      "why": "256 minus 192 is 64. Count 0, 64, 128: 77 falls between 64 and 128, so the network is .64, the broadcast is .127 (one before the next floor), and the 62 hosts are .65 to .126. The same four moves solve every subnet question."
+    },
+    "local-a": {
+      "station": "local",
+      "grade": "bad",
+      "concept": "Judging “local” by the first three numbers",
+      "why": "That only works for a /24. With a /26, the tablet’s floor is .0 to .63 and the printer’s is .64 to .127. Sitting on the same switch doesn’t change that: local is decided by the mask, never by distance."
+    },
+    "local-b": {
+      "station": "local",
+      "grade": "good",
+      "concept": "Rule two: my floor, or the gateway?",
+      "why": "The tablet works out its own floor (.0 to .63), sees that 77 is outside it, and sends to its default gateway. Every device makes this decision for every packet. In Azure too, though there the platform routes between subnets for you."
+    },
+    "local-c": {
+      "station": "local",
+      "grade": "bad",
+      "concept": "Guessing the broadcast address",
+      "why": "On a /26, .255 is the shout for the floor .192 to .255, which is somebody else’s. The tablet’s own is .63. And a broadcast isn’t how you reach a machine on another floor: that is the gateway’s job."
+    },
+    "envelope-a": {
+      "station": "envelope",
+      "grade": "good",
+      "concept": "Rule three: the envelope changes, the letter doesn’t",
+      "why": "The IP address names the final destination. The MAC address names the next pair of hands. The router opens the envelope, reads the letter, and writes a new envelope for the printer. IP addresses stay the same end to end, unless NAT rewrites them."
+    },
+    "envelope-b": {
+      "station": "envelope",
+      "grade": "bad",
+      "concept": "Expecting to know a remote MAC address",
+      "why": "The tablet can’t know the printer’s MAC. ARP only works on its own floor, and the printer isn’t there. If a destination is remote, the first envelope is always addressed to the gateway."
+    },
+    "envelope-c": {
+      "station": "envelope",
+      "grade": "bad",
+      "concept": "Addressing the packet to the router",
+      "why": "Half right. The envelope goes to the gateway, but if the letter does as well, the router will think that it’s for itself and stop there. The destination IP must be the printer’s."
+    },
+    "mask-a": {
+      "station": "mask",
+      "grade": "bad",
+      "concept": "A gateway on another floor",
+      "why": "A default gateway has to be on your own floor, or you can’t hand it anything. The gateway here was already right. The reader just never used it, because its mask told it that the server was local."
+    },
+    "mask-b": {
+      "station": "mask",
+      "grade": "okay",
+      "concept": "Patching around a wrong mask",
+      "why": "It works, because a /24 route is more particular than the reader’s /16. But only the booking server’s floor is fixed. The next one the reader needs will fail in the same way. Repair the mask and they all work."
+    },
+    "mask-c": {
+      "station": "mask",
+      "grade": "good",
+      "concept": "The symptom of a wrong mask",
+      "why": "With a /16 mask, the reader thinks that all of 10.4 is its own floor. So it shouts for the server and never tries the gateway. “Local works, remote doesn’t, neighbors are fine” means that you should compare its mask and gateway with a neighbor’s."
+    },
+    "carve-a": {
+      "station": "carve",
+      "grade": "bad",
+      "concept": "Equal slices for unequal needs",
+      "why": "A /26 holds 62, and there are a hundred keepers. Equal slices are tidy, but you size each subnet from the number of hosts: find the smallest power of two that is at least the hosts plus two."
+    },
+    "carve-b": {
+      "station": "carve",
+      "grade": "good",
+      "concept": "Largest first",
+      "why": "100 needs a /25 (126), 50 needs a /26 (62) and 10 needs a /28 (14). Placing the largest first keeps every start on a multiple of its size, and leaves .208 to .255 free. In Azure, subtract five instead of two."
+    },
+    "carve-c": {
+      "station": "carve",
+      "grade": "bad",
+      "concept": "Subnets that start in the wrong place",
+      "why": "The sizes are right but the starts aren’t. A /26 can only start at 0, 64, 128 or 192, and a /25 at 0 or 128. Going smallest first makes this mistake easy. Go largest first and it mostly takes care of itself."
+    },
+    "carve-d": {
+      "station": "carve",
+      "grade": "okay",
+      "concept": "Correct but wasteful",
+      "why": "Everything fits and every start is legal. But ten cameras are now using 64 numbers, and nothing is left of the block. When a question asks for the most efficient plan, or the smallest subnet, the cameras get a /28."
+    },
+    "wide-a": {
+      "station": "wide",
+      "grade": "bad",
+      "concept": "Assuming that .255 is always the broadcast",
+      "why": "That’s a habit from /24 networks. This floor runs all the way from 10.4.32.0 to 10.4.47.255, so 10.4.37.255 is an ordinary room in the middle of it. A guest could sleep there. Remember that one."
+    },
+    "wide-b": {
+      "station": "wide",
+      "grade": "good",
+      "concept": "The same sum in the third number",
+      "why": "The step is 16 in the third number, and 37 falls between 32 and 48. So the floor is 10.4.32.0 to 10.4.47.255, one before the next floor at 10.4.48.0. It holds 4,094 hosts. When the wall moves, the method doesn’t."
+    },
+    "wide-c": {
+      "station": "wide",
+      "grade": "bad",
+      "concept": "Off by one",
+      "why": "So close. 10.4.48.0 is the name of the next floor. The broadcast is always the address just before it: 10.4.47.255. Find the next floor, then take one step back."
+    },
+    "learn-a": {
+      "station": "learn",
+      "grade": "good",
+      "concept": "Unknown destination: flood",
+      "why": "If a switch doesn’t know a destination, it floods the frame out of every port in that VLAN except the one it arrived on. When dd-45 replies, the switch reads the source address and learns its port. Next time, only one door gets a knock."
+    },
+    "learn-b": {
+      "station": "learn",
+      "grade": "bad",
+      "concept": "Confusing switches with routers",
+      "why": "That’s what a router does when it has no route. A switch with no entry does the opposite and floods. If it dropped unknown frames, nobody would ever get a first message through, and so it would never learn anything."
+    },
+    "learn-c": {
+      "station": "learn",
+      "grade": "bad",
+      "concept": "Giving a switch a gateway’s job",
+      "why": "Choosing the gateway is the sender’s decision, made before the envelope is written. A switch passing frames along only reads MAC addresses. It has no opinion about gateways."
+    },
+    "vlan-a": {
+      "station": "vlan",
+      "grade": "bad",
+      "concept": "Different subnets, same corridor",
+      "why": "Everyone still hears everyone’s shouting, and a guest only has to type in a staff address to be back on the staff floor. Addresses are labels. To separate people on a switch, you separate the ports."
+    },
+    "vlan-b": {
+      "station": "vlan",
+      "grade": "okay",
+      "concept": "Separating with hardware",
+      "why": "It works, and it’s secure. It also means paying twice, wiring twice, and doing it again for the cameras. A VLAN does the same job inside the switch that you already have."
+    },
+    "vlan-c": {
+      "station": "vlan",
+      "grade": "good",
+      "concept": "VLANs split one switch into several",
+      "why": "Each VLAN is its own broadcast domain, so a shout in VLAN 20 is never heard in VLAN 10. The usual design is one VLAN to one subnet. Azure has no VLANs at all: there, subnets and network security groups do this work."
+    },
+    "trunk-a": {
+      "station": "trunk",
+      "grade": "bad",
+      "concept": "Turning a trunk into an access port",
+      "why": "An access port carries one VLAN. You’d gain the cameras and lose everybody else. A trunk carries many VLANs over one cable, with an 802.1Q tag on each frame to say whose it is."
+    },
+    "trunk-b": {
+      "station": "trunk",
+      "grade": "good",
+      "concept": "Both ends of a trunk must allow the VLAN",
+      "why": "A VLAN crosses a trunk only if it’s allowed at both ends and exists on both switches. One corridor failing while others work points straight at that list. Take care to add to the list: on many switches, the plain command replaces it."
+    },
+    "trunk-c": {
+      "station": "trunk",
+      "grade": "okay",
+      "concept": "A cable for each VLAN",
+      "why": "It works, and it uses up a port at each end and somebody’s evening. With ten VLANs it would be ten cables. Trunks exist so that you don’t have to."
+    },
+    "between-a": {
+      "station": "between",
+      "grade": "good",
+      "concept": "A layer 3 switch with an interface for each VLAN",
+      "why": "Each VLAN gets a virtual interface on the switch, and the machines there use it as their default gateway. Traffic between VLANs never leaves the box, so it’s fast. You can still put an access list on those interfaces to decide who may cross."
+    },
+    "between-b": {
+      "station": "between",
+      "grade": "okay",
+      "concept": "Router on a stick",
+      "why": "It works, and it’s the classic answer if your switch can’t route. But everything that crosses between floors goes up one cable and comes back down it, so that cable is the limit. This switch can route, so let it."
+    },
+    "between-c": {
+      "station": "between",
+      "grade": "bad",
+      "concept": "A trunk to a device that expects none",
+      "why": "An ordinary printer doesn’t understand tags and has one address on one floor. Even if it did hear both corridors, its replies to the office would still need a gateway. Two subnets always need something that routes."
+    },
+    "loop-a": {
+      "station": "loop",
+      "grade": "bad",
+      "concept": "Restarting into the same loop",
+      "why": "The loop is made of cable, and the cable is still there. With spanning tree off, the storm is back as soon as the first shout goes out. Frames have no hop limit, so nothing dies down by itself."
+    },
+    "loop-b": {
+      "station": "loop",
+      "grade": "okay",
+      "concept": "Fixing this loop only",
+      "why": "The storm stops at once, and that’s the right first move. But there are two hundred sockets in this hotel, and more than one tidy person. Without spanning tree, the next loop takes everything down again."
+    },
+    "loop-c": {
+      "station": "loop",
+      "grade": "good",
+      "concept": "Spanning tree, PortFast and BPDU guard",
+      "why": "Spanning tree blocks redundant paths so that there’s never a loop. PortFast lets sockets for ordinary devices start at once, which cures the slow mornings. BPDU guard shuts such a port if spanning tree messages arrive on it, as they do when both ends are in the wall."
+    },
+    "bundle-a": {
+      "station": "bundle",
+      "grade": "okay",
+      "concept": "A blocked link as a spare",
+      "why": "This is safe, and it’s what spanning tree is for. But you’ve paid for two cables and get the speed of one, with a short pause if the first one fails. If you need the capacity, bundle them."
+    },
+    "bundle-b": {
+      "station": "bundle",
+      "grade": "good",
+      "concept": "Link aggregation",
+      "why": "The switches treat the bundle as a single link, so spanning tree has nothing to block, and losing one cable costs speed and not service. The ports must match in speed, duplex and VLANs, and at least one side must be set to active. Two passive sides both wait forever."
+    },
+    "bundle-c": {
+      "station": "bundle",
+      "grade": "bad",
+      "concept": "Removing the thing that was protecting you",
+      "why": "Two live cables between the same two switches, and nothing in charge, is a loop. You met one an hour ago. Bundling is how you use both cables without making one."
+    },
+    "duplex-a": {
+      "station": "duplex",
+      "grade": "bad",
+      "concept": "Blaming the cable",
+      "why": "CRC errors can mean a bad cable, so it’s worth knowing. But here you also have full on one end, half on the other, and late collisions on the half side. Those three together are the signature of a duplex mismatch. A new cable would do the same thing."
+    },
+    "duplex-b": {
+      "station": "duplex",
+      "grade": "okay",
+      "concept": "Matching by hand",
+      "why": "It works, because the two ends now agree. The danger comes later: someone replaces the jukebox, the new one negotiates, the switch refuses to, and the new one falls back to half. That’s usually how a mismatch starts."
+    },
+    "duplex-c": {
+      "station": "duplex",
+      "grade": "good",
+      "concept": "Auto-negotiation on both ends",
+      "why": "If both ends negotiate, they agree on the best speed and duplex that they share. The trouble comes when only one end does. Light traffic is fine and heavy traffic crawls, which is why the ping looked healthy."
+    },
+    "match-a": {
+      "station": "match",
+      "grade": "bad",
+      "concept": "Comparing trust too early",
+      "why": "This is the most popular wrong answer in networking. Trust, properly called administrative distance, only decides between two signs for exactly the same prefix. A /22 and a /24 are different prefixes, so the longer one wins first."
+    },
+    "match-b": {
+      "station": "match",
+      "grade": "good",
+      "concept": "Rule four: most particular, then trust, then cost",
+      "why": "Longest prefix first, always. Only if two routes have the same prefix does administrative distance matter (connected 0, static 1, OSPF 110). Only if that’s a tie too does the metric. Azure works alike: longest prefix first, then your own routes, then BGP, then system routes."
+    },
+    "match-c": {
+      "station": "match",
+      "grade": "bad",
+      "concept": "Preferring the broad route",
+      "why": "The broader a sign is, the less it knows. A /16 is chosen only if nothing longer matches. The /0 at the bottom, the default route, is the broadest of all, and it’s the last resort."
+    },
+    "neighbor-a": {
+      "station": "neighbor",
+      "grade": "bad",
+      "concept": "Priority doesn’t make neighbors",
+      "why": "Priority helps to choose who leads on a shared network, the designated router. That election comes after the routers have accepted each other’s hellos. Here the hellos are being ignored because the timers differ."
+    },
+    "neighbor-b": {
+      "station": "neighbor",
+      "grade": "okay",
+      "concept": "Static routes instead of OSPF",
+      "why": "For one boathouse with one floor, that’s a respectable choice. But each new floor then has to be typed at both ends, and the signs stay up even if the far side has failed. The actual fault is two numbers, so fix those."
+    },
+    "neighbor-c": {
+      "station": "neighbor",
+      "grade": "good",
+      "concept": "What OSPF neighbors must agree on",
+      "why": "Neighbors must agree on the area, the hello and dead timers, and the subnet and mask of the link between them. Router IDs must be different. When neighbors won’t form, put both ends side by side and look for the line that doesn’t match."
+    },
+    "backup-a": {
+      "station": "backup",
+      "grade": "good",
+      "concept": "A floating static route",
+      "why": "Same prefix, so trust decides, and 110 beats 200. The router keeps the radio route in its pocket and puts it on the wall only if the OSPF route goes away. The distance has to be higher than that of the route it’s backing up."
+    },
+    "backup-b": {
+      "station": "backup",
+      "grade": "bad",
+      "concept": "A backup that takes over at once",
+      "why": "An ordinary static route has a distance of 1. It’s the same prefix as the OSPF route, so trust decides, and 1 beats 110. You’ve just moved the boathouse onto the slow link while the fiber sits idle."
+    },
+    "backup-c": {
+      "station": "backup",
+      "grade": "okay",
+      "concept": "A manual backup",
+      "why": "It’s free, it’s clear, and it can’t go wrong by itself. It also needs somebody awake who knows where the card is. The router can hold the same card and act on it in seconds."
+    },
+    "back-a": {
+      "station": "back",
+      "grade": "bad",
+      "concept": "Fixing the direction that works",
+      "why": "The pings are arriving, so the way out is fine. It’s the answer that’s lost. The landing’s router has no sign for 10.4.7.anything, so it throws the replies away. The missing route is at the far end."
+    },
+    "back-b": {
+      "station": "back",
+      "grade": "okay",
+      "concept": "A return route for one floor",
+      "why": "The office works, and then the kitchen rings to say that it doesn’t. You’d need one of these for every floor in the hotel. A place with a single way out wants a single sign: a default route."
+    },
+    "back-c": {
+      "station": "back",
+      "grade": "good",
+      "concept": "Every conversation needs two routes",
+      "why": "Routing is one-way. The road out and the road back are separate, and either can be missing. A site with one exit needs only a default route, 0.0.0.0/0. When something gets no answer, always ask whether the far end knows the way back."
+    },
+    "gateway-a": {
+      "station": "gateway",
+      "grade": "okay",
+      "concept": "Splitting the gateways",
+      "why": "Both routers get used, which is nice. But when one stops, half of the keepers are cut off until somebody gives them a new gateway. It halves the disaster, and doesn’t prevent it."
+    },
+    "gateway-b": {
+      "station": "gateway",
+      "grade": "good",
+      "concept": "A first-hop redundancy protocol",
+      "why": "VRRP and HSRP give a pair of routers one shared virtual IP and one virtual MAC. The active router answers. If it falls silent, the standby takes over the same addresses, so the phones never need to change anything."
+    },
+    "gateway-c": {
+      "station": "gateway",
+      "grade": "bad",
+      "concept": "Duplicate addresses",
+      "why": "Two machines with one address and no agreement will both answer the shout, and the phones will flap between them. The idea is right, but the sharing has to be organized. That’s what the protocol is for."
+    },
+    "trace-a": {
+      "station": "trace",
+      "grade": "bad",
+      "concept": "Blaming the destination",
+      "why": "If the mast were off, the trace would get as far as the last router and then show stars. This one never gets near it. It’s going back and forth between the same two addresses."
+    },
+    "trace-b": {
+      "station": "trace",
+      "grade": "bad",
+      "concept": "Blaming a firewall",
+      "why": "A block shows up as silence: rows of stars. Here every hop answers, cheerfully. They’re just the same two hops, over and over."
+    },
+    "trace-c": {
+      "station": "trace",
+      "grade": "good",
+      "concept": "A routing loop",
+      "why": "Repeating addresses in a trace mean that two routers are pointing at each other. Often one has a route for the floor and the other only has a default route, pointing back. The TTL loses one at each hop, so each packet dies in the end. Fix the wrong sign."
+    },
+    "sum-a": {
+      "station": "sum",
+      "grade": "good",
+      "concept": "Route summarization",
+      "why": "Each step to the left doubles the block: /24 is one, /23 is two, /22 is four. 40 is a multiple of 4, so 10.4.40.0/22 covers 40 to 43 exactly. In Azure, you’d use the same sum to plan a hub’s address space or to shorten a route table."
+    },
+    "sum-b": {
+      "station": "sum",
+      "grade": "bad",
+      "concept": "One bit short",
+      "why": "A /23 has a step of 2, so it covers only 40 and 41. The upper two floors vanish. Count how many /24s you need, and move the slash left until you’ve doubled up to that number."
+    },
+    "sum-c": {
+      "station": "sum",
+      "grade": "okay",
+      "concept": "Summarizing too much",
+      "why": "It does include all four. It also claims 44 to 47, which the boathouse doesn’t have, so letters for those floors will be carried across the water and lost. A summary should cover what you have and as little else as possible."
+    },
+    "lease-a": {
+      "station": "lease",
+      "grade": "okay",
+      "concept": "A DHCP server on every floor",
+      "why": "It works, since the shout no longer has to leave the floor. But then you have a server to look after for each floor. A relay lets a single one serve the whole building."
+    },
+    "lease-b": {
+      "station": "lease",
+      "grade": "bad",
+      "concept": "Enlarging a pool that nobody can reach",
+      "why": "The list was never short. A full pool can also cause 169.254 addresses, so it’s worth a look, but here not one request has arrived. A broadcast doesn’t cross a router."
+    },
+    "lease-c": {
+      "station": "lease",
+      "grade": "good",
+      "concept": "DHCP relay",
+      "why": "The router hears the broadcast and forwards it to the server as an ordinary letter, with a note of which floor it came from, so the server picks the right pool. The conversation is discover, offer, request, acknowledge. In Azure, the platform hands out the addresses itself."
+    },
+    "impostor-a": {
+      "station": "impostor",
+      "grade": "good",
+      "concept": "DHCP snooping",
+      "why": "With snooping on, ordinary sockets may ask for an address but never offer one. False offers are dropped at the port. The switch also keeps a table of who got which address, which another feature, dynamic ARP inspection, uses to catch forged replies."
+    },
+    "impostor-b": {
+      "station": "impostor",
+      "grade": "okay",
+      "concept": "Removing one rogue server",
+      "why": "It cures tonight, and you should do it anyway. The phones will need to ask again for a proper address. But the next guest with a little router will do the same. Snooping deals with all of them at once."
+    },
+    "impostor-c": {
+      "station": "impostor",
+      "grade": "bad",
+      "concept": "Fighting with lease times",
+      "why": "The false server sets the lease on its own keys, not you. And asking more often only gives the impostor more chances to answer first."
+    },
+    "name-a": {
+      "station": "name",
+      "grade": "bad",
+      "concept": "Two records, one of them wrong",
+      "why": "Now everyone gets both answers and goes to either. You’ve sent half of the people who had it right back to the old server. Several A records make sense only when all of the servers are good."
+    },
+    "name-b": {
+      "station": "name",
+      "grade": "okay",
+      "concept": "Flushing the cache that you own",
+      "why": "It helps everyone in the building, and it’s quick. But the people who are booking rooms use DNS servers all over the world, and you can’t clear those. They’ll forget when the day is up."
+    },
+    "name-c": {
+      "station": "name",
+      "grade": "good",
+      "concept": "DNS caching and the TTL",
+      "why": "Nothing is broken. Resolvers around the world are using a remembered answer until its TTL runs out. Lower the TTL (to 300, say) at least one old TTL before a move, make the change, then raise it again."
+    },
+    "nat-a": {
+      "station": "nat",
+      "grade": "bad",
+      "concept": "Expecting private addresses to come back",
+      "why": "The weather site never saw a private address, so it can’t send one back. Its reply is addressed to 203.0.113.9 and a port number. Everything that the router needs has to be in that port."
+    },
+    "nat-b": {
+      "station": "nat",
+      "grade": "good",
+      "concept": "Port address translation",
+      "why": "The router keeps a table: 10.4.8.21 port 51000 is outside port 51000, and 10.4.8.34 port 51000 is outside port 51001. The reply’s port picks the line. That’s how one public address serves thousands. Azure’s NAT gateway and SNAT do the same."
+    },
+    "nat-c": {
+      "station": "nat",
+      "grade": "bad",
+      "concept": "One guest at a time",
+      "why": "That would be true if only addresses were translated, one for one. Overloading translates the port as well, so there are tens of thousands of conversations to go round for each address."
+    },
+    "inward-a": {
+      "station": "inward",
+      "grade": "bad",
+      "concept": "Expecting overload to work inward",
+      "why": "The table gets a line when somebody inside starts a conversation. A stranger who knocks first has no line, so the letter is dropped. It feels like a firewall. It’s really just a router with no idea where to send it."
+    },
+    "inward-b": {
+      "station": "inward",
+      "grade": "good",
+      "concept": "Port forwarding",
+      "why": "A fixed line in the table: outside port 443 goes to 10.4.20.30, port 443. One door, one machine. Ideally that server lives on a floor of its own, so that a break-in goes no further. In Azure, an inbound NAT rule on a load balancer does this."
+    },
+    "inward-c": {
+      "station": "inward",
+      "grade": "okay",
+      "concept": "Static one-to-one NAT",
+      "why": "It works. But public addresses cost money, and every port on that server now has a way in, unless a doorman stops it. If all you need is a web page, forward one port."
+    },
+    "ack-a": {
+      "station": "ack",
+      "grade": "bad",
+      "concept": "Reading the answer as “the last one I got”",
+      "why": "An acknowledgment names the next byte that the receiver wants, not the last one it has. Answer 2001 means “I have everything up to 2000. Please send 2001.”"
+    },
+    "ack-b": {
+      "station": "ack",
+      "grade": "okay",
+      "concept": "Going back and resending everything",
+      "why": "The recipe arrives, so it works. But 3001 to 6000 had already got there: they’re what set off the repeated answers. Modern TCP can also list what it has, with selective acknowledgment, so only the gap needs sending."
+    },
+    "ack-c": {
+      "station": "ack",
+      "grade": "good",
+      "concept": "Acknowledgments name the next byte",
+      "why": "Pieces four, five and six arrived, but each time the kitchen could only repeat what it was still waiting for: 2001. After three repeats of the same answer, the sender resends that piece at once, without waiting for a timer."
+    },
+    "voice-a": {
+      "station": "voice",
+      "grade": "good",
+      "concept": "Quality of service",
+      "why": "When a link is full, something has to wait. Marking the calls and giving them a priority queue means that it’s the backup that waits, and it won’t notice. Calls need very little room, only prompt service: low delay, low jitter, low loss."
+    },
+    "voice-b": {
+      "station": "voice",
+      "grade": "bad",
+      "concept": "Reliability where you need speed",
+      "why": "A word that’s sent again arrives too late to use, and everything behind it waits as well. TCP suits files, pages and recipes, where every byte matters. Live voice and video would rather skip than stall."
+    },
+    "voice-c": {
+      "station": "voice",
+      "grade": "okay",
+      "concept": "Moving the crowd",
+      "why": "A sensible, free improvement. But anything else that fills the link will bring the stutter back, and tomorrow a hundred people will be sending photographs. Priority protects the calls whoever is in the way."
+    },
+    "wildcard-a": {
+      "station": "wildcard",
+      "grade": "bad",
+      "concept": "Using a mask as a wildcard",
+      "why": "To the doorman, 255 means “ignore this.” You’ve told him to ignore the first three numbers completely and to look only at part of the last. Strangers from all over the world would qualify."
+    },
+    "wildcard-b": {
+      "station": "wildcard",
+      "grade": "bad",
+      "concept": "A wildcard that’s too wide",
+      "why": "This lets in all of 10.4.7: the kitchen’s floor, the office, and two more besides. The wildcard has to match the size of the floor, and a /26 is 63, one less than the step."
+    },
+    "wildcard-c": {
+      "station": "wildcard",
+      "grade": "okay",
+      "concept": "One line per host",
+      "why": "It’s correct, if you type all 62 without a slip. A wildcard does it in one line, and the next person can read it."
+    },
+    "wildcard-d": {
+      "station": "wildcard",
+      "grade": "good",
+      "concept": "Wildcard masks",
+      "why": "255 minus 192 is 63. There’s a shortcut: the wildcard is always the step minus one. A /26 has a step of 64, so 63. A /28 has a step of 16, so 15. Azure’s security groups skip all this and take 10.4.7.64/26 as it is."
+    },
+    "order-a": {
+      "station": "order",
+      "grade": "bad",
+      "concept": "Removing the list",
+      "why": "The line is right, and it does just what you wanted. Without it, the keepers can reach the booking server. The trouble is what comes after it, which you can’t see."
+    },
+    "order-b": {
+      "station": "order",
+      "grade": "good",
+      "concept": "Rule five: top to bottom, with a silent no at the end",
+      "why": "The doorman reads from the top, stops at the first line that fits, and refuses anything that reaches the bottom. That last refusal is never shown. So a list made only of denies blocks everything. Azure’s security groups end the same way, but they show it: DenyAllInBound."
+    },
+    "order-c": {
+      "station": "order",
+      "grade": "bad",
+      "concept": "A permit in front of a deny",
+      "why": "The doorman stops at the first line that fits. If the first line permits everything, he never gets to the deny, and the booking server is wide open. Particular lines go first and general ones last."
+    },
+    "reply-a": {
+      "station": "reply",
+      "grade": "okay",
+      "concept": "The “established” keyword",
+      "why": "It brings the web back with one line. But it only checks for a flag, which anybody can forge, and it does nothing for UDP, so DNS answers would need lines of their own. It’s a patch for a doorman without a memory."
+    },
+    "reply-b": {
+      "station": "reply",
+      "grade": "good",
+      "concept": "Stateful and stateless",
+      "why": "A stateful firewall notes each conversation as it leaves and lets its replies back in. A plain access list is stateless and needs a rule for each direction. This is worth knowing for Azure, too: network security groups are stateful, so replies need no rule."
+    },
+    "reply-c": {
+      "station": "reply",
+      "grade": "bad",
+      "concept": "Fixing the wrong direction",
+      "why": "The questions were already getting out. It’s the answers that are stopped, on the way in, and an outbound line has nothing to say about them. With a stateless list, you have to think about each direction separately."
+    },
+    "six-a": {
+      "station": "six",
+      "grade": "bad",
+      "concept": "Two double colons",
+      "why": "A double colon means “as many zeros as it takes.” With two of them, nobody can tell how many zeros go in each, so the address could be several different ones. It’s allowed only once."
+    },
+    "six-b": {
+      "station": "six",
+      "grade": "okay",
+      "concept": "Folding the second run",
+      "why": "It’s a valid address and every device will accept it. But when two runs are the same length, the agreed style (RFC 5952) is to fold the first. It matters when you search logs, because each tool writes it only one way."
+    },
+    "six-c": {
+      "station": "six",
+      "grade": "good",
+      "concept": "Shortening an IPv6 address",
+      "why": "Drop the leading zeros, then fold the longest run of zero groups once. If there’s a tie, fold the first. Two more to recognize on sight: fe80 addresses work only on their own link, and ordinary subnets, including Azure’s, are a /64."
+    },
+    "radio-a": {
+      "station": "radio",
+      "grade": "okay",
+      "concept": "5 GHz only",
+      "why": "For most of the room it’s a treat: more channels, more speed, less interference. But the old phones will see no network at all, and some of these keepers have had the same phone since the lamp was oil."
+    },
+    "radio-b": {
+      "station": "radio",
+      "grade": "good",
+      "concept": "Channels that don’t overlap",
+      "why": "Neighbors on 1, 6 and 11 don’t interfere. The fourth access point has to reuse a channel, so it goes furthest from its twin, or turns its old band off. Lower power helps as well: in a full room, smaller cells are better."
+    },
+    "radio-c": {
+      "station": "radio",
+      "grade": "bad",
+      "concept": "Everyone on one channel",
+      "why": "Phones roam by the network’s name, not its channel. With all four on channel 6, the whole ballroom takes turns on one lane, and four access points give you the capacity of about one."
+    },
+    "radio-d": {
+      "station": "radio",
+      "grade": "bad",
+      "concept": "Overlapping channels",
+      "why": "It looks fair, but these overlap. Devices on the same channel at least take turns. Those on channels that half overlap can’t understand one another, and just hear noise, so everybody repeats themselves."
+    },
+    "ask-a": {
+      "station": "ask",
+      "grade": "good",
+      "concept": "Rule six: from the cable up",
+      "why": "Link, address, gateway and road all answered. The DNS server can be pinged, so there’s a road to it as well. What’s left is the door, port 53, and the program behind it. Ping proves the road. It never proves the door."
+    },
+    "ask-b": {
+      "station": "ask",
+      "grade": "bad",
+      "concept": "Testing something that you’ve already proved",
+      "why": "The DNS server is on that floor, and it answered a ping. So the road there works, and the road back works too. Cross it off and move up a step."
+    },
+    "ask-c": {
+      "station": "ask",
+      "grade": "okay",
+      "concept": "Going around the problem",
+      "why": "The weather opens, and that counts for something at seven minutes to seven. But the hotel’s own names, the ones that only our server knows, stop working. And you still don’t know what broke."
+    },
+    "room-a": {
+      "station": "room",
+      "grade": "bad",
+      "concept": "Believing the number and not the mask",
+      "why": "The broadcast is the last address on the floor, wherever that is. It ends in 255 on a /24, and in plenty of other places besides, but an address that ends in 255 isn’t always last. Do the sum before you decide who exists."
+    },
+    "room-b": {
+      "station": "room",
+      "grade": "bad",
+      "concept": "The right idea, backwards",
+      "why": "With that mask, the floor would be 10.4.2.0 to 10.4.2.255, and 255 would be the shout. It’s the wider mask that turns it into a room. A step of 2 puts 10.4.2 and 10.4.3 on the same floor."
+    },
+    "room-c": {
+      "station": "room",
+      "grade": "good",
+      "concept": "The floor decides, not the number",
+      "why": "256 minus 254 is 2, so the floors start at 0, 2 and 4 in the third number. This one runs from 10.4.2.0 to 10.4.3.255. The shout is 10.4.3.255, and both 10.4.2.255 and 10.4.3.0 are real rooms. In Azure, too: only the first four and the last are taken."
+    }
+  },
+  "sections": [
+    {
+      "id": "start",
+      "station": "step",
+      "title": "Extension 255",
+      "text": [
+        "The telephone on the front desk rings at eleven at night. You have been night manager of the Grand Perpetual Hotel for nine minutes.",
+        "“Good evening,” I say. “You don’t know me. I’m calling from upstairs. How are you with networks?” You say that you mostly guess. “Everybody guesses,” I say. “It’s a perfectly good method when there are two doors. We have sixty-five thousand.”",
+        "Mr. Quill, who looked after the network, left this afternoon to marry an oboist. At seven in the morning, one hundred lighthouse keepers arrive for their annual convention. Every one of them will want the Wi-Fi. They don’t get out much.",
+        "I can’t come down. I’ll explain later, or perhaps you will. But I’ve had a year up here with nothing to read except the manual, and I can talk you through it. Oh, and the register shows a guest in room 255. You’ll soon see why that’s odd. Nobody stays in room 255."
+      ],
+      "choices": [
+        {
+          "text": "Find a pencil. Keep the line open.",
+          "to": "step"
+        }
+      ]
+    },
+    {
+      "id": "step",
+      "station": "step",
+      "title": "Where the wall is",
+      "text": [
+        "An address is a room number. `10.4.7.77` says two things at once: which floor, and which door. What nobody tells you is that the wall between the two can be moved. The slash tells you where it is. Here’s the card that Mr. Quill kept in his hat.",
+        {
+          "code": "Slash   Mask ends in   Step\n/25     128            128\n/26     192             64\n/27     224             32\n/28     240             16\n/29     248              8\n/30     252              4",
+          "say": "The card has three columns: the slash, what the mask ends in, and the step. Slash twenty-five, one hundred and twenty-eight, step one hundred and twenty-eight. Slash twenty-six, one ninety-two, step sixty-four. Slash twenty-seven, two twenty-four, step thirty-two. Slash twenty-eight, two forty, step sixteen. Slash twenty-nine, two forty-eight, step eight. Slash thirty, two fifty-two, step four."
+        },
+        "The step is 256 minus the mask. Floors start at zero and climb by the step. The first number on a floor is the floor’s own name. The last is the shout: knock there and every door on the floor opens. Guests get everything in between.",
+        "The kitchen printer is at `10.4.7.77/26`. Which numbers are on its floor?"
+      ],
+      "choices": [
+        {
+          "text": "`.0` to `.127`, with guests in 1 to 126.",
+          "to": "step-x",
+          "outcome": "step-a"
+        },
+        {
+          "text": "`.77` to `.140`, because it starts at the printer and runs for 64.",
+          "to": "step-x",
+          "outcome": "step-b"
+        },
+        {
+          "text": "`.64` to `.127`, with guests in 65 to 126.",
+          "to": "local",
+          "outcome": "step-c"
+        }
+      ]
+    },
+    {
+      "id": "step-x",
+      "station": "step",
+      "title": "The floor that wasn’t there",
+      "text": [
+        "You write it on the wall plan. A waiter carries a tray to the floor you’ve drawn and walks into a linen cupboard.",
+        "“Count the starts,” I say. “Zero. Sixty-four. A hundred and twenty-eight. Too far, so go back one.” Seventy-seven lives on the floor that starts at 64. It ends at 127, one before the next floor begins. Your room number has no say in where the walls are."
+      ],
+      "choices": [
+        {
+          "text": "Count it once more, then go on.",
+          "to": "local"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "station": "local",
+      "title": "Ten feet away",
+      "text": [
+        "The office tablet is `10.4.7.60/26`. It wants to print a menu on the kitchen printer, `10.4.7.77/26`. They’re ten feet apart and plugged into the same switch.",
+        "Before a machine sends anything, it asks itself one question: is that on my floor? If it is, the machine shouts down the corridor, “Who’s in seventy-seven?” and the printer shouts back. That shouting is called ARP. If it isn’t, the machine doesn’t shout. It hands the letter to the stairs, which is what a default gateway is.",
+        "The tablet’s stairs are at `10.4.7.1`. What does the tablet do?"
+      ],
+      "choices": [
+        {
+          "text": "It shouts for 77, since both addresses start with 10.4.7 and they share a switch.",
+          "to": "local-x",
+          "outcome": "local-a"
+        },
+        {
+          "text": "It hands the letter to `10.4.7.1`, since 60 and 77 are on different floors.",
+          "to": "envelope",
+          "outcome": "local-b"
+        },
+        {
+          "text": "It shouts on `10.4.7.255`, so that everybody can hear.",
+          "to": "local-x",
+          "outcome": "local-c"
+        }
+      ]
+    },
+    {
+      "id": "local-x",
+      "station": "local",
+      "title": "Shouting at a wall",
+      "text": [
+        "The tablet shouts. It has a good voice. Nobody in seventy-seven answers, because nobody in seventy-seven can hear it: shouting stops at the edge of the floor.",
+        "Do the sum before you open your mouth. Sixty is on the floor from 0 to 63. Seventy-seven is on the floor from 64 to 127. They’re ten feet apart, and one of them is downstairs."
+      ],
+      "choices": [
+        {
+          "text": "Take the stairs.",
+          "to": "envelope"
+        }
+      ]
+    },
+    {
+      "id": "envelope",
+      "station": "envelope",
+      "title": "The letter and the envelope",
+      "text": [
+        "So the tablet is sending its letter by way of the stairs. Now it has to write two addresses, and this is where people begin to guess.",
+        "The letter itself carries IP addresses: from whom, to whom, all the way. It goes inside an envelope, called a frame, and the envelope carries MAC addresses. Those are names burned into the hardware, and they only mean something on one floor.",
+        "The tablet is `.60`, the stairs are `.1` and the printer is `.77`. As the letter leaves the tablet, what’s written on it?"
+      ],
+      "choices": [
+        {
+          "text": "The printer’s IP on the letter, and the gateway’s MAC on the envelope.",
+          "to": "mask",
+          "outcome": "envelope-a"
+        },
+        {
+          "text": "The printer’s IP on the letter, and the printer’s MAC on the envelope, since that’s who it’s for.",
+          "to": "envelope-x",
+          "outcome": "envelope-b"
+        },
+        {
+          "text": "The gateway’s IP on the letter, and the gateway’s MAC on the envelope.",
+          "to": "envelope-x",
+          "outcome": "envelope-c"
+        }
+      ]
+    },
+    {
+      "id": "envelope-x",
+      "station": "envelope",
+      "title": "Delivered to the staircase",
+      "text": [
+        "The letter gets as far as it can and then stands about. Either nobody on this floor has the name on the envelope, or the stairs open it and find that it’s addressed to the stairs. “How kind,” say the stairs, and keep it.",
+        "The letter says where it’s going. The envelope says who carries it next. At each staircase the envelope goes in the bin and somebody writes a fresh one."
+      ],
+      "choices": [
+        {
+          "text": "Write a fresh envelope.",
+          "to": "mask"
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "station": "mask",
+      "title": "The card reader who lived everywhere",
+      "text": [
+        "The new card reader on the kitchen’s floor is having a strange night. It can talk to the printer. It can’t talk to the booking server at `10.4.20.10`. Everything else in the kitchen can.",
+        {
+          "code": "Address   10.4.7.90\nMask      255.255.0.0\nGateway   10.4.7.65",
+          "say": "Its settings are: address, ten, four, seven, ninety. Mask, two fifty-five, two fifty-five, zero, zero. Gateway, ten, four, seven, sixty-five."
+        },
+        "One thing works and one doesn’t, and that’s a clue, not an annoyance. Ask rule two on the reader’s behalf. Is the booking server on my floor?",
+        "What do you change?"
+      ],
+      "choices": [
+        {
+          "text": "The gateway, to `10.4.20.1`, which is on the server’s own floor.",
+          "to": "mask-x",
+          "outcome": "mask-a"
+        },
+        {
+          "text": "Nothing here. Add a route on the reader to `10.4.20.0/24` through `10.4.7.65`.",
+          "to": "carve",
+          "outcome": "mask-b"
+        },
+        {
+          "text": "The mask, to `255.255.255.192`.",
+          "to": "carve",
+          "outcome": "mask-c"
+        }
+      ]
+    },
+    {
+      "id": "mask-x",
+      "station": "mask",
+      "title": "Stairs to the stairs",
+      "text": [
+        "The reader now has to climb a staircase to get to its staircase. It thinks about this for some time.",
+        "Look at the mask instead. 255.255.0.0 says that everything beginning with 10.4 is on this floor. So the reader has been standing in the corridor all evening, shouting for a server that’s in another part of the building. Give it a /26 like its neighbors, and it takes the stairs at once."
+      ],
+      "choices": [
+        {
+          "text": "Give it the right mask.",
+          "to": "carve"
+        }
+      ]
+    },
+    {
+      "id": "carve",
+      "station": "carve",
+      "title": "Rooms for a hundred keepers",
+      "text": [
+        "Now the convention. You’ve got one empty block, `10.4.8.0/24`, to cut into floors. You need one for a hundred lighthouse keepers with a phone each, one for fifty staff tablets, and one for ten cameras.",
+        "Each floor loses two numbers, its name and its shout. So a /25 holds 126, a /26 holds 62, a /27 holds 30 and a /28 holds 14.",
+        "And remember that a floor can only start on a multiple of its own size. How do you cut it?"
+      ],
+      "choices": [
+        {
+          "text": "Four equal floors, `/26` each: one for the keepers, one for tablets, one for cameras, one spare.",
+          "to": "carve-x",
+          "outcome": "carve-a"
+        },
+        {
+          "text": "Keepers `/25` at `.0`, tablets `/26` at `.128`, cameras `/28` at `.192`.",
+          "to": "wide",
+          "outcome": "carve-b"
+        },
+        {
+          "text": "Cameras `/28` at `.0`, tablets `/26` at `.16`, keepers `/25` at `.80`.",
+          "to": "carve-x",
+          "outcome": "carve-c"
+        },
+        {
+          "text": "Keepers `/25` at `.0`, tablets `/26` at `.128`, cameras `/26` at `.192`.",
+          "to": "wide",
+          "outcome": "carve-d"
+        }
+      ]
+    },
+    {
+      "id": "carve-x",
+      "station": "carve",
+      "title": "Sixty-two keepers and a queue",
+      "text": [
+        "Either thirty-eight lighthouse keepers are standing in the lobby with no address, being very patient about it, or the router has read your plan and declined to build a floor that starts halfway up a wall.",
+        "Biggest first. A hundred keepers need 126 rooms, so they take the whole lower half. Fifty tablets need 62, so they take the next quarter. Ten cameras tuck in behind with 14. Everything starts where a floor is allowed to start."
+      ],
+      "choices": [
+        {
+          "text": "Redraw it, biggest first.",
+          "to": "wide"
+        }
+      ]
+    },
+    {
+      "id": "wide",
+      "station": "wide",
+      "title": "A very long corridor",
+      "text": [
+        "In the laundry there’s a sensor that listens for floods. Its address is `10.4.37.200/20`. Don’t be alarmed. It’s the same sum, one number to the left.",
+        "A /20 has the mask 255.255.240.0. The interesting number is the 240, and it’s in third place. 256 minus 240 is 16. So the floors climb by 16 in the third number: 0, 16, 32, 48.",
+        "I’d like you to find the shout for the laundry’s floor. What’s the last address on it?"
+      ],
+      "choices": [
+        {
+          "text": "`10.4.37.255`",
+          "to": "wide-x",
+          "outcome": "wide-a"
+        },
+        {
+          "text": "`10.4.47.255`",
+          "to": "learn",
+          "outcome": "wide-b"
+        },
+        {
+          "text": "`10.4.48.0`",
+          "to": "wide-x",
+          "outcome": "wide-c"
+        }
+      ]
+    },
+    {
+      "id": "wide-x",
+      "station": "wide",
+      "title": "Wrong number",
+      "text": [
+        "You ring it, expecting a crowd. One person answers. She’s folding towels. “This is just a room, love,” she says. Or nobody answers at all, because you’ve rung the name of the floor upstairs.",
+        "Count the starts in the third number: 32, then 48. Thirty-seven is between them. The next floor begins at 10.4.48.0, so this one ends a single step earlier, at 10.4.47.255. It passes quite a few 255s on the way. Nobody minds."
+      ],
+      "choices": [
+        {
+          "text": "Remember the towels.",
+          "to": "learn"
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "station": "learn",
+      "title": "The page boy in the cupboard",
+      "text": [
+        "There’s a switch in the cupboard behind you. Think of it as a page boy with a notebook. He doesn’t read letters. He only looks at envelopes, and each time one comes in, he writes down who sent it and which door it came through.",
+        {
+          "code": "Name    VLAN   Port\naa-10   10     1\nbb-22   10     4\ncc-31   10     7",
+          "say": "The notebook has three lines. Name A A ten, V LAN ten, port one. Name B B twenty-two, V LAN ten, port four. Name C C thirty-one, V LAN ten, port seven."
+        },
+        "An envelope comes in on port 4, from bb-22. It’s for dd-45. He looks in his notebook. He looks at the back of his notebook. There’s no dd-45.",
+        "What does he do?"
+      ],
+      "choices": [
+        {
+          "text": "Sends a copy out of every other port in VLAN 10.",
+          "to": "vlan",
+          "outcome": "learn-a"
+        },
+        {
+          "text": "Drops it. There’s nobody of that name.",
+          "to": "learn-x",
+          "outcome": "learn-b"
+        },
+        {
+          "text": "Sends it to the default gateway, which knows everybody.",
+          "to": "learn-x",
+          "outcome": "learn-c"
+        }
+      ]
+    },
+    {
+      "id": "learn-x",
+      "station": "learn",
+      "title": "The boy says nothing",
+      "text": [
+        "dd-45 was in the next room all along, waiting for a letter. It would have answered. Then the boy would have seen its name on an envelope, and he’d have written it down.",
+        "When he doesn’t know, he knocks on every door in the corridor except the one the letter came from. It’s a little noisy, and he only has to do it once."
+      ],
+      "choices": [
+        {
+          "text": "Knock on every door.",
+          "to": "vlan"
+        }
+      ]
+    },
+    {
+      "id": "vlan",
+      "station": "vlan",
+      "title": "The harpist and the payroll",
+      "text": [
+        "The guest in the ballroom is a harpist with a laptop. The payroll computer is in the office. They’re plugged into the same switch, and the harpist has just asked, very politely, who Brannigan is and why he’s paid so much.",
+        "You want guests and staff to be on separate corridors by morning. The switch is a good one. It’ll do most things if it’s asked properly.",
+        "What do you ask?"
+      ],
+      "choices": [
+        {
+          "text": "Give the guests a different range of addresses from the staff, and leave the ports alone.",
+          "to": "vlan-x",
+          "outcome": "vlan-a"
+        },
+        {
+          "text": "Buy the guests a switch of their own, and never join the two.",
+          "to": "trunk",
+          "outcome": "vlan-b"
+        },
+        {
+          "text": "Put the guest ports in VLAN 20 and the staff ports in VLAN 10.",
+          "to": "trunk",
+          "outcome": "vlan-c"
+        }
+      ]
+    },
+    {
+      "id": "vlan-x",
+      "station": "vlan",
+      "title": "New labels, same corridor",
+      "text": [
+        "The harpist has a new address and, being curious, changes it back. It takes eleven seconds. Brannigan’s wages are now the subject of a small tune.",
+        "You put the ballroom’s ports into VLAN 20 and the office’s into VLAN 10. It’s still one metal box, but inside there are now two corridors with no door between them. The tune trails off."
+      ],
+      "choices": [
+        {
+          "text": "Close the corridor.",
+          "to": "trunk"
+        }
+      ]
+    },
+    {
+      "id": "trunk",
+      "station": "trunk",
+      "title": "One cable, three corridors",
+      "text": [
+        "There’s another switch on the second story, and a single cable joins it to yours. All of the corridors have to share it. So each envelope gets a colored tag before it goes up, and loses it again at the other end. A cable like that is called a trunk.",
+        "Staff can work upstairs, and so can guests. But the cameras, which are VLAN 30, can’t be seen from up there. You read both ends.",
+        {
+          "code": "Downstairs   port 24   trunk   allowed 10,20,30\nUpstairs     port 24   trunk   allowed 10,20",
+          "say": "Downstairs, port twenty-four is a trunk, and the allowed V LANs are ten, twenty and thirty. Upstairs, port twenty-four is a trunk, and the allowed V LANs are ten and twenty."
+        },
+        "What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "Set port 24 to VLAN 30 at both ends, so that the cameras get through.",
+          "to": "trunk-x",
+          "outcome": "trunk-a"
+        },
+        {
+          "text": "Add VLAN 30 to the allowed list upstairs.",
+          "to": "between",
+          "outcome": "trunk-b"
+        },
+        {
+          "text": "Run a second cable, just for VLAN 30.",
+          "to": "between",
+          "outcome": "trunk-c"
+        }
+      ]
+    },
+    {
+      "id": "trunk-x",
+      "station": "trunk",
+      "title": "Excellent view, no telephones",
+      "text": [
+        "The cameras come up beautifully. You can see the second story in fine detail, including a number of people looking at their phones and frowning.",
+        "You’ve made the shared cable private. You set it back to a trunk and read the two lists again. One says 10, 20, 30 and the other says 10, 20. You add the missing number, and everyone comes back, tags and all."
+      ],
+      "choices": [
+        {
+          "text": "Tag everybody.",
+          "to": "between"
+        }
+      ]
+    },
+    {
+      "id": "between",
+      "station": "between",
+      "title": "No door between corridors",
+      "text": [
+        "You did well with those VLANs. So well that the office, on VLAN 10, can’t use the big printer in the ballroom, on VLAN 20. It’s the same switch, and there isn’t a door.",
+        "A VLAN is a corridor, and a corridor is a floor. You know how to get from one floor to another. You need stairs. The question is where to build them.",
+        "Your switch, it turns out, also knows how to route. Many of the bigger ones do. What do you build?"
+      ],
+      "choices": [
+        {
+          "text": "Give the switch an address in each VLAN, and let it route between them.",
+          "to": "loop",
+          "outcome": "between-a"
+        },
+        {
+          "text": "Run a trunk to the router, and give the router an address in each VLAN.",
+          "to": "loop",
+          "outcome": "between-b"
+        },
+        {
+          "text": "Set the printer’s port as a trunk that carries both VLANs, so it’s on both corridors.",
+          "to": "between-x",
+          "outcome": "between-c"
+        }
+      ]
+    },
+    {
+      "id": "between-x",
+      "station": "between",
+      "title": "A printer in two minds",
+      "text": [
+        "The printer receives an envelope with a colored tag on it. It has never seen one before. It prints the tag.",
+        "Two floors need stairs, always. You give the switch an address in the office’s corridor and another in the ballroom’s, and tell each corridor to use its own as the way out. The menu prints. Brannigan has misspelled “consommé.”"
+      ],
+      "choices": [
+        {
+          "text": "Build the stairs.",
+          "to": "loop"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "station": "loop",
+      "title": "The helpful porter",
+      "text": [
+        "At twenty past one, every light on the switch starts blinking together, very fast. The telephones stop. The Wi-Fi stops. I only get through to you because this line is older than the building.",
+        "The new porter found a loose cable on the ballroom floor and, being tidy, plugged both ends into the wall. Now each shout goes round the loop and comes back as two. A letter has a number on it that runs out. An envelope doesn’t. It can go round forever.",
+        "There’s a thing called spanning tree that finds loops and closes one side. Mr. Quill had turned it off, with a note: “Too slow in the mornings.” What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "Restart all the switches, one after another, and give each of them a minute to settle down.",
+          "to": "loop-x",
+          "outcome": "loop-a"
+        },
+        {
+          "text": "Pull it out, have a kind word with the porter, and put a label on the loose cable.",
+          "to": "bundle",
+          "outcome": "loop-b"
+        },
+        {
+          "text": "Pull it out, turn on spanning tree, and shut any wall socket that hears a switch.",
+          "to": "bundle",
+          "outcome": "loop-c"
+        }
+      ]
+    },
+    {
+      "id": "loop-x",
+      "station": "loop",
+      "title": "It settles, and then it doesn’t",
+      "text": [
+        "There are eleven seconds of beautiful silence. Then one telephone says hello to the network, and the hello goes round, and round, and there are four thousand of it.",
+        "You follow the skirting board on your hands and knees until you find a cable with both ends in the wall. You pull it out, turn on spanning tree, and guard the sockets. The lights go back to blinking like people who have met."
+      ],
+      "choices": [
+        {
+          "text": "Get up off the floor.",
+          "to": "bundle"
+        }
+      ]
+    },
+    {
+      "id": "bundle",
+      "station": "bundle",
+      "title": "The cable that does nothing",
+      "text": [
+        "Now that spanning tree is on, you notice something. There are two cables between your switch and the one upstairs, and one of them is dark. Spanning tree saw two paths, called it a loop, and closed one.",
+        "It isn’t wrong. But a hundred lighthouse keepers are about to send photographs of the lake to one another, and you’d like to use both cables.",
+        "What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "Leave it as it is. If the first cable ever fails, the second one takes over.",
+          "to": "duplex",
+          "outcome": "bundle-a"
+        },
+        {
+          "text": "Bundle the two cables into one link, at both ends, with LACP.",
+          "to": "duplex",
+          "outcome": "bundle-b"
+        },
+        {
+          "text": "Turn spanning tree off for those two ports, so that nothing gets blocked.",
+          "to": "bundle-x",
+          "outcome": "bundle-c"
+        }
+      ]
+    },
+    {
+      "id": "bundle-x",
+      "station": "bundle",
+      "title": "Déjà vu",
+      "text": [
+        "All the lights begin to blink together. You recognize the rhythm.",
+        "“Two paths and nobody in charge,” I say, when you can hear me again. You tie the two cables into one bundle instead, at both ends. To spanning tree it’s now a single fat cable. To the lighthouse keepers it’s twice as many sunsets."
+      ],
+      "choices": [
+        {
+          "text": "Tie them together.",
+          "to": "duplex"
+        }
+      ]
+    },
+    {
+      "id": "duplex",
+      "station": "duplex",
+      "title": "The jukebox speaks when spoken to",
+      "text": [
+        "The jukebox in the bar fetches its songs over the network. A ping to it comes back perfectly. A whole song takes nine minutes to arrive. You look at each end of the cable.",
+        {
+          "code": "              Switch   Jukebox\nSpeed         100      100\nDuplex        full     half\nCRC errors    4112     0\nLate collis.  0        2960",
+          "say": "There are two columns, the switch and the jukebox. Speed, one hundred on both. Duplex, full on the switch, half on the jukebox. C R C errors, four thousand one hundred and twelve on the switch and none on the jukebox. Late collisions, none on the switch and two thousand nine hundred and sixty on the jukebox."
+        },
+        "Full duplex means talking and listening at the same time. Half means taking turns. One of these two is always interrupting the other, and the other is always offended.",
+        "What do you fix?"
+      ],
+      "choices": [
+        {
+          "text": "Replace the cable. Errors like that mean that it’s damaged.",
+          "to": "duplex-x",
+          "outcome": "duplex-a"
+        },
+        {
+          "text": "Set both ends to 100 and full by hand.",
+          "to": "match",
+          "outcome": "duplex-b"
+        },
+        {
+          "text": "Set both ends to negotiate for themselves.",
+          "to": "match",
+          "outcome": "duplex-c"
+        }
+      ]
+    },
+    {
+      "id": "duplex-x",
+      "station": "duplex",
+      "title": "A lovely new cable",
+      "text": [
+        "It’s a very good cable. It’s blue. The song takes nine minutes.",
+        "Look at the table again. One end says full and the other says half. One end talks whenever it likes, and the other hears that as a collision and starts again. You set both ends to negotiate, and they come to an arrangement. The song is about the sea. In my old job, they were all about the sea."
+      ],
+      "choices": [
+        {
+          "text": "Let them talk it over.",
+          "to": "match"
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "station": "match",
+      "title": "A wall covered in signs",
+      "text": [
+        "Come to the router. It’s the head of the stairs, and its wall is covered in signs. A letter arrives for `10.4.40.25`, in the boathouse.",
+        {
+          "code": "O 10.4.40.0/24 [110/20] via 10.4.0.2\nS 10.4.40.0/22 [1/0]    via 10.4.0.14\nS 10.4.0.0/16  [1/0]    via 10.4.0.18\nS 0.0.0.0/0    [1/0]    via 203.0.113.1",
+          "say": "There are four signs. The first, marked O, is ten, four, forty, slash twenty-four, with one hundred ten and twenty in brackets. The second, marked S, is ten, four, forty, slash twenty-two, with one and zero in brackets. The third, marked S, is ten, four, slash sixteen, with one and zero. The last, marked S, is zero slash zero, which matches everything, also with one and zero."
+        },
+        "S means that somebody typed it. O means that the router learned it from another router. The first number in the brackets is distrust: the lower it is, the more the router believes the sign. The second number is the cost.",
+        "All four signs match. Which one does the letter follow?"
+      ],
+      "choices": [
+        {
+          "text": "The `/22`, because a distance of 1 is trusted more than a 110.",
+          "to": "match-x",
+          "outcome": "match-a"
+        },
+        {
+          "text": "The `/24`, because it’s the most particular.",
+          "to": "neighbor",
+          "outcome": "match-b"
+        },
+        {
+          "text": "The `/16`, because it covers the whole hotel.",
+          "to": "match-x",
+          "outcome": "match-c"
+        }
+      ]
+    },
+    {
+      "id": "match-x",
+      "station": "match",
+      "title": "The broom cupboard",
+      "text": [
+        "The letter follows the sign. It arrives in a broom cupboard. Mr. Quill put that sign up himself, years ago, before the boathouse had stairs of its own.",
+        "“Boathouse, second door” beats “boathouse,” and “boathouse” beats “somewhere in the hotel.” It doesn’t matter who painted the sign. You only ask that when two signs say exactly the same thing."
+      ],
+      "choices": [
+        {
+          "text": "Follow the second door.",
+          "to": "neighbor"
+        }
+      ]
+    },
+    {
+      "id": "neighbor",
+      "station": "neighbor",
+      "title": "Two routers, not speaking",
+      "text": [
+        "At two o’clock the sign for the boathouse disappears from the wall. That was the O. OSPF is how routers gossip: each says hello to its neighbors, and they tell one another about every floor they know.",
+        "The ferryman has just put a new router in the boathouse. He’s proud of it. It isn’t on speaking terms with yours.",
+        {
+          "code": "            Hotel         Boathouse\nArea        0             0\nHello       10            30\nDead        40            120\nAddress     10.4.0.1/30   10.4.0.2/30",
+          "say": "There are two columns, the hotel and the boathouse. Area, zero and zero. Hello, ten for the hotel, thirty for the boathouse. Dead, forty for the hotel, one hundred and twenty for the boathouse. Address, ten, four, zero, one, slash thirty, and ten, four, zero, two, slash thirty."
+        },
+        "What gets them talking?"
+      ],
+      "choices": [
+        {
+          "text": "Raise the boathouse router’s priority.",
+          "to": "neighbor-x",
+          "outcome": "neighbor-a"
+        },
+        {
+          "text": "Forget the gossip. Type a route by hand at each end, and be done.",
+          "to": "backup",
+          "outcome": "neighbor-b"
+        },
+        {
+          "text": "Set the boathouse timers to 10 and 40, like the hotel’s.",
+          "to": "backup",
+          "outcome": "neighbor-c"
+        }
+      ]
+    },
+    {
+      "id": "neighbor-x",
+      "station": "neighbor",
+      "title": "A very important stranger",
+      "text": [
+        "The boathouse router is now extremely important. It still isn’t speaking to anybody.",
+        "Read the two columns line by line. The area matches. The floor between them matches. But one says hello every ten seconds and the other every thirty, and to a router that’s simply bad manners. You set them alike. Within a minute the O is back on the wall, and they’re gossiping about the laundry."
+      ],
+      "choices": [
+        {
+          "text": "Introduce them properly.",
+          "to": "backup"
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "station": "backup",
+      "title": "The slow way round",
+      "text": [
+        "That was a fright. So let’s have a second way to the boathouse. There’s an old radio link across the water, slow as a hymn, and its far end is `10.4.0.6`.",
+        "You’ve taken down Mr. Quill’s old sign to the broom cupboard. The good road, the fiber, is the one that OSPF learned: `10.4.40.0/24`, trusted at 110. The radio should be used only if that sign falls off the wall.",
+        "How do you put up the second sign?"
+      ],
+      "choices": [
+        {
+          "text": "Add a route to `10.4.40.0/24` through the radio, with its distance set to 200.",
+          "to": "back",
+          "outcome": "backup-a"
+        },
+        {
+          "text": "Add a route to `10.4.40.0/24` through the radio, in the ordinary way, with its distance left alone.",
+          "to": "backup-x",
+          "outcome": "backup-b"
+        },
+        {
+          "text": "Write the command on a card, for whoever is on duty when the fiber fails.",
+          "to": "back",
+          "outcome": "backup-c"
+        }
+      ]
+    },
+    {
+      "id": "backup-x",
+      "station": "backup",
+      "title": "Slow as a hymn",
+      "text": [
+        "The sign goes up and the good one comes down, because the router trusts your handwriting more than gossip. The boathouse is now on the radio. A photograph of a duck sets out across the water, line by line.",
+        "It’s the right sign with the wrong number on it. You write 200 beside it, so that the router believes it least. The fiber comes back at once, and the radio waits its turn. The duck arrives."
+      ],
+      "choices": [
+        {
+          "text": "Tell it to wait its turn.",
+          "to": "back"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "station": "back",
+      "title": "Out, and not back",
+      "text": [
+        "There’s a ferry landing further up the shore, with one small router and one floor, `10.4.50.0/24`. From the office, `10.4.7.60`, you ping the ticket machine there. Nothing comes back.",
+        "But the ferryman is standing beside it with a lamp, and he says that your pings are arriving. The machine answers every one. This is what’s on the landing’s wall.",
+        {
+          "code": "C   10.4.50.0/24   connected\nC   10.4.0.8/30    connected",
+          "say": "There are two signs, both marked C, for connected. Ten, four, fifty, slash twenty-four. And ten, four, zero, eight, slash thirty."
+        },
+        "The landing has only one way out, which is the link to you. Your end of it is `10.4.0.9`. What do you add, and where?"
+      ],
+      "choices": [
+        {
+          "text": "Another route here at the hotel, so that the landing is reached twice.",
+          "to": "back-x",
+          "outcome": "back-a"
+        },
+        {
+          "text": "At the landing, a route to `10.4.7.0/26` through `10.4.0.9`.",
+          "to": "gateway",
+          "outcome": "back-b"
+        },
+        {
+          "text": "At the landing, a default route through `10.4.0.9`.",
+          "to": "gateway",
+          "outcome": "back-c"
+        }
+      ]
+    },
+    {
+      "id": "back-x",
+      "station": "back",
+      "title": "Twice as well delivered",
+      "text": [
+        "The ticket machine is now receiving your pings by a choice of routes. It answers them all, very warmly. The answers walk to the landing’s router, look at the wall, find nothing about a hotel, and sit down on the jetty.",
+        "Go and stand at the other end. That’s the whole trick. From there you’d see at once that there’s no sign for home. You put up one that says “everything else, this way,” and the jetty empties."
+      ],
+      "choices": [
+        {
+          "text": "Put up the sign for home.",
+          "to": "gateway"
+        }
+      ]
+    },
+    {
+      "id": "gateway",
+      "station": "gateway",
+      "title": "If the stairs are out",
+      "text": [
+        "You have two routers. Only one is doing anything for the keepers’ floor. If it stops, a hundred phones will go on handing letters to `10.4.8.1`, because that’s the only staircase they’ve ever been told about.",
+        "In my old job there were always two lamps. The ships never knew which one was lit. They weren’t supposed to.",
+        "How do you use the second router?"
+      ],
+      "choices": [
+        {
+          "text": "Give the routers different addresses, and tell half of the phones to use each one.",
+          "to": "trace",
+          "outcome": "gateway-a"
+        },
+        {
+          "text": "Let the two routers share `10.4.8.1` as a virtual address, with one on duty.",
+          "to": "trace",
+          "outcome": "gateway-b"
+        },
+        {
+          "text": "Set both routers’ own address to `10.4.8.1`, so that either can answer.",
+          "to": "gateway-x",
+          "outcome": "gateway-c"
+        }
+      ]
+    },
+    {
+      "id": "gateway-x",
+      "station": "gateway",
+      "title": "Two lamps, both lit",
+      "text": [
+        "“Who’s 10.4.8.1?” shouts a phone. “I am,” say two routers, not quite together. The phone believes the first one. Then it believes the second. Each router logs a complaint about an impostor.",
+        "They need an agreement. You give each its own address, and one between them that belongs to whoever is on duty. You unplug the first to try it. The phones don’t look up."
+      ],
+      "choices": [
+        {
+          "text": "Light one lamp. Keep one ready.",
+          "to": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "station": "trace",
+      "title": "Round and round the landing",
+      "text": [
+        "Somebody in the office can’t reach the weather mast at `10.4.60.9`. You run a trace, which sends letters with a very short life and notes where each one dies. The number that runs out is called the TTL.",
+        {
+          "code": "1   10.4.7.1\n2   10.4.0.18\n3   10.4.0.17\n4   10.4.0.18\n5   10.4.0.17\n6   10.4.0.18",
+          "say": "The trace has six lines, and it’s still going. One: ten, four, seven, one. Two: ten, four, zero, eighteen. Three: ten, four, zero, seventeen. Four: eighteen again. Five: seventeen again. Six: eighteen again."
+        },
+        "Read it aloud. It’s better aloud. What’s the matter?"
+      ],
+      "choices": [
+        {
+          "text": "The weather mast has been switched off, so the letters have nowhere to arrive.",
+          "to": "trace-x",
+          "outcome": "trace-a"
+        },
+        {
+          "text": "A doorman somewhere along the way is blocking the trace and turning it back.",
+          "to": "trace-x",
+          "outcome": "trace-b"
+        },
+        {
+          "text": "Two routers each think that the other one is the way. Compare their routes to it.",
+          "to": "sum",
+          "outcome": "trace-c"
+        }
+      ]
+    },
+    {
+      "id": "trace-x",
+      "station": "trace",
+      "title": "After you. No, after you",
+      "text": [
+        "You check, and that isn’t it. The mast is on, and swaying. No doorman has seen any letters.",
+        "Read the trace once more. Eighteen, seventeen, eighteen, seventeen. One router says, “It’s that way.” The other says, “It’s that way.” They bow to each other until the letter dies of old age. You find the router with the wrong sign, and correct it. The mast reports light winds."
+      ],
+      "choices": [
+        {
+          "text": "Break up the bowing.",
+          "to": "sum"
+        }
+      ]
+    },
+    {
+      "id": "sum",
+      "station": "sum",
+      "title": "Too many signs",
+      "text": [
+        "The boathouse is growing. It has four floors now: `10.4.40.0/24`, `10.4.41.0/24`, `10.4.42.0/24` and `10.4.43.0/24`. They’re all in the same direction, so the router in the east wing would like one sign instead of four.",
+        "It’s your first sum again, played backwards. Four floors in a row, so you need a step of 4 in the third number. 256 minus 4 is 252. The mask is 255.255.252.0.",
+        "And check the start, too. A block of four has to begin on a multiple of four. Which sign covers them?"
+      ],
+      "choices": [
+        {
+          "text": "`10.4.40.0/22`",
+          "to": "lease",
+          "outcome": "sum-a"
+        },
+        {
+          "text": "`10.4.40.0/23`",
+          "to": "sum-x",
+          "outcome": "sum-b"
+        },
+        {
+          "text": "`10.4.40.0/21`",
+          "to": "lease",
+          "outcome": "sum-c"
+        }
+      ]
+    },
+    {
+      "id": "sum-x",
+      "station": "sum",
+      "title": "Half a boathouse",
+      "text": [
+        "The sign is very neat. According to it, the top two floors of the boathouse don’t exist. The people on them take it quite well.",
+        "A /24 is one floor. Move the slash one to the left and you have two. One more and you have four. That’s a /22, and since 40 divides by four, it starts just where it should."
+      ],
+      "choices": [
+        {
+          "text": "Move the slash once more.",
+          "to": "lease"
+        }
+      ]
+    },
+    {
+      "id": "lease",
+      "station": "lease",
+      "title": "One hundred sixty-nine",
+      "text": [
+        "It’s three in the morning, and you try the keepers’ Wi-Fi with your own phone. It joins. It has an address, too: `169.254.31.8`. I’m sorry to hear it. That’s the address that a machine gives itself when it has asked for one and nobody answered.",
+        "Asking is a shout: “Is there a DHCP server in the corridor?” The server is at `10.4.20.5`. It has a list of rooms ready for the keepers. It’s just that it’s on another floor.",
+        "You know about shouting and floors. What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "Put a second DHCP server on the keepers’ floor, with a list of its own to give out.",
+          "to": "impostor",
+          "outcome": "lease-a"
+        },
+        {
+          "text": "Make the list of rooms longer, in case the server has run out of them.",
+          "to": "lease-x",
+          "outcome": "lease-b"
+        },
+        {
+          "text": "Have the router on the keepers’ floor pass the requests on to `10.4.20.5`.",
+          "to": "impostor",
+          "outcome": "lease-c"
+        }
+      ]
+    },
+    {
+      "id": "lease-x",
+      "station": "lease",
+      "title": "A longer list",
+      "text": [
+        "The list now has room for a thousand keepers. Your phone shouts again, and the shout stops at the stairs, as shouts do. 169.254.",
+        "The router is standing right there and can hear every word. You ask it to carry the message to 10.4.20.5 and bring back the answer. Your phone blinks, and it’s `10.4.8.21`. It has never looked so pleased."
+      ],
+      "choices": [
+        {
+          "text": "Pass the message on.",
+          "to": "impostor"
+        }
+      ]
+    },
+    {
+      "id": "impostor",
+      "station": "impostor",
+      "title": "Somebody else is giving out keys",
+      "text": [
+        "Three guests ring at once. Their phones have joined, but nothing works. Their addresses all begin with `192.168.0`. That isn’t us. We’ve never had a 192.168 anything.",
+        "In room 214 there’s a gentleman who didn’t trust the hotel’s Wi-Fi, so he brought a little router of his own and plugged it into the wall. It has a DHCP server inside. It’s giving out keys to rooms that don’t exist, and it’s quicker than ours.",
+        "What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "On the switches, trust DHCP offers only from the real server’s port.",
+          "to": "name",
+          "outcome": "impostor-a"
+        },
+        {
+          "text": "Find room 214, knock, and ask him to unplug it.",
+          "to": "name",
+          "outcome": "impostor-b"
+        },
+        {
+          "text": "Shorten our lease time, so that phones come back to our own desk more often.",
+          "to": "impostor-x",
+          "outcome": "impostor-c"
+        }
+      ]
+    },
+    {
+      "id": "impostor-x",
+      "station": "impostor",
+      "title": "Faster, and still wrong",
+      "text": [
+        "The phones now ask far more often. The little router in 214 is delighted. It has never been so popular.",
+        "You don’t win this by being quicker. You tell the switches that keys come from one direction only, and that an offer from a bedroom wall is to be dropped on the spot. In 214, a small green light goes on blinking, to nobody."
+      ],
+      "choices": [
+        {
+          "text": "One desk. One set of keys.",
+          "to": "name"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "station": "name",
+      "title": "The old address",
+      "text": [
+        "At two this morning the web people, who keep the hotel’s website in a building across town, moved it to a new server. The name is the same, and the record now says `203.0.113.40` instead of `203.0.113.20`. Half of the world has noticed. The other half is still going to the old one.",
+        {
+          "code": "Name                 Type   TTL     Address\nperpetual.example    A      86400   203.0.113.40",
+          "say": "There’s one record. The name is perpetual dot example, the type is A, the T T L is eighty-six thousand four hundred, and the address is two hundred three, zero, one hundred thirteen, forty."
+        },
+        "This TTL isn’t a count of stairs. It’s a count of seconds: how long anybody who has looked up the name may remember the answer. 86,400 seconds is a day.",
+        "What do you do about the other half?"
+      ],
+      "choices": [
+        {
+          "text": "Add the old address back beside the new one, so that both are listed and both work.",
+          "to": "name-x",
+          "outcome": "name-a"
+        },
+        {
+          "text": "Clear the memory of the hotel’s own DNS server, so that it asks again.",
+          "to": "nat",
+          "outcome": "name-b"
+        },
+        {
+          "text": "Keep the old server running for a day. Next time, lower the TTL the day before.",
+          "to": "nat",
+          "outcome": "name-c"
+        }
+      ]
+    },
+    {
+      "id": "name-x",
+      "station": "name",
+      "title": "A coin toss",
+      "text": [
+        "Now everybody is given two addresses and picks one. It’s the fairest possible way of being wrong.",
+        "You take the old one out again. The world will forget in its own time, and by two tomorrow morning at the latest. Until then you leave a light on in the old place, so that anyone who turns up there still finds a hotel."
+      ],
+      "choices": [
+        {
+          "text": "Leave a light on.",
+          "to": "nat"
+        }
+      ]
+    },
+    {
+      "id": "nat",
+      "station": "nat",
+      "title": "A hundred guests, one address",
+      "text": [
+        "The hotel has a single address on the street: `203.0.113.9`. Inside there will be a hundred keepers, and 10-something addresses mean nothing out there. So as each letter leaves, the router crosses out the sender and writes in ours.",
+        "Now two phones, `10.4.8.21` and `10.4.8.34`, ask the same weather site the same question at the same moment. By pure chance, both chose 51000 as their own port number. So both letters would now say: from 203.0.113.9, port 51000.",
+        "Two answers are coming back. How will the router know whose is whose?"
+      ],
+      "choices": [
+        {
+          "text": "It reads the private address inside each reply.",
+          "to": "nat-x",
+          "outcome": "nat-a"
+        },
+        {
+          "text": "As they left, it gave one of them a different port, and made a note.",
+          "to": "inward",
+          "outcome": "nat-b"
+        },
+        {
+          "text": "It doesn’t. The second phone waits until the first one has finished.",
+          "to": "nat-x",
+          "outcome": "nat-c"
+        }
+      ]
+    },
+    {
+      "id": "nat-x",
+      "station": "nat",
+      "title": "Nobody by that name",
+      "text": [
+        "The replies come in. Both are addressed to the hotel, and neither has a guest’s name on it. This is what the router looks at.",
+        {
+          "code": "Inside              Outside\n10.4.8.21:51000     203.0.113.9:51000\n10.4.8.34:51000     203.0.113.9:51001",
+          "say": "The table has two lines. Inside, eight twenty-one, port fifty-one thousand, is outside port fifty-one thousand. Inside, eight thirty-four, port fifty-one thousand, is outside port fifty-one thousand and one."
+        },
+        "It changed one number on the way out, and it wrote that down. When a reply comes for 51001, it runs a finger along the line and carries it up to 34. The forecast is fog. The keepers will be thrilled."
+      ],
+      "choices": [
+        {
+          "text": "Run your finger along the line.",
+          "to": "inward"
+        }
+      ]
+    },
+    {
+      "id": "inward",
+      "station": "inward",
+      "title": "A knock from outside",
+      "text": [
+        "The convention has a web page with the program on it. It’s on a server in the hotel, `10.4.20.30`, port 443. From inside it’s lovely. From the street, nobody can get to it.",
+        "You can see why. The router’s table is written by letters going out. Somebody knocking from outside isn’t on any line, so the router doesn’t know which of three hundred machines they want.",
+        "What do you set up?"
+      ],
+      "choices": [
+        {
+          "text": "Nothing new. If the table works going out, it works coming in.",
+          "to": "inward-x",
+          "outcome": "inward-a"
+        },
+        {
+          "text": "Send port 443 on `203.0.113.9` to `10.4.20.30`, and nothing else.",
+          "to": "ack",
+          "outcome": "inward-b"
+        },
+        {
+          "text": "Give the server a public address all to itself, one for one.",
+          "to": "ack",
+          "outcome": "inward-c"
+        }
+      ]
+    },
+    {
+      "id": "inward-x",
+      "station": "inward",
+      "title": "Who shall I say is calling?",
+      "text": [
+        "A lighthouse keeper on a rock a long way out types in the address. The letter reaches our door. The router looks down its table for a line that matches, finds none, and lets the letter fall.",
+        "Someone has to write that line in advance. You do: anything for port 443 goes to 10.4.20.30. Far out at sea, a program appears on a screen. Item one is “Welcome.” Item two is “Biscuits.”"
+      ],
+      "choices": [
+        {
+          "text": "Write the line in advance.",
+          "to": "ack"
+        }
+      ]
+    },
+    {
+      "id": "ack",
+      "station": "ack",
+      "title": "Page three",
+      "text": [
+        "Brannigan is downloading a soufflé recipe, and it has stalled. You look at what’s going back and forth. TCP numbers every byte. The sender sends, and the kitchen answers with the number of the byte that it wants next.",
+        {
+          "code": "Sent      1-1000\nSent      1001-2000\nSent      2001-3000\nSent      3001-4000\nSent      4001-5000\nSent      5001-6000\nAnswer    1001\nAnswer    2001\nAnswer    2001\nAnswer    2001\nAnswer    2001",
+          "say": "Six pieces were sent, a thousand bytes each, from byte one to byte six thousand. Five answers came back. The first was one thousand and one. The other four were all two thousand and one."
+        },
+        "The kitchen has said the same thing four times, like someone at a counter who isn’t being served. What should the sender send now?"
+      ],
+      "choices": [
+        {
+          "text": "Bytes 1001 to 2000. That’s the last piece it answered for.",
+          "to": "ack-x",
+          "outcome": "ack-a"
+        },
+        {
+          "text": "Bytes 2001 to 6000. Start from the gap and send everything after it again.",
+          "to": "voice",
+          "outcome": "ack-b"
+        },
+        {
+          "text": "Bytes 2001 to 3000. That’s the piece that went missing.",
+          "to": "voice",
+          "outcome": "ack-c"
+        }
+      ]
+    },
+    {
+      "id": "ack-x",
+      "station": "ack",
+      "title": "He already has that page",
+      "text": [
+        "The kitchen receives page two again. It already has page two. It says, for the fifth time and in the same tone, “Two thousand and one.”",
+        "It isn’t saying what it’s got. It’s saying what it wants. You let the sender send from 2001 to 3000, and the next answer is 6001: everything has arrived, all at once. Page three says not to open the oven door. It’s a bit late for that."
+      ],
+      "choices": [
+        {
+          "text": "Send page three.",
+          "to": "voice"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "station": "voice",
+      "title": "Every night at half past three",
+      "text": [
+        "Every night at half past three the house telephones begin to stutter. I’ve got used to it. It’s when the backup runs, and the one link to the street is packed to the ceiling with it.",
+        "A phone call goes by UDP. It’s sent once, and nobody checks that it arrived. That sounds careless. But if you miss a word, you don’t want it delivered four seconds later, in the middle of another one.",
+        "How do you stop the stutter?"
+      ],
+      "choices": [
+        {
+          "text": "Mark the voice traffic, and let it go to the front of the queue.",
+          "to": "wildcard",
+          "outcome": "voice-a"
+        },
+        {
+          "text": "Move the calls to TCP, so that lost words are sent again.",
+          "to": "voice-x",
+          "outcome": "voice-b"
+        },
+        {
+          "text": "Move the backup to a quieter hour, when nobody will be on the telephone.",
+          "to": "wildcard",
+          "outcome": "voice-c"
+        }
+      ]
+    },
+    {
+      "id": "voice-x",
+      "station": "voice",
+      "title": "Hello, hello, four seconds ago",
+      "text": [
+        "“Can you hear me?” I say. There’s a long silence. Then all of my words arrive at once, in the right order, with nothing missing, much too late.",
+        "Some things have to be complete, and some have to be now. You put the calls back on UDP and move them to the front of the queue. Behind them, the backup shuffles along, and doesn’t mind a bit."
+      ],
+      "choices": [
+        {
+          "text": "Let the calls go first.",
+          "to": "wildcard"
+        }
+      ]
+    },
+    {
+      "id": "wildcard",
+      "station": "wildcard",
+      "title": "The doorman reads backwards",
+      "text": [
+        "The wine cellar has an electric lock, and only the kitchen’s floor should be able to reach it. That’s `10.4.7.64/26`, where we began. So you write a list for the doorman. It’s called an access list.",
+        "The doorman has one odd habit. He doesn’t use masks. He uses wildcards, which are masks turned inside out. A 0 means “this must match.” Anything he can ignore is counted upward.",
+        "The sum is 255 minus each part of the mask, and the mask is 255.255.255.192. What do you write?"
+      ],
+      "choices": [
+        {
+          "text": "`permit 10.4.7.64 255.255.255.192`",
+          "to": "wildcard-x",
+          "outcome": "wildcard-a"
+        },
+        {
+          "text": "`permit 10.4.7.0 0.0.0.255`",
+          "to": "wildcard-x",
+          "outcome": "wildcard-b"
+        },
+        {
+          "text": "Sixty-two lines, one for each room on the kitchen’s floor.",
+          "to": "order",
+          "outcome": "wildcard-c"
+        },
+        {
+          "text": "`permit 10.4.7.64 0.0.0.63`",
+          "to": "order",
+          "outcome": "wildcard-d"
+        }
+      ]
+    },
+    {
+      "id": "wildcard-x",
+      "station": "wildcard",
+      "title": "The cellar party",
+      "text": [
+        "The cellar is rather full. Some of these people work in the office. One has come from another country and isn’t sure why.",
+        "Turn the mask inside out. Where the mask has 255, he needs a 0: match this exactly. Where it has 192, he needs 63: anything in these 64 will do. You write it again, and the cellar empties, quite slowly, holding its glasses."
+      ],
+      "choices": [
+        {
+          "text": "Turn the mask inside out.",
+          "to": "order"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "station": "order",
+      "title": "The list with one line",
+      "text": [
+        "The keepers shouldn’t be able to reach the booking server. You’ve written the doorman a list and posted him where their floor meets the stairs.",
+        {
+          "code": "10   deny   ip   10.4.8.0 0.0.0.127   host 10.4.20.10",
+          "say": "The list has one line. Line ten: deny, from ten, four, eight, zero, wildcard zero, zero, zero, one twenty-seven, to the host ten, four, twenty, ten."
+        },
+        "It works perfectly. They can’t reach the booking server. They can’t reach anything else, either.",
+        "You’ve written down the one thing that isn’t allowed. What have you left out?"
+      ],
+      "choices": [
+        {
+          "text": "Nothing. The line is wrong. Take the list down and think again.",
+          "to": "order-x",
+          "outcome": "order-a"
+        },
+        {
+          "text": "A line below it that permits the keepers to go anywhere.",
+          "to": "reply",
+          "outcome": "order-b"
+        },
+        {
+          "text": "A line above it that permits the keepers to go anywhere.",
+          "to": "order-x",
+          "outcome": "order-c"
+        }
+      ]
+    },
+    {
+      "id": "order-x",
+      "station": "order",
+      "title": "The line you can’t see",
+      "text": [
+        "Now everybody gets in everywhere, and somebody called Astrid has booked herself the ballroom for the whole of March.",
+        "So you put the deny back, by itself, at the top. Then you write a second line underneath: permit the rest. Because under every list, in ink that nobody can see, there’s a last line that says no. If you want a yes, it has to be said out loud."
+      ],
+      "choices": [
+        {
+          "text": "Say yes out loud.",
+          "to": "reply"
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "station": "reply",
+      "title": "He has no memory for faces",
+      "text": [
+        "You feel confident, so you post a doorman at the street door as well, facing outward. His list lets anybody in to the convention’s page, on port 443. The silent no does the rest.",
+        "At once, nobody in the hotel can use the internet. Their questions go out. The answers come back, addressed to ports like 51000. The doorman looks at his list and sees nothing about 51000.",
+        "He’s the simple kind. He judges each letter by itself, and he doesn’t remember who went out. What do you do?"
+      ],
+      "choices": [
+        {
+          "text": "Permit TCP letters that are marked as replies. The list calls that “established.”",
+          "to": "six",
+          "outcome": "reply-a"
+        },
+        {
+          "text": "Hire a doorman who remembers: a stateful firewall.",
+          "to": "six",
+          "outcome": "reply-b"
+        },
+        {
+          "text": "Add a line that permits the hotel’s own traffic to go out.",
+          "to": "reply-x",
+          "outcome": "reply-c"
+        }
+      ]
+    },
+    {
+      "id": "reply-x",
+      "station": "reply",
+      "title": "Everyone may leave",
+      "text": [
+        "The questions have permission to leave. They already had it. They go out again, twice as confident, and their answers pile up on the step.",
+        "The doorman isn’t unkind. He just has no memory for faces. You replace him with one who does. She watches the letters go out, and when an answer comes, she says, “Ah yes, that’s for thirty-four,” and holds the door."
+      ],
+      "choices": [
+        {
+          "text": "Hire her on the spot.",
+          "to": "six"
+        }
+      ]
+    },
+    {
+      "id": "six",
+      "station": "six",
+      "title": "A very long number",
+      "text": [
+        "It’s nearly five. The sky over the lake has started to think about it. There’s a new thermostat in the greenhouse with a new kind of address, and you have to read it to somebody over the phone.",
+        {
+          "code": "2001:0db8:0000:0000:00a4:0000:0000:0007",
+          "say": "The address has eight groups. Two zero zero one. Zero D B eight. Four zeros. Four zeros. Zero zero A four. Four zeros. Four zeros. And zero zero zero seven."
+        },
+        "IPv6 lets you shorten things. Zeros at the front of a group can go. And one run of groups that are all zeros can be folded up into a double colon.",
+        "What do you read out?"
+      ],
+      "choices": [
+        {
+          "text": "`2001:db8::a4::7`",
+          "to": "six-x",
+          "outcome": "six-a"
+        },
+        {
+          "text": "`2001:db8:0:0:a4::7`",
+          "to": "radio",
+          "outcome": "six-b"
+        },
+        {
+          "text": "`2001:db8::a4:0:0:7`",
+          "to": "radio",
+          "outcome": "six-c"
+        }
+      ]
+    },
+    {
+      "id": "six-x",
+      "station": "six",
+      "title": "How many zeros is that?",
+      "text": [
+        "“Two zero zero one, D B eight, some zeros, A four, some more zeros, seven,” you say. “How many in each?” asks the voice. You look at it. There isn’t any way to tell.",
+        "You can fold a sheet once and still know how long it is, because you know that there are eight groups altogether. Fold it twice, and you’ve lost count. You unfold the second one. It’s 68 degrees in the greenhouse."
+      ],
+      "choices": [
+        {
+          "text": "Unfold one of them.",
+          "to": "radio"
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "station": "radio",
+      "title": "Four voices in the ballroom",
+      "text": [
+        "Up on the ballroom ceiling there are four Wi-Fi access points, and a hundred keepers will be sitting underneath. Air is one more thing that has to be shared. Whoever’s on the same channel has to take turns.",
+        "On the older band, 2.4 gigahertz, the channels are numbered 1 to 11, but they’re wide, and each one spills over its neighbors. Only three of them don’t touch at all: 1, 6 and 11.",
+        "The newer band, 5 gigahertz, has far more room and doesn’t carry as far. Some of the keepers’ phones are very old. How do you set it up?"
+      ],
+      "choices": [
+        {
+          "text": "Use 5 gigahertz only, which has room for everyone, and turn the crowded older band off.",
+          "to": "ask",
+          "outcome": "radio-a"
+        },
+        {
+          "text": "Use 1, 6 and 11 on the older band, and steer newer phones to 5 gigahertz.",
+          "to": "ask",
+          "outcome": "radio-b"
+        },
+        {
+          "text": "Put all four on channel 6, so that phones can wander from one to another.",
+          "to": "radio-x",
+          "outcome": "radio-c"
+        },
+        {
+          "text": "Use 1, 4, 8 and 11, so that each has a channel to itself.",
+          "to": "radio-x",
+          "outcome": "radio-d"
+        }
+      ]
+    },
+    {
+      "id": "radio-x",
+      "station": "radio",
+      "title": "Everybody at once",
+      "text": [
+        "You try it with your phone, two tablets and the harpist’s laptop. It’s like a dinner party where everyone is telling the same story from a different point.",
+        "Three lanes don’t touch: 1, 6, 11. You use those, with the two that have to match at opposite ends of the room, and send the newer phones up to the wide open band. It goes quiet, in the way that a room does when people are able to hear."
+      ],
+      "choices": [
+        {
+          "text": "Clear the air.",
+          "to": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "station": "ask",
+      "title": "Seven minutes to seven",
+      "text": [
+        "There are boats on the lake. I can see them from here. And the porter’s phone, on the keepers’ Wi-Fi, won’t open the weather page. Neither will anybody else’s. Don’t guess. You’ve had other habits since about midnight.",
+        {
+          "code": "My address                    10.4.8.50, from DHCP\nPing gateway 10.4.8.1         reply\nPing 203.0.113.80             reply\nPing DNS server 10.4.20.53    reply\nLook up weather.example       no answer",
+          "say": "You have five results. The phone has an address from D H C P. A ping to the gateway gets a reply. A ping to an address out on the street gets a reply. A ping to the D N S server at ten, four, twenty, fifty-three gets a reply. And a lookup of weather dot example gets no answer."
+        },
+        "Start at the cable and climb. Is there a link? An address? A gateway? A road? A name? A door, with somebody behind it? The first no is where you stop.",
+        "Where do you look?"
+      ],
+      "choices": [
+        {
+          "text": "Check that DNS is running on `10.4.20.53`, and that port 53 is open.",
+          "to": "room",
+          "outcome": "ask-a"
+        },
+        {
+          "text": "Check the router’s sign for `10.4.20.0/24`, the floor where the DNS server is.",
+          "to": "ask-x",
+          "outcome": "ask-b"
+        },
+        {
+          "text": "Tell DHCP to give the phones a public DNS server instead.",
+          "to": "room",
+          "outcome": "ask-c"
+        }
+      ]
+    },
+    {
+      "id": "ask-x",
+      "station": "ask",
+      "title": "The road’s still there",
+      "text": [
+        "The sign is on the wall, just where it was. A ping has only this minute gone there and back along it.",
+        "Go up a step. If the road’s good, it’s the door or whoever is behind it. You look, and find that the DNS service stopped at five, when a certain porter tidied its power strip. You start it. A hundred phones will never know."
+      ],
+      "choices": [
+        {
+          "text": "Start it, and breathe.",
+          "to": "room"
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "station": "room",
+      "title": "The guest who isn’t there",
+      "text": [
+        "One more, and then you can go home. The register. You’ve been carrying it about all night, and I’ve been waiting for you to look.",
+        {
+          "code": "Room      10.4.2.255\nMask      255.255.254.0\nGuest     (illegible)\nTowels    0",
+          "say": "The register says: room, ten, four, two, two fifty-five. Mask, two fifty-five, two fifty-five, two fifty-four, zero. The guest’s name can’t be read. Towels, none."
+        },
+        "Last spring they knocked two floors into one. Ever since, the maids walk past this door, and the kitchen won’t send up a tray. Everybody knows that 255 is the shout. Nobody stays in room 255.",
+        "You’ve got a pencil. Is there anyone in there?"
+      ],
+      "choices": [
+        {
+          "text": "No. An address that ends in 255 is always the broadcast, whatever the mask.",
+          "to": "room-x",
+          "outcome": "room-a"
+        },
+        {
+          "text": "Only if the mask is changed back to `255.255.255.0`, as it used to be.",
+          "to": "room-x",
+          "outcome": "room-b"
+        },
+        {
+          "text": "Yes. The floor runs to `10.4.3.255`, so this is an ordinary room.",
+          "to": "final",
+          "outcome": "room-c"
+        }
+      ]
+    },
+    {
+      "id": "room-x",
+      "station": "room",
+      "title": "Try it once more",
+      "text": [
+        "There’s a pause on the line. It’s not an angry pause. I’ve heard that answer from everybody, for months.",
+        "“Find the step,” I say. The interesting number is 254, in third place. 256 minus 254 is 2. The floors start at 10.4.0, at 10.4.2, at 10.4.4. This one ends just before 10.4.4.0. That’s 10.4.3.255. You look at the register again, and then at the ceiling, and then you put the pencil down."
+      ],
+      "choices": [
+        {
+          "text": "Pick up a stack of towels.",
+          "to": "final"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Seven o’clock",
+      "text": [
+        "The first boat bumps against the jetty. Before you go up, here’s the whole night on one card. It’ll fit in a hat.",
+        "Find the step: 256 minus the mask, and count. Is it on my floor? If not, it’s for the gateway. The envelope changes at every staircase, and the letter doesn’t. The most particular sign wins, then trust, then cost. The doorman reads from the top, and there’s a silent no at the bottom. And when it’s broken, start at the cable and climb.",
+        "You told me at eleven o’clock that you mostly guess. I don’t think you’ve guessed for hours. There’s an elevator, but I’d take the stairs. You know how they work."
+      ],
+      "final": true
+    },
+    {
+      "id": "end-a",
+      "title": "Towels for room 255",
+      "text": [
+        "You knock. There’s a shuffling, and a bolt, and the door opens on a small old man in a very good sweater. Behind him there’s a window, and in the window there’s a lamp.",
+        "“I came for last year’s convention,” I say. “Then they knocked the floors together, and nobody would believe in the room. I did ring down. Mr. Quill was kind, but he always said that I must be a broadcast.” I look at the towels for some time. “I was, you know. Forty years. A lighthouse says the same thing to everyone and never hears back.”",
+        "Down in the lobby, a hundred people are shaking the rain off their coats and joining the Wi-Fi, all at once, and it’s working. Somebody looks up at the stairs and says my name. You did the sum, and there I was. Go and get some sleep. After that, go and answer somebody’s networking question. Take your time. You’ll know."
+      ],
+      "ending": {
+        "min": 84
+      }
+    },
+    {
+      "id": "end-b",
+      "title": "A light under the door",
+      "text": [
+        "You find the landing, and there’s a light under the door of 255. You knock. “Just a moment,” I say. It’s a good night’s work. The keepers are in, the phones are ringing, and most of what you touched is better than it was.",
+        "A few of the turns cost you. Your debrief lists them, and I’d look for the pattern. Is it the sums, the corridors, the signs or the doorman? Whichever comes up twice, take that one card, and do ten of them on paper with your coffee.",
+        "Then come back tonight and play it again. I’ll be here. That’s rather the trouble, but it’s nice to have the company."
+      ],
+      "ending": {
+        "min": 44
+      }
+    },
+    {
+      "id": "end-c",
+      "title": "The kettle works",
+      "text": [
+        "The keepers are in the lobby. About half of them are online, and they’re reading things aloud to the other half. It’s more sociable than what was planned.",
+        "You’ve met everything once now, and once is how it starts. Read the debrief slowly. Then go round again with Coach mode on, and don’t let yourself pick an answer until you’ve said why. Begin with the step. 256 minus the mask, and count. More of the night depends on that than you’d think.",
+        "The telephone will ring at eleven. You needn’t be nervous. It’s only me."
+      ],
+      "ending": {
+        "min": 8
+      }
+    },
+    {
+      "id": "end-d",
+      "title": "Candles",
+      "text": [
+        "There are candles in the lobby. The lighthouse keepers are delighted. They say it’s the best convention they’ve ever had, and somebody has gone up on the roof with a lantern.",
+        "Nobody knows this on the first night. Mr. Quill once put the whole hotel on the same address, including the boats. Turn on Coach mode and begin again, and take it one floor at a time. The reasons will be waiting beside each choice.",
+        "I’ll keep the lamp on. It’s what I do."
+      ],
+      "ending": {
+        "min": -999
+      }
+    }
+  ]
+}
