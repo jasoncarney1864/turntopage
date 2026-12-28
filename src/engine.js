@@ -21,6 +21,11 @@ const block=c=>`<pre class="code" tabindex="0"><code>${esc(c)}</code></pre>`;
 const para=x=>typeof x==='string'?`<p>${fmt(x)}</p>`:block(x.code);
 const KEY='book-'+B.id;
 let st={at:S[0].id,path:[],coach:false};
+/* Expert mode hides the choices at a decision until the reader asks, so they recall an answer instead of
+   recognizing one. It is a way of studying, not part of a story, so one setting covers every book. */
+const XKEY='expert-mode';
+let expert=false,shown=null;
+try{expert=localStorage.getItem(XKEY)==='1'}catch(e){}
 const $=id=>document.getElementById(id);
 const sec=id=>S[IDX[id]-1];
 const score=()=>st.path.reduce((a,p)=>a+(p.k?pts(p.k):0),0);
@@ -62,17 +67,21 @@ function coachBox(){const last=st.path[st.path.length-1];if(!st.coach||!last||!l
 function render(){
   const s=sec(st.at),n=IDX[st.at];
   let h=`<div class="num">${n}</div><div class="act">${s.ending?'Ending':ACT[s.station]||''}</div>${coachBox()}<h2>${esc(s.title)}</h2>`+s.text.map(para).join('');
-  if(s.choices)h+=`<div class="choices">`+s.choices.map((c,i)=>`<button class="ch" data-i="${i}"><b>${c.outcome?'Choose':'Turn'}</b><span>${fmt(c.text)}</span>${c.code?`<code class="code">${esc(c.code)}</code>`:''}</button>`).join('')+`</div>`;
+  const hide=expert&&shown!==st.at&&s.choices&&s.choices.some(c=>c.outcome);
+  if(hide)h+=`<div class="choices"><p class="hint">What would you do? Say it out loud, and say why.</p><button class="ch" id="reveal"><b>Show</b><span>Show me the choices</span></button></div>`;
+  else if(s.choices)h+=`<div class="choices">`+s.choices.map((c,i)=>`<button class="ch" data-i="${i}"><b>${c.outcome?'Choose':'Turn'}</b><span>${fmt(c.text)}</span>${c.code?`<code class="code">${esc(c.code)}</code>`:''}</button>`).join('')+`</div>`;
   if(s.final)h+=`<div class="choices"><button class="ch" id="finish"><b>Turn</b><span>See how it ended</span></button></div>`;
   if(s.ending)h+=debrief();
   $('page').innerHTML=h;
   $('page').querySelectorAll('.ch[data-i]').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+  const v=$('reveal');if(v)v.onclick=()=>{shown=st.at;render();$('page').querySelector('.ch[data-i]').focus({preventScroll:true})};
   const f=$('finish');if(f)f.onclick=()=>{const to=endFor(score()).id;st.path.push({from:st.at,to,k:null});st.at=to;go()};
   const a=$('again');if(a)a.onclick=restart;
   $('trail').innerHTML=st.path.filter(p=>p.k).map(p=>{const k=K[p.k];const show=st.coach||s.ending;return`<li><span class="n">${IDX[p.from]}</span><span>${fmt(k.concept)}${show?` <span class="pill g-${k.grade}">${GL[k.grade].split(',')[0]}</span>`:''}</span></li>`}).join('');
   $('trailHint').style.display=st.path.length?'none':'';
   $('backBtn').disabled=!st.path.length;
   $('coachBtn').setAttribute('aria-pressed',st.coach);
+  $('expertBtn').setAttribute('aria-pressed',expert);
   narrate();
   draw();
 }
@@ -84,11 +93,12 @@ function debrief(){
   return h+`</ol><div class="choices"><button class="ch" id="again"><b>Again</b><span>Start over and try a different route</span></button></div>`;
 }
 function choose(i){const c=sec(st.at).choices[i];st.path.push({from:st.at,to:c.to,k:c.outcome||null});st.at=c.to;go()}
-function go(){save();render();window.scrollTo({top:0})}
+function go(){shown=null;save();render();window.scrollTo({top:0})}
 function restart(){st={at:S[0].id,path:[],coach:st.coach};go()}
 $('restartBtn').onclick=restart;
 $('backBtn').onclick=()=>{const p=st.path.pop();if(p){st.at=p.from;go()}};
 $('coachBtn').onclick=()=>{st.coach=!st.coach;go()};
+$('expertBtn').onclick=()=>{expert=!expert;shown=null;try{localStorage.setItem(XKEY,expert?'1':'0')}catch(e){}render()};
 /* Print edition: the same book laid out as numbered sections with a scorecard key. */
 function buildPrint(){
   let h=`<h2>${esc(B.title)}: print edition</h2><p class="pdf"><a href="${esc(B.id)}-print.pdf">Download the PDF</a> or print this page.</p><div class="card"><p><strong>How to read it.</strong> Start at section 1. At each choice, write the scorecard number on a scrap of paper, then turn to the section shown. At the end, look up each number in the scorecard key at the back and add the points: good ${sign(B.points.good)}, okay ${sign(B.points.okay)}, bad ${sign(B.points.bad)}. Your total picks your ending.</p></div>`;
